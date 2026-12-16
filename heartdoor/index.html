@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>心門練習場｜Practice Before It Matters</title>
 <meta name="description" content="親子溝通對話練習：系統扮演虛構青少年，教練即時回饋。課堂專題原型。">
-<meta name="heartdoor-api" content="">
+<meta name="heartdoor-api" content="https://wsimsdkduyfaorjmrjvd.supabase.co/functions/v1/heartdoor-ai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -2245,6 +2245,7 @@ async function respond(t){
  const c=ai?Object.assign(HD.fromTags(ai.coach.tags,t),{riskAsk:ai.coach.asked_risk}):null;
  const wasRisk=S.risk==='disclosed';
  const r=HD.step(S,t,c);if(!r)return;
+ if(ai&&ai.coach.asked_risk)S.riskAsked=true;
  const risk=wasRisk||r.tags.some(x=>/^risk/.test(x));
  /* 危險訊號的回饋與孩子台詞用腳本，不用 AI。 */
  if(ai&&!risk){if(ai.coach.tip)r.tip=ai.coach.tip;if(ai.coach.example&&r.example)r.example=ai.coach.example;}
@@ -2304,7 +2305,7 @@ function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c
  add('五步驟完成度',[`完成 ${5-miss.length} / 5 步`+(miss.length?`，還沒做到：${miss.join('、')}`:'，全部做到了！')]);
  add('下次可以注意',tips.length?tips:['這次沒有出現否定、說教或威脅的回應，做得很好。']);
  add('回家可以試的句子',S.L.key_phrases);
- if(S.L.risk_branch)add('危險訊號（進階練習）',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:'這次沒有練到。可以在第 4 步孩子說很累時，試著直接、平靜地問。']);
+ if(S.L.risk_branch)add('危險訊號（進階練習）',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:S.riskAsked?'你有直接問，這很重要。這次孩子還沒有說出想消失的話。下次可以在第 4 步孩子說很累時再問一次，練習後面的回應。':'這次沒有練到。可以在第 4 步孩子說很累時，試著直接、平靜地問。']);
  add('本週作業',S.L.homework);
  aiReport(body);
  $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});}
