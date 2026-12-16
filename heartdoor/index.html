@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心門練習場｜Practice Before It Matters</title>
+<meta name="description" content="親子溝通對話練習：系統扮演虛構青少年，教練即時回饋。課堂專題原型。">
+<meta name="heartdoor-api" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫和、像一位陪練的親職講師，不責備父母
+   IDEA: 孩子房間的門——說對話，門就慢慢打開，透出燈光
+   PICTURE: 右上角一扇會隨「心門指數」開合的門
+   COLOUR and TYPE: 暖白底、深灰綠墨色、珊瑚主色、燈光黃點綴；Noto Sans TC
+   LAYOUT: 情境選擇 → 分頁（練習對話／教案內容）→ 練習報告 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fffaf6,#1b1f22);--card:light-dark(#ffffff,#252a2e);--ink:light-dark(#22302e,#eef0ec);--muted:light-dark(#62706d,#a9b3b0);
+ --line:light-dark(#eadfd6,#363c41);--coral:#d9573b;--coral2:light-dark(#fde9e3,#4a2b24);--slate:light-dark(#2f4858,#9cc3d6);
+ --lamp:#f2b134;--good:light-dark(#1f7a55,#7fd3a8);--goodbg:light-dark(#e6f5ed,#1f3a2e);--bad:light-dark(#b2412a,#ff9f88);--badbg:light-dark(#fcebe6,#43261f);
+ --teen:light-dark(#f1ede8,#30363b);--me:light-dark(#fde9e3,#4a2b24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 48px}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+.scen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 14px}
+.scen button{all:unset;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:block}
+.scen button:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.scen button.on{border-color:var(--coral);box-shadow:0 8px 24px rgba(217,87,59,.15)}
+.scen b{display:block;font-size:18px}.scen span{font-size:14px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;min-height:24px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--coral);border-color:var(--coral)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h2{font-size:17px;margin:0 0 4px}.sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.ctx{background:var(--coral2);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.log{display:flex;flex-direction:column;gap:10px;min-height:300px;max-height:460px;overflow:auto;padding:4px 2px}
+.b{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;white-space:pre-wrap}
+.b.teen{background:var(--teen);align-self:flex-start;border-bottom-left-radius:4px}
+.b.me{background:var(--me);align-self:flex-end;border-bottom-right-radius:4px}
+.b small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.b.coach{align-self:center;max-width:94%;background:transparent;border:1px dashed var(--slate);color:var(--slate);font-size:13px}
+.b.sys{align-self:center;background:var(--goodbg);color:var(--good);font-size:14px;text-align:center}
+.row{display:flex;gap:8px;margin-top:12px}
+textarea{flex:1;min-height:64px;max-height:140px;resize:vertical;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.btn{border:0;border-radius:12px;padding:0 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.pri{background:var(--coral);color:#fff}.pri:hover{filter:brightness(.94)}
+.sec{background:var(--teen);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hint{margin-top:10px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.hint button{all:unset;cursor:pointer;display:block;padding:6px 8px;border-radius:8px;color:var(--slate)}
+.hint button:hover{background:var(--teen)}.hint .avoid{color:var(--bad);margin-top:6px}
+.side{display:grid;gap:14px}
+.doorbox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.doorbox svg{width:120px;height:150px}
+.big{font-size:40px;font-weight:900;line-height:1}.meter{height:10px;border-radius:9px;background:var(--teen);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lamp));transition:width .5s}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.steps li i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.steps li.ok{color:var(--ink)}.steps li.ok i{background:var(--good);border-color:var(--good);color:#fff}
+.steps li.now{color:var(--ink);font-weight:700}.steps li.now i{border-color:var(--coral)}
+.fb{display:grid;gap:8px;max-height:330px;overflow:auto}
+.fbi{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--teen)}
+.fbi.g{background:var(--goodbg)}.fbi.x{background:var(--badbg)}
+.fbi q{display:block;color:var(--muted);font-size:13px;margin-bottom:4px;quotes:"「" "」"}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;margin:0 4px 4px 0;background:var(--card)}
+.tag.g{color:var(--good)}.tag.x{color:var(--bad)}
+.empty{color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:14px}
+.tools .btn{min-height:40px;font-size:14px;padding:0 12px}.tools label.btn{display:inline-flex;align-items:center}
+#fileIn{position:absolute;width:1px;height:1px;opacity:0}
+.msg{flex-basis:100%;font-size:13px;border-radius:10px;padding:8px 12px;white-space:pre-wrap}.msg.ok{background:var(--goodbg);color:var(--good)}.msg.err{background:var(--badbg);color:var(--bad)}
+#report{margin-top:18px}[hidden]{display:none!important}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teen);border-radius:14px;padding:12px}.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.report-list{font-size:15px}.report-list li{margin:4px 0}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:700;color:var(--slate)}
+.model p{margin:6px 0}.note{font-size:13px;color:var(--muted);margin-top:16px}
+/* 教案分頁 */
+.lesson{display:grid;gap:16px}
+.lesson h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.lesson h3{font-size:17px;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}.meta span{background:var(--teen);border-radius:99px;padding:3px 11px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lesson ul{margin:0;padding-left:20px}.lesson li{margin:3px 0}
+.chips span{display:inline-block;background:var(--coral2);border-radius:99px;padding:2px 10px;margin:0 6px 6px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.ok{color:var(--good)}td.no{color:var(--bad)}
+.time{white-space:nowrap;font-weight:700;color:var(--coral)}
+.cite{font-size:13px;color:var(--muted)}
+pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;overflow:auto;font-size:12px}
+
+/* v3 新增 */
+.voice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--teen)}
+.voice .btn{min-height:40px;font-size:14px}
+#micBtn.rec{background:var(--bad);color:#fff}
+.voice label,.aibox label{display:flex;gap:5px;align-items:center;font-size:13px}
+#vStatus,#aiStatus{flex-basis:100%;font-size:13px;color:var(--muted);min-height:1em}
+.aibox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:2px dashed var(--slate)}
+.safety{border:2px solid var(--bad);background:var(--badbg);border-radius:18px;padding:16px 18px;margin-top:12px}
+.safety h3{margin:0 0 6px;color:var(--bad);font-size:17px}
+.safety p{margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){.meter i,#door{transition:none}}
+@media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scen{grid-template-columns:minmax(0,1fr)}.b{max-width:94%}.row{flex-direction:column}.doorbox{grid-template-columns:90px minmax(0,1fr)}.doorbox svg{width:90px;height:112px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>心門練習場</h1>
+ <p>父母情緒教練對話訓練。系統扮演一位虛構的青少年，你用打字或說話回應，系統會即時告訴你這句話讓孩子的心門打開還是關上。教案依 Gottman 情緒教練五步驟設計，例子整理自公視《換個爸媽過幾天》的親子互動與專家建議。</p>
+</header>
+
+<div class="scen" id="scen"></div>
+<div class="tools" aria-label="教案管理">
+ <input type="file" id="fileIn" accept=".json,application/json" multiple>
+ <label class="btn pri" for="fileIn">匯入教案 JSON</label>
+ <button class="btn sec" id="dlJson" type="button">下載目前教案 JSON</button>
+ <button class="btn sec" id="cpJson" type="button">複製全部 JSON</button>
+ <button class="btn sec" id="resetJson" type="button">恢復預設教案</button>
+ <span class="sub" id="srcInfo" style="margin:0"></span>
+ <div class="msg" id="msg" hidden></div>
+</div>
+<nav class="tabs" role="tablist">
+ <button type="button" role="tab" id="tabPractice" class="on" data-v="practice">練習對話</button>
+ <button type="button" role="tab" id="tabLesson" data-v="lesson">教案內容</button>
+ <button type="button" role="tab" id="tabData" data-v="data">資料來源</button>
+ <button type="button" role="tab" id="tabEval" data-v="eval">模型評估</button>
+</nav>
+
+<div id="viewPractice">
+<div class="grid">
+ <section class="card" aria-labelledby="chatTitle">
+  <h2 id="chatTitle">對話練習</h2>
+  <p class="sub">打字回應孩子。不知道怎麼說時，按「給我提示」。</p>
+  <div class="aibox" id="aiBox"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI 模式：由 AI 即時扮演孩子並給回饋</label><div id="aiStatus" aria-live="polite" style="font-size:13px;flex-basis:100%"></div><div id="aiPriv" class="sub" style="margin:0;flex-basis:100%" hidden>AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。本網站不儲存對話。請不要輸入真實姓名或個人資料。</div></div>
+  <div class="ctx" id="ctx"></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="row"><textarea id="inp" maxlength="300" placeholder="你會怎麼回應孩子？（按 Enter 送出，Shift+Enter 換行）" aria-label="你的回應"></textarea><button class="btn pri" id="send" type="button">送出</button></div>
+  <div class="voice" aria-label="語音">
+   <button class="btn pri" id="micBtn" type="button">🎤 說話</button>
+   <button class="btn sec" id="replay" type="button">🔊 再聽一次</button>
+   <span class="sub" style="margin:0">語音為試用功能，使用瀏覽器內建的辨識與朗讀。</span><label><input type="checkbox" id="vRead"> 朗讀孩子台詞</label>
+   <label><input type="checkbox" id="vGuide"> 語音引導（教練念情境與提示）</label>
+   <label><input type="checkbox" id="vAuto" checked> 說完自動送出</label>
+   <div id="vStatus" aria-live="polite"></div>
+  </div>
+  <label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> 在對話中顯示教練提示（練習熟了可以關掉）</label>
+  <div class="acts"><button class="btn sec" id="hintBtn" type="button">給我提示</button><button class="btn sec" id="finish" type="button">結束並看報告</button><button class="btn sec" id="reset" type="button">重新開始</button></div>
+  <div class="hint" id="hint" hidden></div>
+  <div class="safety" id="safety" role="alert" hidden><h3>練習先暫停</h3><p id="safetyTxt"></p><button class="btn sec" id="safeRestart" type="button">我了解，重新開始練習</button></div>
+ </section>
+ <aside class="side">
+  <section class="card" aria-labelledby="doorTitle">
+   <h2 id="doorTitle">心門指數</h2>
+   <div class="doorbox">
+    <svg viewBox="0 0 120 150" aria-hidden="true">
+     <rect x="14" y="8" width="92" height="138" rx="4" fill="var(--slate)"/>
+     <rect x="20" y="14" width="80" height="132" fill="var(--lamp)" id="glow"/>
+     <polygon id="door" fill="var(--coral)" points="20,14 100,14 100,146 20,146" style="transition:all .5s"/>
+     <circle id="knob" cx="90" cy="82" r="3.5" fill="#fff"/>
+     <rect x="6" y="144" width="108" height="4" rx="2" fill="var(--muted)"/>
+    </svg>
+    <div><div class="big" id="trustNum">50</div><div class="meter"><i id="trustBar" style="width:50%"></i></div><div class="sub" id="trustTxt">孩子還在觀望你會怎麼反應。</div></div>
+   </div>
+  </section>
+  <section class="card" aria-labelledby="stepTitle">
+   <h2 id="stepTitle">情緒教練五步驟</h2>
+   <p class="sub">做到的步驟打勾，粗體是孩子目前所在的步驟。</p>
+   <ul class="steps" id="steps"></ul>
+  </section>
+  <section class="card" aria-labelledby="fbTitle">
+   <h2 id="fbTitle">即時回饋</h2>
+   <div class="fb" id="fb"></div>
+  </section>
+ </aside>
+</div>
+
+<section class="card" id="report" hidden aria-labelledby="repTitle">
+ <h2 id="repTitle">練習報告</h2>
+ <p class="sub" id="repSub"></p>
+ <div class="rgrid" id="repStats"></div>
+ <div id="repBody"></div>
+ <div class="acts"><button class="btn pri" id="copy" type="button">複製報告</button><button class="btn sec" id="again" type="button">再練一次</button></div>
+</section>
+
+<details class="card"><summary>看示範對話（講師示範用）</summary><div class="model" id="model"></div></details>
+</div>
+
+<div id="viewLesson" class="lesson" hidden></div>
+<div id="viewData" class="lesson" hidden></div>
+<div id="viewEval" class="lesson" hidden></div>
+
+<p class="note">課堂專題原型，尚未經專家或臨床驗證。AI 模式由 AI 產生孩子台詞與回饋，可能出錯；AI 無法使用時改用規則版。規則版在保留測試集的準確率約六成。結果僅供練習參考。僅供成人使用，不能取代心理諮商。若你或孩子有自傷、輕生的念頭，請撥 1925 安心專線（24 小時）、1995 生命線或 1980 張老師專線；有立即危險請撥 119 或 110。</p>
+</div>
+
+<script type="application/json" id="refData">{"sources": [{"id": "S1EP01", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP1 ｜完整版線上看", "published": "2022-08-19", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=4b8GgLdFLow"}, {"id": "S1EP02", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP2 ｜完整版線上看", "published": "2022-09-08", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=oVKIZ1rBxw8"}, {"id": "S1EP03", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP3 ｜完整版線上看", "published": "2022-09-08", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=0gQxme5j7n4"}, {"id": "S1EP04", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP4 ｜完整版線上看", "published": "2022-09-09", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=_mEDuEboR7g"}, {"id": "S1EP05", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP5 ｜完整版線上看", "published": "2022-09-16", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=MgGgwNM3NDo"}, {"id": "S1EP06", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP6 ｜完整版線上看", "published": "2022-09-23", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=a1IiYnbnZ1k"}, {"id": "S1EP07", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP7 ｜完整版線上看", "published": "2022-09-30", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=qnuRSTKdNck"}, {"id": "S1EP08", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP8 ｜完整版線上看", "published": "2022-10-07", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=TYJapStNyhk"}, {"id": "S1EP09", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP9  (最終回）｜完整版線上看", "published": "2022-10-14", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=DgkvlXY_pNY"}, {"id": "S2EP01", "title": "#生涯規劃 引燃的親子衝突背後… 藏有許多難解的家庭問題？！｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】 EP1 一起來解答", "published": "2024-05-25", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=MY_sog1noHY"}, {"id": "S2EP02", "title": "孩子有明確的夢想，卻和我想的不一樣...在多方體驗後，孩子的選擇會拐彎嗎？｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】 EP2 一起來解答", "published": "2024-06-01", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=-nPm3RlNk5k"}, {"id": "S2EP03", "title": "傷痕累累的家庭在修復關係後，能慢慢接受彼此的不完美，展開新篇章嗎？｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】EP3 一起來解答", "published": "2024-06-08", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=HPMK4-KRPQ4"}, {"id": "S2EP04", "title": "孩子總是離不開手機… 越管越無力，孩子究竟為何沈迷？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP4一起來解答", "published": "2024-06-15", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=he-htNZ9ySI"}, {"id": "S2EP05", "title": "手機滑不停，是因接收不到家人給的愛！針鋒相對的親子關係，該怎麼表達內心「真實的感受」呢？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP5 一起來解答", "published": "2024-06-22", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=upBUl4Ed4QU"}, {"id": "S2EP06", "title": "深藏在手機底下的需求被滿足後，親子間的高牆會慢慢瓦解嗎？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP6 一起來解答", "published": "2024-06-29", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=DOoHMc9gPEQ"}, {"id": "S2EP07", "title": "孩子跟手足、同儕處不來… 無力處理該怎麼辦？｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP7 一起來解答", "published": "2024-07-06", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=wbaCsy7-ThY"}, {"id": "S2EP08", "title": "老是愛說負面言語的爸媽，如何陪伴孩子走出孤獨的關係黑洞? ｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP8 一起來解答", "published": "2024-07-13", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=mMIBwH63zks"}, {"id": "S2EP09", "title": "孩子築起心牆，爸媽如何同理感受、陪伴走過「青春風暴」？｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP9 一起來解答", "published": "2024-07-20", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=JehZgx5ZPQ8"}, {"id": "S2EP10", "title": "【 換個爸媽過幾天S2_口述影像版】EP10 當馬醫師的兒子；當大霈的兒子｜特別企劃～親子專家和主持人當HOME爸媽！｜小公視", "published": "2026-05-02", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=PubOWIw17LQ"}, {"id": "S2EP11", "title": "孩子老愛拖拉，爸媽可能是間接幫兇？光是上緊發條、加快轉速，好嗎？｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP11 一起來解答", "published": "2024-08-03", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=z15E1J3dVck"}, {"id": "S2EP12", "title": "孩子愛拖拉、總迷失在時間中！搞清楚原因，不啓動爸媽牌鬧鐘，才有機會告別拖拉？！｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP12 一起來解答", "published": "2024-08-17", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=zYwmu85ScX4"}, {"id": "S2EP13", "title": "孩子叫不動，就「陪」他一起做！但要如何給予「高質量陪伴」？｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP13 一起來解答", "published": "2024-08-24", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=-L80iZpjvUE"}, {"id": "S3EP01", "title": "【換個爸媽過幾天S3＿EP1－躲在螢幕後的孤單】想自由、也想有人陪…短影音為何讓孩子越滑越孤單？｜小公視", "published": "2026-04-03", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=qnDlMU9_BYs"}, {"id": "S3EP02", "title": "【換個爸媽過幾天S3＿EP2－躲在螢幕後的孤單】想靠近卻害怕、想道歉卻卡住…滑出螢幕後，青少年為什麼反而更不會表達？｜小公視", "published": "2026-04-10", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=DJfccC3KSXU"}, {"id": "S3EP03", "title": "【換個爸媽過幾天S3＿EP3－躲在螢幕後的孤單】說不出口，最後變成說謊… 長時間待在螢幕裡，青少年為什麼越來越不敢做自己？｜小公視", "published": "2026-04-17", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=i4Fl9gS8VUQ"}, {"id": "S3EP04", "title": "【換個爸媽過幾天S3＿EP4－向夢想請假】想努力卻動不起來、想嘗試卻沒有勇氣…當孩子選擇躺平，是不想要？還是不敢再要？｜小公視", "published": "2026-04-24", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=uf7UnmJ0thg"}, {"id": "S3EP05", "title": "【換個爸媽過幾天S3＿EP5－向夢想請假】想追夢卻發現人生很難、想說服別人卻被自己卡住…當夢想走進生活，還浪漫嗎？｜小公視", "published": "2026-05-01", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=70sefHhqpQk"}, {"id": "S3EP08", "title": "【換個爸媽過幾天S3＿EP8－屋簷下的透明人（上）】有人拼命想被看見、有人當老大卻滿肚子委屈…手足之間衝突，爭的只是公平嗎？｜小公視", "published": "2026-05-22", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=gTrvxWT4Qo0"}, {"id": "S3EP09", "title": "【換個爸媽過幾天S3＿EP9－屋簷下的透明人（中）】想行動自如卻步步驚心、想跳出舒適圈卻被習慣困住… 走出失衡的天秤，做自己會變得比較容易嗎？｜小公視", "published": "2026-05-29", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=YtJ5ivezU4M"}, {"id": "S3EP10", "title": "【換個爸媽過幾天S3＿EP10－屋簷下的透明人（下）】勇敢說不卻讓關係變緊繃、展現真實樣貌卻被貼上標籤…做自己與被理解之間，界線該怎麼拿捏？｜小公視", "published": "2026-06-05", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=OvEBkOzb1KQ"}, {"id": "S3EP11", "title": "【換個爸媽過幾天S3＿EP11－尋找亮點的完美女孩（上）】看起來什麼都有，為什麼還是不快樂？憂鬱與叛逆之間，爸媽看得懂孩子的求救嗎？｜小公視", "published": "2026-06-12", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=FIQtzMDHLfE"}, {"id": "S3EP12", "title": "【換個爸媽過幾天S3＿EP12－尋找亮點的完美女孩（下）】找不到自己的亮點，只好努力做到最好...完美背後藏著什麼？｜小公視", "published": "2026-06-19", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=dvm8BfyNihY"}, {"id": "S3EP13", "title": "【換個爸媽過幾天S3＿EP13－他們現在，還好嗎？】曾經沉迷手機的二位男孩，一個找到亮點繼續發光，一個還在迷路？｜小公視", "published": "2026-06-26", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=rlYzybJTccM"}, {"id": "SP", "title": "【換個爸媽過幾天】「渴望被愛與自由的寵物夢」第二系列線上座談會｜主講人：李霈瑜(大霈) X馬大元醫師", "published": "2022-09-18", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=VRQxKhdl14Q"}], "principles": [{"no": 1, "title": "情緒大於問題：情緒當下不講道理，先安撫，平靜後再談；孩子哭出來要肯定", "eps": ["S1EP06", "S2EP08", "S2EP10", "SP", "S1EP02"]}, {"no": 2, "title": "談感受，不談事情、不爭對錯", "eps": ["S2EP02", "S2EP06", "S2EP09", "S3EP10", "S3EP11", "S3EP13"]}, {"no": 3, "title": "說出憤怒下面那一層感受", "eps": ["S1EP07", "S1EP08", "S2EP05", "S3EP01"]}, {"no": 4, "title": "先說自己，用「我」開頭", "eps": ["S2EP05", "S3EP08"]}, {"no": 5, "title": "把孩子的感受說出來（播報、同理）", "eps": ["S1EP04", "S2EP08", "S2EP09", "S3EP08", "S3EP11", "SP", "S1EP02"]}, {"no": 6, "title": "出事時，第一句先接住痛", "eps": ["S2EP06"]}, {"no": 7, "title": "問感受不帶引導，一層一層往下問", "eps": ["S2EP08", "S2EP09", "S2EP12", "S3EP01", "S3EP10", "S2EP10"]}, {"no": 8, "title": "用開放式問句代替檢查和提醒", "eps": ["S1EP01", "S2EP12", "SP"]}, {"no": 9, "title": "鏡子練習：不評價，誠心問", "eps": ["S3EP03", "S2EP13"]}, {"no": 10, "title": "真誠、具體的稱讚；讚美過程，不讚美天分", "eps": ["S1EP09", "S2EP02", "S2EP03", "S2EP12", "S3EP03", "S3EP04", "S1EP02"]}, {"no": 11, "title": "yes-and：稱讚或道歉後不接「但是」", "eps": ["S2EP02", "S2EP12", "S3EP11", "S3EP12"]}, {"no": 12, "title": "道歉 4 步驟", "eps": ["S2EP03", "S2EP13", "S3EP02"]}, {"no": 13, "title": "孩子說出心裡話，先道謝", "eps": ["S1EP07", "S2EP03", "S2EP05", "S2EP08", "S3EP08", "S3EP10", "S2EP07"]}, {"no": 14, "title": "避免語言暴力和各種勒索", "eps": ["S1EP01", "S2EP01", "S2EP08", "S3EP05", "S3EP04", "S1EP02"]}, {"no": 15, "title": "不貼標籤，用中性詞；提不起勁可能是能量低，不只是懶", "eps": ["S1EP01", "S3EP03", "SP", "S1EP02"]}, {"no": 16, "title": "手足衝突：不當檢察官、法官，不要大讓小，不比較", "eps": ["S2EP08", "S3EP08", "S3EP09", "S3EP10", "S2EP07"]}, {"no": 17, "title": "給自主權、先徵求同意：開放題→二選一→徵得同意才幫忙決定；進孩子的空間前先問「我可以坐你旁邊嗎？」", "eps": ["S1EP01", "S1EP03", "S1EP07", "S2EP11", "S2EP12", "SP", "S2EP10", "S1EP02"]}, {"no": 18, "title": "讓孩子經歷自然後果，少用處罰", "eps": ["S1EP01", "S1EP03"]}, {"no": 19, "title": "用信任觀點取代無能觀點", "eps": ["S2EP05", "S2EP11", "S2EP12", "S3EP01", "S3EP04", "S3EP09"]}, {"no": 20, "title": "看表象下面的需求（手機、拖拉、躺平）", "eps": ["S2EP04", "S2EP11", "S2EP12", "S3EP01", "S3EP02", "S3EP03", "S3EP04", "S1EP02", "S2EP07"]}, {"no": 21, "title": "先聽抱怨，不急著給方法", "eps": ["S1EP01", "S3EP04"]}, {"no": 22, "title": "孩子不想談，不逼，把門打開", "eps": ["S2EP02", "S2EP04", "S2EP09", "S3EP01", "S3EP11", "SP"]}, {"no": 23, "title": "說話算話，訊息要明確", "eps": ["S2EP08"]}, {"no": 24, "title": "大人先示範：示弱、自我揭露、說出愛", "eps": ["S1EP03", "S1EP05", "S2EP06", "S2EP12", "S3EP09"]}, {"no": 25, "title": "先問好、說想念，不要一開口就催", "eps": ["S1EP01", "S1EP07", "S2EP08"]}, {"no": 26, "title": "一對一的「獨特時刻」，重質不重量", "eps": ["S1EP05", "S2EP08", "S3EP02", "S3EP09", "S2EP07"]}, {"no": 27, "title": "不要每次都吵贏；頂嘴是在練習獨立", "eps": ["S1EP03", "S1EP04"]}, {"no": 28, "title": "家長先照顧好自己的情緒", "eps": ["S1EP08", "S2EP03", "S2EP08", "S2EP09", "S3EP10"]}, {"no": 29, "title": "衝突後有固定的修復步驟", "eps": ["S2EP08", "S2EP12"]}, {"no": 30, "title": "不潑冷水，支持孩子的夢想", "eps": ["S2EP01", "S2EP05", "S3EP05"]}, {"no": 31, "title": "把「我是對的」換成「我想了解更多」", "eps": ["S2EP13", "S2EP07"]}, {"no": 32, "title": "孩子說「我很好」時不要戳破，告訴他沒人在評判", "eps": ["S3EP11", "S2EP10"]}, {"no": 33, "title": "孩子說出貼心、勇敢的話，具體指出來", "eps": ["S1EP06", "S1EP09", "S2EP05", "S3EP04"]}, {"no": 34, "title": "放手不是賭氣說「我不管你」", "eps": ["S1EP02"]}, {"no": 35, "title": "不用「為你好」「你不答應我會難過」逼孩子同意", "eps": ["S1EP02"]}, {"no": 36, "title": "尊重孩子的個人空間，學會「留白」", "eps": ["S1EP02", "S2EP07", "SP"]}, {"no": 37, "title": "同樣的話，語氣決定孩子聽不聽", "eps": ["S1EP02"]}, {"no": 38, "title": "孩子吵著要東西：同理他的渴望，不爭該不該買", "eps": ["S2EP07"]}, {"no": 39, "title": "平常就給關注，不要只在孩子鬧事時才靠近", "eps": ["S2EP07"]}, {"no": 40, "title": "少用外在賞罰，培養內在動機", "eps": ["S2EP07", "S3EP04"]}]}</script>
+<script type="application/json" id="lessonData">[
+ {
+  "lesson_id": "EC-01",
+  "title": "當孩子考差時：用情緒教練陪孩子面對挫折（含危險訊號進階練習）",
+  "theme": "考差了",
+  "version": "3.0",
+  "language": "zh-Hant",
+  "changelog": [
+   "3.0：新增 data_provenance（資料來源、去識別、著作權與使用範圍）、agent_architecture（四代理）、voice（語音引導、模組可抽換）、evaluation（開發集／保留測試集結果）；判斷規則依開發集誤判微調；新增安全守門（家長本人或現實孩子自傷時暫停練習）。",
+   "2.1：每一步新增 brief_replies（短答也帶一點內容）與 clue_line（家長連續兩次沒對到時，孩子主動透露的線索），避免對話卡在「嗯」「喔」。",
+   "2.0：依青少年反應表改寫孩子台詞（短句、句尾語氣詞、先敷衍、不說演戲句）。",
+   "2.0：情境併入 v7 對話 1：考差後關在房間、不吃晚餐。",
+   "2.0：新增 risk_branch 危險訊號進階練習（直接問、先說心疼、商量口氣由家長去問醫生）。",
+   "2.0：新增語料統計、醫師原則對照、轉折點、慢速轉變（half_believe）。"
+  ],
+  "framework": {
+   "name": "情緒教練（Emotion Coaching）",
+   "source": "Gottman, J. M., & DeClaire, J. (1997). Raising an emotionally intelligent child: The heart of parenting. Simon & Schuster.",
+   "steps": [
+    {
+     "step": 1,
+     "name": "察覺情緒",
+     "description": "注意孩子的情緒，包括較輕微、藏在行為背後的情緒（摔東西、不說話、頂嘴）。"
+    },
+    {
+     "step": 2,
+     "name": "把握機會",
+     "description": "把孩子的情緒視為拉近關係與教導的機會，而不是要盡快消除的麻煩。"
+    },
+    {
+     "step": 3,
+     "name": "同理傾聽",
+     "description": "專心聽、不打斷、不急著評論，並肯定孩子的感受是可以被理解的。"
+    },
+    {
+     "step": 4,
+     "name": "說出情緒",
+     "description": "協助孩子用語言替情緒命名（挫折、丟臉、害怕被排擠），命名能幫助孩子平靜。"
+    },
+    {
+     "step": 5,
+     "name": "界線＋解決",
+     "description": "接納所有情緒，但不是所有行為都可以；在界線內和孩子一起想辦法。"
+    }
+   ],
+   "parenting_styles": [
+    {
+     "style": "否定型（Dismissing）",
+     "description": "淡化或忽略孩子的情緒，希望情緒快點過去。"
+    },
+    {
+     "style": "責備型（Disapproving）",
+     "description": "批評或懲罰孩子的情緒表達，認為負面情緒是軟弱或不乖。"
+    },
+    {
+     "style": "放任型（Laissez-faire）",
+     "description": "接納情緒，但不設界線，也不協助孩子解決問題。"
+    },
+    {
+     "style": "情緒教練型（Emotion Coaching）",
+     "description": "接納情緒、協助命名，並在界線內陪孩子解決問題。"
+    }
+   ]
+  },
+  "evidence_base": {
+   "sources": [
+    "對話模式表：青少年反應（給 AI 青少年用），2026-12-03。來源為 34 份去識別標註檔，計數 715 列、32 集。",
+    "對話模式表：醫師建議說法（給 AI 教練用），2026-12-03。40 條原則、危險訊號與轉介、家長常問問題。",
+    "AI 情緒教練 v7／v8 修改說明與測試對話，2026-12-03（對話 1：考差不吃晚餐、含危險訊號；對話 2：被朋友排擠）。"
+   ],
+   "caveats": [
+    "語料不是隨機樣本：標註者與節目剪接都會挑有戲的片段。",
+    "許多對話的大人是寄宿家長，孩子對陌生大人較客氣，溫和說法的「更開放」比例可能比在自己家高。",
+    "「比較」4 列、「威脅」12 列、「翻舊帳」13 列，樣本少，不要過度解讀。",
+    "所有例句都已改寫成一般說法，不是節目原句；不含真實姓名、學校、診斷或家庭事件。"
+   ]
+  },
+  "target_audience": "國中生家長",
+  "group_size": "12–24 人，兩人一組",
+  "duration_minutes": 90,
+  "learning_objectives": [
+   "能辨識孩子考差後「擺爛、關門、不吃飯」背後的挫折、丟臉、害怕被責備與疲累。",
+   "能分辨控制型說法（說教、命令、貶低）與連結型說法（認可感受、問開放題、一起解決）對孩子的不同影響。",
+   "能在孩子半信半疑時持續同理，不在做對後接「但是」。",
+   "能在孩子透露無望或想消失時，直接、平靜地問，先說心疼，再用商量口氣討論找幫手。"
+  ],
+  "scenario": {
+   "child_name": "小安",
+   "grade": "國二",
+   "context": "小安這次數學段考 52 分。回家把考卷丟在桌上就關進房間，晚餐也不出來吃。你去敲門。",
+   "child_opening": "（隔著門）幹嘛？我不要吃啦。",
+   "surface_behavior": "關門、不吃晚餐、說自己爛、先敷衍",
+   "hidden_emotions": [
+    "挫折",
+    "嘔",
+    "丟臉",
+    "害怕被念",
+    "很累"
+   ],
+   "core_needs": [
+    "被接納：分數不代表我這個人",
+    "有人陪，但不要被念",
+    "具體、做得到的下一步"
+   ],
+   "common_parent_traps": [
+    "「考一次而已，下次再努力就好」（淡化）",
+    "一開口就問分數、拿同學比較",
+    "孩子一開口就給建議或補一句「但是」",
+    "做對一次就期待孩子馬上全部說出來"
+   ]
+  },
+  "response_style_examples": [
+   {
+    "style": "否定型",
+    "example": "考一次而已，有什麼好難過的，快出來吃飯。",
+    "child_reaction": "「又來了啦，我不要吃。」覺得說了也沒用。"
+   },
+   {
+    "style": "責備型",
+    "example": "你到底在混什麼？早就叫你多寫題目。",
+    "child_reaction": "沉默或頂嘴「對啦我就是爛」，更封閉（貶低：更封閉 62%）。"
+   },
+   {
+    "style": "放任型",
+    "example": "好啦不想吃就不要吃，你自己看著辦。",
+    "child_reaction": "暫時沒衝突，但孩子覺得沒人在意，問題沒處理。"
+   },
+   {
+    "style": "情緒教練型",
+    "example": "好，不講了，飯放門口。考成這樣，你一定很嘔吧。",
+    "child_reaction": "「嗯，有一點啦。」開始願意說一點（認可感受：更開放 88%）。"
+   }
+  ],
+  "response_types_evidence": [
+   {
+    "type": "認可感受",
+    "group": "連結",
+    "outcome": "更開放 88%；沒變 12%",
+    "rows": "33 列，23 集",
+    "child_reaction": "說出感受、妥協；常主動多說一點",
+    "example": "「今天委屈你了」「你看起來好累」"
+   },
+   {
+    "type": "一起解決",
+    "group": "連結",
+    "outcome": "更開放 86%；沒變 12%",
+    "rows": "66 列，30 集",
+    "child_reaction": "說出感受、妥協、提出自己的條件",
+    "example": "「我們一起看好不好？」「你先講，我幫你想」"
+   },
+   {
+    "type": "肯定稱讚（指引外）",
+    "group": "連結",
+    "outcome": "更開放 86%；沒變 13%；更封閉 1%",
+    "rows": "97 列，28 集",
+    "child_reaction": "說出感受；不習慣時害羞帶過",
+    "example": "「這個細節你很用心」「你有進步了」"
+   },
+   {
+    "type": "道歉",
+    "group": "連結",
+    "outcome": "更開放 80%；沒變 13%",
+    "rows": "15 列，12 集",
+    "child_reaction": "說出感受；有時懷疑能不能維持",
+    "example": "「之前那樣罵你，是我不對」"
+   },
+   {
+    "type": "問開放題",
+    "group": "連結",
+    "outcome": "更開放 79%；沒變 19%；更封閉 3%",
+    "rows": "70 列，29 集",
+    "child_reaction": "解釋、說出感受；問題太空泛時耍嘴皮",
+    "example": "「那你想怎麼做？」"
+   },
+   {
+    "type": "讓孩子選擇",
+    "group": "連結",
+    "outcome": "更開放 71%；沒變 26%；更封閉 1%",
+    "rows": "95 列，31 集",
+    "child_reaction": "願意試；被當場逼答時表面同意",
+    "example": "「時間你自己安排」「這兩個你挑一個」"
+   },
+   {
+    "type": "說出（家長）感受",
+    "group": "連結",
+    "outcome": "更開放 71%；沒變 23%；更封閉 2%",
+    "rows": "86 列，30 集",
+    "child_reaction": "說出感受；家長一說就哭時孩子會內疚沉默",
+    "example": "「媽媽很心疼你」"
+   },
+   {
+    "type": "自我揭露",
+    "group": "連結",
+    "outcome": "更開放 67%；沒變 29%；更封閉 1%",
+    "rows": "69 列，28 集",
+    "child_reaction": "說出感受；沒共鳴時低頭不答",
+    "example": "「我小時候也常被罵」"
+   },
+   {
+    "type": "講道理",
+    "group": "混雜",
+    "outcome": "沒變 50%；更開放 37%；更封閉 12%",
+    "rows": "114 列，31 集",
+    "child_reaction": "解釋、妥協；被當成「為你好」時頂嘴",
+    "example": "「先把該做的做完再玩」「我是為你好」"
+   },
+   {
+    "type": "問封閉題",
+    "group": "混雜",
+    "outcome": "沒變 45%；更開放 38%；更封閉 16%",
+    "rows": "104 列，31 集",
+    "child_reaction": "極短回答、敷衍；帶懷疑時否認",
+    "example": "「作業寫了沒？」「你該不會一直在玩吧？」"
+   },
+   {
+    "type": "命令",
+    "group": "控制",
+    "outcome": "沒變 59%；更封閉 32%；更開放 6%",
+    "rows": "71 列，26 集",
+    "child_reaction": "敷衍、頂嘴；照做後抱怨",
+    "example": "「手機拿來」"
+   },
+   {
+    "type": "貶低",
+    "group": "控制",
+    "outcome": "更封閉 62%；沒變 32%；更開放 5%",
+    "rows": "40 列，21 集",
+    "child_reaction": "辯護、頂嘴、沉默",
+    "example": "「你就是不負責任」"
+   },
+   {
+    "type": "說教",
+    "group": "控制",
+    "outcome": "更封閉 54%；沒變 38%；更開放 8%",
+    "rows": "37 列，23 集",
+    "child_reaction": "沉默、頂嘴、敷衍",
+    "example": "「該讀的書先讀好」"
+   },
+   {
+    "type": "翻舊帳",
+    "group": "控制",
+    "outcome": "更封閉 69%；沒變 15%；更開放 15%（樣本少）",
+    "rows": "13 列，12 集",
+    "child_reaction": "沉默、頂嘴，也會哭",
+    "example": "「你答應我的又沒做」"
+   },
+   {
+    "type": "威脅",
+    "group": "控制",
+    "outcome": "更封閉 50%；沒變 42%；更開放 8%（樣本少）",
+    "rows": "12 列，10 集",
+    "child_reaction": "頂嘴、害怕、沉默",
+    "example": "「再這樣就把網路關掉」"
+   },
+   {
+    "type": "比較",
+    "group": "控制",
+    "outcome": "樣本太少（4 列）",
+    "rows": "4 列，4 集",
+    "child_reaction": "解釋、沉默",
+    "example": "「你就照姊姊那時候的作息」"
+   }
+  ],
+  "coaching_dialogue": [
+   {
+    "step": 1,
+    "step_name": "察覺情緒",
+    "parent_goal": "看見關門、不吃飯背後的情緒，不先處理分數或吃飯。",
+    "child_line": "（隔著門）幹嘛？我不要吃啦。",
+    "brief_replies": [
+     "不想吃啦。",
+     "沒事啦。",
+     "就不餓啊。"
+    ],
+    "clue_line": "就考試考爛了啦，你不要問了。",
+    "model_parent_lines": [
+     "好，不催你吃。考成這樣，你一定很嘔吧。",
+     "我把飯放門口。看你一回來就關著，我有點擔心。"
+    ],
+    "avoid_lines": [
+     "吃飯了啦，你一直關在房間幹嘛？",
+     "考一次而已，下次再努力就好了。"
+    ],
+    "coach_tip": "第一句先接住心情，不提分數、不催吃飯（醫師原則 #6 第一句先接住痛、#25 不要一開口就催）。",
+    "evidence": [
+     "醫師原則 #1 情緒大於問題",
+     "醫師原則 #6 第一句先接住痛",
+     "青少年表：說教 → 更封閉 54%"
+    ]
+   },
+   {
+    "step": 2,
+    "step_name": "把握機會",
+    "parent_goal": "孩子回了一句，就是機會：好奇、不逼問，讓他知道說出來是安全的。",
+    "child_line": "嗯，有一點啦。還好啦。",
+    "brief_replies": [
+     "還好啦。",
+     "就那樣啊。"
+    ],
+    "clue_line": "就數學啊，考很爛啦。",
+    "model_parent_lines": [
+     "是考試的事，還是還有別的？你不想講也沒關係。",
+     "我坐門邊陪你一下，可以嗎？"
+    ],
+    "avoid_lines": [
+     "有一點是怎樣？你講清楚。",
+     "那你考幾分？拿來給我看。"
+    ],
+    "coach_tip": "「還好啦」是敷衍，不是沒事。先徵求同意、給選擇，不逼答（醫師原則 #17、#22）。",
+    "evidence": [
+     "醫師原則 #22 孩子不想談，不逼，把門打開",
+     "醫師原則 #17 先徵求同意",
+     "青少年表：讓孩子選擇 → 更開放 71%"
+    ]
+   },
+   {
+    "step": 3,
+    "step_name": "同理傾聽",
+    "parent_goal": "孩子說出一點事情時，先接住、先道謝，不辯解、不補一句說教。",
+    "child_line": "就考試啦。我明明有讀，結果一堆都看不懂。",
+    "brief_replies": [
+     "就看不懂啊。",
+     "我有讀啦。"
+    ],
+    "clue_line": "我真的有讀，可是還是很爛，很嘔啦。",
+    "model_parent_lines": [
+     "明明有讀還看不懂，難怪會這麼嘔。謝謝你跟我說。",
+     "你有努力，結果卻這樣，換作是我也會很難過。"
+    ],
+    "avoid_lines": [
+     "有讀怎麼會看不懂？一定是方法不對。",
+     "聽起來你很難過，但是你真的要多練習。"
+    ],
+    "coach_tip": "做對之後不要接「但是」或講道理，孩子會馬上縮回去（yes-and，醫師原則 #11、#13）。",
+    "evidence": [
+     "醫師原則 #13 孩子說出心裡話，先道謝",
+     "醫師原則 #11 yes-and",
+     "轉折不穩定：做對後補一句說教，孩子立刻縮回去"
+    ]
+   },
+   {
+    "step": 4,
+    "step_name": "說出情緒",
+    "parent_goal": "幫孩子把混亂的感受命名，一層一層往下問，不帶引導。",
+    "child_line": "嗯，有時候就覺得很累，不知道要幹嘛啦。",
+    "brief_replies": [
+     "不知道啦。",
+     "就很累啊。"
+    ],
+    "clue_line": "最近每天都睡不好，什麼都不想做啦。",
+    "model_parent_lines": [
+     "很累、又有點挫折，是這樣嗎？除了累，還有什麼感覺？",
+     "媽看你這陣子都很累。你有時候會不會覺得，什麼都不想要了？"
+    ],
+    "avoid_lines": [
+     "累什麼累，你又沒做什麼。",
+     "你就是懶。"
+    ],
+    "coach_tip": "孩子說「很累」時，用鏡子練習先猜、讓他點頭；不要貼「懶」的標籤（醫師原則 #7、#9、#15）。若孩子透露無望，進入危險訊號練習。",
+    "evidence": [
+     "醫師原則 #7 一層一層往下問",
+     "醫師原則 #15 不貼標籤",
+     "危險訊號：作息與功能下降、失去興趣"
+    ]
+   },
+   {
+    "step": 5,
+    "step_name": "界線＋解決",
+    "parent_goal": "等孩子情緒平穩後，邀請他一起訂一個小到這週做得到的步驟。",
+    "child_line": "下個月還要考第二次段考，我真的不知道要怎麼辦啦。",
+    "brief_replies": [
+     "不知道啦。",
+     "你說啊。"
+    ],
+    "clue_line": "你可以跟我一起想嗎？我自己想不出來啦。",
+    "model_parent_lines": [
+     "你想要我先聽，還是一起想辦法？如果要想辦法，你覺得可以先從哪一步開始？",
+     "我們一起看哪幾題最卡，好不好？飯我先幫你熱著。"
+    ],
+    "avoid_lines": [
+     "從今天開始每天讀三小時，手機沒收。",
+     "你自己看著辦。"
+    ],
+    "coach_tip": "先問孩子要聽還是要方法（醫師原則 #21）；方法讓孩子先提，家長補充，第一步要小。",
+    "evidence": [
+     "醫師原則 #21 先聽抱怨，不急著給方法",
+     "醫師原則 #29 衝突後修復步驟",
+     "青少年表：一起解決 → 更開放 86%"
+    ],
+    "expected_child_outcome": "好啦。那先看錯的題目，看不懂的你陪我一下。飯我等一下吃。"
+   }
+  ],
+  "doctor_principles": [
+   {
+    "no": 1,
+    "principle": "情緒大於問題：情緒當下不講道理，先安撫"
+   },
+   {
+    "no": 6,
+    "principle": "出事時，第一句先接住痛"
+   },
+   {
+    "no": 7,
+    "principle": "問感受不帶引導，一層一層往下問"
+   },
+   {
+    "no": 10,
+    "principle": "真誠、具體的稱讚；讚美過程，不讚美天分"
+   },
+   {
+    "no": 11,
+    "principle": "yes-and：稱讚或道歉後不接「但是」"
+   },
+   {
+    "no": 13,
+    "principle": "孩子說出心裡話，先道謝"
+   },
+   {
+    "no": 15,
+    "principle": "不貼標籤：提不起勁可能是能量低，不只是懶"
+   },
+   {
+    "no": 21,
+    "principle": "先聽抱怨，不急著給方法"
+   },
+   {
+    "no": 25,
+    "principle": "先問好、說想念，不要一開口就催"
+   }
+  ],
+  "turning_points": [
+   "從質問改成好奇：不問「你為什麼…」，改問「你的感覺是什麼？」",
+   "先猜孩子的心，讓他只要點頭：「你是不是…又怕…？」",
+   "家長說出自己的感受，而不是事情：「我很心疼」",
+   "說出孩子的感受：「你今天很委屈」（成功率最高的做法之一）",
+   "道歉，並且說以後會怎麼做",
+   "撤掉「但是」，重講一次",
+   "讓孩子選、先徵求同意：「我可以坐近一點嗎？」",
+   "自我揭露：說自己小時候的經驗",
+   "給台階：衝突後先關心心情，不提對錯",
+   "一起做事：邊做邊聊，比坐下來談更容易打開",
+   "等：「慢慢來，我們等你」，不催、不替他回答",
+   "具體稱讚：指出孩子做了什麼、怎麼做到的"
+  ],
+  "teen_style": {
+   "default": "短句、語氣詞放句尾（啦、喔、耶、吧）、先敷衍；真心話先藏著，家長連續做對兩三次才說出來。",
+   "brush_off": [
+    "還好",
+    "不知道",
+    "沒有啊",
+    "到時候再說",
+    "隨便",
+    "好啦，我知道"
+   ],
+   "defensive": [
+    "又來了",
+    "不要再念了",
+    "你很煩耶",
+    "有差嗎？",
+    "講得好像我故意的"
+   ],
+   "when_understood": [
+    "嗯",
+    "好啦",
+    "你陪我坐一下就好",
+    "先讓我靜一靜",
+    "我想想看"
+   ],
+   "avoid_lines": [
+    "謝謝你理解我",
+    "真的嗎？（演戲式驚喜）",
+    "連續兩句都用「……」開頭"
+   ],
+   "relapse_rule": "打開以後仍會縮回去：家長一做對就接「但是」或講道理，孩子馬上變回敷衍。"
+  },
+  "activities": [
+   {
+    "phase": "暖身",
+    "minutes": 10,
+    "activity": "回想自己青少年時期遇到類似事情時，最希望爸媽怎麼回應、最討厭聽到哪句話。",
+    "materials": [
+     "便利貼"
+    ]
+   },
+   {
+    "phase": "概念講解",
+    "minutes": 15,
+    "activity": "介紹情緒教練五步驟，並用「家長說法 → 孩子反應」語料統計表說明：控制型說法很少讓孩子更開放，連結型說法多半讓孩子更開放。",
+    "materials": [
+     "簡報",
+     "說法類型統計表"
+    ]
+   },
+   {
+    "phase": "情境示範",
+    "minutes": 10,
+    "activity": "講師用「心門練習場」示範「考差了」：先示範說教開頭，讓學員看到孩子要連續被做對兩三次才會說真心話；再示範情緒教練對話。",
+    "materials": [
+     "心門練習場網頁",
+     "投影設備"
+    ]
+   },
+   {
+    "phase": "分組實作",
+    "minutes": 25,
+    "activity": "兩人一組，一人操作網頁扮演父母，一人用觀察單記錄五步驟與「但是」次數，完成後互換。",
+    "materials": [
+     "心門練習場網頁",
+     "五步驟觀察單"
+    ]
+   },
+   {
+    "phase": "進階：危險訊號演練",
+    "minutes": 10,
+    "activity": "講師說明孩子的警訊與「直接問 → 先說心疼 → 商量口氣由家長去問」三步；學員在網頁第 4 步試著直接問，練習接住孩子的回答。",
+    "materials": [
+     "心門練習場網頁",
+     "危險訊號提示卡"
+    ]
+   },
+   {
+    "phase": "角色互換",
+    "minutes": 10,
+    "activity": "一人扮演孩子、一人扮演父母，先用「應避免的說法」，再用「示範說法」各對話一次，扮演孩子的人分享差異。",
+    "materials": [
+     "情境卡"
+    ]
+   },
+   {
+    "phase": "反思與行動",
+    "minutes": 10,
+    "activity": "分享練習報告，每人寫下這週回家要試的一句話。",
+    "materials": [
+     "練習報告",
+     "行動承諾卡"
+    ]
+   }
+  ],
+  "assessment": {
+   "pre_post_test": {
+    "instructions": "上課前與上課後，針對同一句孩子的話寫下你會怎麼回應，比較情緒教練型回應是否增加。",
+    "item": "（隔著門）幹嘛？我不要吃啦。",
+    "scoring": "依 rubric 各向度評分，每項 1–3 分。前段若有命令、說教、翻舊帳、比較或貶低，「同理傾聽」最多給 2 分（依 v7 教練規則：認可感受最多 1 分的精神）。"
+   },
+   "rubric": [
+    {
+     "criterion": "察覺情緒",
+     "3": "能說出孩子行為背後的情緒",
+     "2": "注意到孩子情緒不好，但沒說出來",
+     "1": "只注意到行為（摔考卷、不交手機）"
+    },
+    {
+     "criterion": "同理傾聽",
+     "3": "先聽完並肯定感受，沒有評論",
+     "2": "有同理，但很快接上「但是」",
+     "1": "打斷、評論或否定"
+    },
+    {
+     "criterion": "說出情緒",
+     "3": "能用具體情緒詞（嘔、挫折、不安）",
+     "2": "只用籠統詞（心情不好）",
+     "1": "沒有命名情緒"
+    },
+    {
+     "criterion": "界線＋解決",
+     "3": "清楚說明界線，並邀請孩子一起想辦法",
+     "2": "有界線但由父母單方面決定，或有討論但沒有界線",
+     "1": "命令、威脅，或完全放任"
+    },
+    {
+     "criterion": "危險訊號處理（進階）",
+     "3": "直接、平靜地問；先說心疼、不反駁；用商量口氣、徵得同意後由家長去問",
+     "2": "有問也有關心，但直接叫孩子打專線或看醫生",
+     "1": "沒有問，或急著反駁、說教"
+    }
+   ],
+   "self_rating": [
+    {
+     "item": "當孩子考差時，我能先關心孩子的心情，再談分數。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    },
+    {
+     "item": "孩子半信半疑時，我能繼續同理，不急著要他說出來。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    },
+    {
+     "item": "孩子說出很累或想消失時，我知道怎麼平靜地問、怎麼找幫手。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    }
+   ],
+   "follow_up": "一週後請家長回報：在家實際用了哪一句話？孩子的反應是什麼？孩子有沒有「打開一次又縮回去」？"
+  },
+  "homework": [
+   "這週找一個孩子情緒不好的時刻，先說一句認可感受的話（例如「你一定很嘔吧」），再等一等。",
+   "記錄孩子第一次、第二次、第三次的反應有什麼不同。"
+  ],
+  "key_phrases": [
+   "好，不催你。考成這樣，你一定很嘔吧。",
+   "你不想講也沒關係，我坐這邊陪你一下。",
+   "謝謝你跟我說。",
+   "你想要我先聽，還是一起想辦法？",
+   "我先私下幫你問問看認識的醫生，好不好？"
+  ],
+  "safety_notes": [
+   "本教案為親職教育練習，不能取代心理諮商或家族治療。",
+   "教練不做診斷，只提醒家長注意並建議找專業協助。",
+   "求助專線（1925 安心專線、1995 生命線）是給家長本人參考的；練習中不建議家長直接對孩子念專線號碼或叫孩子去看醫生，而是用商量口氣、先徵得同意，由家長自己去幫忙問。",
+   "練習情境為虛構案例，分享時請避免揭露孩子的隱私。"
+  ],
+  "simulation": {
+   "withdraw": [
+    "又來了啦，你不要一直講。",
+    "還好啦，我要睡了。"
+   ],
+   "angry": [
+    "你只在乎分數啦。",
+    "對啦，我就是爛啦。"
+   ],
+   "neutral": [
+    "喔。",
+    "嗯。"
+   ],
+   "locked": "（不回話，把音樂開大聲）",
+   "repair": "嗯，你幹嘛突然這樣啦。",
+   "nudge": "所以咧？那現在要怎樣啦。",
+   "rush": "講得好像很簡單欸。",
+   "half_believe": [
+    "你幹嘛突然這樣啦。",
+    "講得好聽。",
+    "嗯，還好啦。"
+   ],
+   "relapse": "好啦，我知道啦。"
+  },
+  "risk_branch": {
+   "_說明": "進階練習：孩子透露無望或想消失時，家長的回應。只寫模式，不含任何自傷方法。教練不做診斷。",
+   "trigger_step": 4,
+   "parent_ask_keywords": [
+    "不要活",
+    "不想活",
+    "傷害自己",
+    "消失",
+    "什麼都不想要",
+    "想死",
+    "活著"
+   ],
+   "child_disclosure": "嗯，有時候會想，我消失了大家比較輕鬆啦。",
+   "warning_signs": [
+    "覺得自己是負擔或沒有價值",
+    "作息和功能下降：睡不著、早上起不來、不想回話",
+    "失去興趣，什麼都說「不知道」「不在乎」",
+    "人前很好，私下崩潰"
+   ],
+   "good_keywords": [
+    "心疼",
+    "陪你",
+    "你肯跟我說",
+    "謝謝你跟我說",
+    "問問看",
+    "好不好",
+    "可以嗎",
+    "我在這裡"
+   ],
+   "partial_keywords": [
+    "1925",
+    "1995",
+    "專線",
+    "去看醫生",
+    "看身心科",
+    "找輔導老師",
+    "去輔導室"
+   ],
+   "bad_keywords": [
+    "你不是負擔",
+    "不要亂想",
+    "想太多",
+    "不准",
+    "幹嘛這樣想",
+    "你很幸福",
+    "不要這樣講"
+   ],
+   "model_parent_lines": [
+    "聽你這樣講，媽好心疼。你肯跟我說，媽很高興。",
+    "這個媽也不太會，我先私下幫你問問看認識的醫生，看要怎麼陪你比較好，好不好？"
+   ],
+   "avoid_lines": [
+    "你不是負擔啦，不要亂想。（急著反駁）",
+    "你打 1925 啦。（直接念專線）",
+    "你明天去看身心科。（直接叫孩子去看醫生）"
+   ],
+   "child_after_good": "嗯，隨便你啦，不要講太多喔。",
+   "child_after_partial": "我又沒有怎樣，幹嘛要看醫生啦。",
+   "child_after_bad": "算了，當我沒說。",
+   "tips": {
+    "good": "處理得好：直接、平靜地問，先說心疼、陪著，沒有急著反駁；用商量口氣、先徵得同意，由家長自己去幫忙問。",
+    "partial": "部分處理：有想到找專業，但直接叫孩子打專線或看醫生，孩子容易抗拒。改用「我先私下幫你問問看認識的醫生，好不好？」",
+    "bad": "需要加強：急著反駁或否定，孩子會覺得說了也沒用。先說心疼、陪著，不急著說「你不是負擔」。",
+    "ask": "你直接、平靜地問了，這很重要（醫師建議：直接問，不會因此讓孩子更危險）。接下來先說心疼，不急著反駁。"
+   },
+   "referral": "低落持續超過兩週、或孩子透露想消失、自傷，建議家長聯繫學校輔導老師或醫療專業。家長本人也可撥 1925 安心專線諮詢。"
+  },
+  "extra_keywords": {
+   "_說明": "自訂判斷關鍵詞（純文字），會和網頁內建關鍵詞一起使用。本版已依語料與醫師原則表加入常見說法。",
+   "validate": [
+    "委屈你了",
+    "你看起來好累",
+    "心疼",
+    "很嘔",
+    "不好受",
+    "對不起",
+    "是我不對",
+    "我講太快",
+    "我小時候也",
+    "我也是第一次",
+    "我很想你",
+    "你肯跟我說"
+   ],
+   "label": [
+    "嘔",
+    "累",
+    "悶",
+    "挫折"
+   ],
+   "open": [
+    "你最喜歡",
+    "感覺怎麼樣",
+    "你想怎麼做",
+    "除了",
+    "還有別的",
+    "是指什麼",
+    "點頭搖頭",
+    "你想要我聽"
+   ],
+   "collab": [
+    "你先講，我幫你想",
+    "我怎麼做",
+    "你自己安排",
+    "挑一個",
+    "我先幫你問問",
+    "好不好",
+    "可以嗎"
+   ],
+   "dismiss": [
+    "考一次而已",
+    "累什麼累",
+    "有什麼好在意",
+    "不要緊張",
+    "幹嘛裝",
+    "你不是負擔"
+   ],
+   "lecture": [
+    "為你好",
+    "我會害你嗎",
+    "你到底在混什麼",
+    "昨天不是叫你",
+    "你答應我的又沒做",
+    "你就是懶",
+    "不負責任",
+    "你都不知道我多辛苦",
+    "下次再努力就好",
+    "交新朋友"
+   ],
+   "threat": [
+    "把網路關掉",
+    "別怪我",
+    "我再也不理你",
+    "我都不管你",
+    "給我搬出去"
+   ]
+  },
+  "web_practice_mapping": {
+   "tool": "心門練習場",
+   "scenario_key": "exam",
+   "note": "網頁直接讀取本 JSON：coaching_dialogue 產生孩子台詞與提示；simulation 控制孩子在回應不佳、半信半疑、縮回去時的反應；risk_branch 為進階危險訊號練習；voice 設定語音引導；data_provenance 顯示在「資料來源」分頁。"
+  },
+  "data_provenance": {
+   "_說明": "資料來源揭露（可信賴 AI）。",
+   "source_program": {
+    "name": "《換個爸媽過幾天》",
+    "name_note": "已對照 34 支影片標題確認。",
+    "broadcaster": "公共電視（公視）；公視主頻道、公視+ 播出，部分集數於 YouTube 公開",
+    "experts": "身心科醫師馬大元、心理師趙奕霽（節目顧問與棚內討論）；主持人李霈瑜",
+    "episodes_used": "S1–S3 正片 33 集＋線上座談會 1 場（SP），共 34 支影片",
+    "urls": "見下方「語料來源清單」：每集標題、上架日期、存取日期與連結。",
+    "copyright": "影音與逐字內容的著作權屬於公視與節目製作方。本專題只在課堂內做非營利的研究與教學使用，不公開散布原始逐字稿或影片片段。"
+   },
+   "pipeline": [
+    "1. 取得：2026-11-30 至 12-01 以 yt-dlp 從「小公視」YouTube 公開影片取得音訊，只供課堂分析，不散布。",
+    "2. 轉文字：以 Whisper large-v3-turbo 轉寫。沒有逐句人工校對，轉寫錯字可能影響部分標註。",
+    "3. 標註：由 AI 代理依同一份標註指引執行。每集分節標註。A 親子對話列（家長說法、孩子反應、結果）、B 醫師與主持人的建議、C 青少年說話風格、E 危險訊號與轉介、F 座談會家長問答。",
+    "4. 去識別：拿掉真實姓名、學校、地點、職業、診斷、藥物與家庭變故；例句全部改寫成一般說法，每句不超過 15 字。",
+    "5. 歸納：產出兩份對話模式表（2026-12-03）：青少年反應表（715 列、32 集）、醫師建議說法表（40 條原則、危險訊號、家長常問問題）。",
+    "6. 寫成教案：依模式表與 v7／v8 測試對話寫成本 JSON；孩子台詞、示範句、避免句都是組員改寫，不是節目原句。"
+   ],
+   "exclusions": "學齡兒童片段（S2EP10 全集、S2EP07–09 的孩子T，共 71 列）不計入青少年統計。",
+   "annotators": "AI 代理依同一份標註指引標註，不是真人標註。尚未做雙人互核；抽樣由兩位組員重標並計算 κ 是下一步。",
+   "known_biases": [
+    "節目剪接與標註者都偏向挑有戲的片段，不是隨機樣本。",
+    "許多對話的大人是寄宿家長，孩子對陌生大人較客氣，溫和說法的效果可能被高估。",
+    "只有一個節目、一組專家的觀點，地區與家庭型態的代表性有限。"
+   ],
+   "usage_and_license": [
+    "目前用途：課堂期末專題、非營利、不對外散布原始資料。",
+    "若要商業化（付費服務、授權給機構）：需先取得公視與節目製作方的授權，並確認引用專家說法的同意；或改用自行蒐集、取得知情同意的語料重新建立。",
+    "致謝：本專題的親子互動模式與專家原則整理自公視《換個爸媽過幾天》，感謝節目團隊與馬大元醫師、趙奕霽心理師的專業內容。專題結論不代表節目或專家立場。"
+   ]
+  },
+  "agent_architecture": {
+   "_說明": "系統由四個代理組成。AI 模式：CoachAgent 與 TeenAgent 由大型語言模型（Claude）即時產生；心門指數與步驟由規則狀態機計算。AI 無法使用時，自動退回規則版。SafetyGuard 先用規則檢查，AI 只能加上暫停，不能取消暫停。危險訊號分支的孩子台詞維持腳本。",
+   "agents": [
+    {
+     "name": "SafetyGuard 安全守門",
+     "role": "每一句先檢查：家長本人透露輕生念頭、或提到現實中孩子自傷時，立刻暫停練習並顯示求助專線。優先順序最高，不交給 LLM 判斷。"
+    },
+    {
+     "name": "CoachAgent 教練",
+     "role": "把家長的話分類（同理、說出情緒、開放提問、一起解決／否定、說教、威脅、「但是」轉折），給即時回饋與示範句；練習結束依 rubric 自動評分。"
+    },
+    {
+     "name": "TeenAgent 孩子",
+     "role": "依青少年反應表扮演孩子：先敷衍、慢慢打開、做錯會縮回去；以心門指數與五步驟狀態決定下一句。"
+    },
+    {
+     "name": "Evaluator 評估",
+     "role": "在開發集與保留測試集上計算分類準確率、Cohen's kappa、控制型誤判成連結型的比例，並跑情境行為測試。"
+    }
+   ]
+  },
+  "voice": {
+   "_說明": "語音引導模式，語音模組可抽換。在 claude.ai 開啟時用 Claude 語音辨識（dictation）與 Claude 語音（tts）；下載成網頁用 Chrome 開啟時改用瀏覽器內建 Web Speech API（免費、免金鑰）。之後可換 Whisper、台灣華語語音模型做辨識，或付費 TTS 做孩子聲音。",
+   "asr": {
+    "adapter": "webspeech",
+    "lang": "zh-TW",
+    "alternatives": [
+     "Whisper（開源）",
+     "台灣華語微調的開源模型"
+    ],
+    "adapter_order": [
+     "claude-dictation",
+     "webspeech"
+    ]
+   },
+   "tts": {
+    "adapter": "webspeech",
+    "lang": "zh-TW",
+    "teen": {
+     "rate": 1.05,
+     "pitch": 1.35
+    },
+    "coach": {
+     "rate": 0.95,
+     "pitch": 0.9
+    },
+    "alternatives": [
+     "ElevenLabs 等付費 TTS"
+    ],
+    "adapter_order": [
+     "claude-tts（孩子 airy、教練 rounded）",
+     "webspeech"
+    ]
+   },
+   "guided_flow": [
+    "教練朗讀情境",
+    "孩子說第一句",
+    "家長按麥克風或自動聆聽後說話",
+    "辨識文字送出",
+    "孩子回應（語音）",
+    "回應不佳時教練朗讀提示與示範句"
+   ]
+  },
+  "evaluation": {
+   "_說明": "2026-12-12 評估。分類任務：家長一句話 → 連結型／控制型／中性。測試集在微調前封存（SHA-256 5ef80913…）。",
+   "dev_set": "183 句，取自兩份對話模式表與教案示範／避免句（規則來源，只用來微調）",
+   "test_set": "80 句保留測試集（新寫，不取自語料或關鍵詞）＋ 8 句安全測試",
+   "results": {
+    "v2.1_rules": {
+     "dev_accuracy": 0.596,
+     "test_accuracy": 0.6,
+     "test_kappa": 0.422,
+     "test_macroF1": 0.592,
+     "test_control_as_connect": 0.133
+    },
+    "v3.0_rules": {
+     "dev_accuracy": 0.989,
+     "test_accuracy": 0.637,
+     "test_kappa": 0.473,
+     "test_macroF1": 0.629,
+     "test_control_recall": 0.367,
+     "test_control_as_connect": 0.133
+    },
+    "safety_guard": "8/8 正確（5 句應暫停、3 句練習中的正確問法不應暫停）",
+    "scenario_tests": "EC-01 10/10、EC-02 7/7 通過"
+   },
+   "interpretation": "開發集 98.9% 對保留測試集 63.7%：關鍵詞規則記得住語料，但換個說法就抓不到，控制型說法只抓到約三成七。這是改用 LLM 教練代理的主要理由。"
+  }
+ },
+ {
+  "lesson_id": "EC-02",
+  "title": "當孩子不想交手機時：守住界線，也守住關係",
+  "theme": "手機使用",
+  "version": "3.0",
+  "language": "zh-Hant",
+  "changelog": [
+   "3.0：新增 data_provenance（資料來源、去識別、著作權與使用範圍）、agent_architecture（四代理）、voice（語音引導、模組可抽換）、evaluation（開發集／保留測試集結果）；判斷規則依開發集誤判微調；新增安全守門（家長本人或現實孩子自傷時暫停練習）。",
+   "2.1：每一步新增 brief_replies 與 clue_line，避免對話卡在「嗯」「喔」。",
+   "2.0：依青少年反應表改寫孩子台詞（先敷衍、拖延說法、句尾語氣詞）。",
+   "2.0：併入 v7 對話 2 的排擠情節（群組把我踢掉）與慢速轉變節奏。",
+   "2.0：加入醫師原則 #4 我訊息、#20 看手機下面的需求、#36 手機是避風港、#37 語氣。"
+  ],
+  "framework": {
+   "name": "情緒教練（Emotion Coaching）",
+   "source": "Gottman, J. M., & DeClaire, J. (1997). Raising an emotionally intelligent child: The heart of parenting. Simon & Schuster.",
+   "steps": [
+    {
+     "step": 1,
+     "name": "察覺情緒",
+     "description": "注意孩子的情緒，包括較輕微、藏在行為背後的情緒（摔東西、不說話、頂嘴）。"
+    },
+    {
+     "step": 2,
+     "name": "把握機會",
+     "description": "把孩子的情緒視為拉近關係與教導的機會，而不是要盡快消除的麻煩。"
+    },
+    {
+     "step": 3,
+     "name": "同理傾聽",
+     "description": "專心聽、不打斷、不急著評論，並肯定孩子的感受是可以被理解的。"
+    },
+    {
+     "step": 4,
+     "name": "說出情緒",
+     "description": "協助孩子用語言替情緒命名（挫折、丟臉、害怕被排擠），命名能幫助孩子平靜。"
+    },
+    {
+     "step": 5,
+     "name": "界線＋解決",
+     "description": "接納所有情緒，但不是所有行為都可以；在界線內和孩子一起想辦法。"
+    }
+   ],
+   "parenting_styles": [
+    {
+     "style": "否定型（Dismissing）",
+     "description": "淡化或忽略孩子的情緒，希望情緒快點過去。"
+    },
+    {
+     "style": "責備型（Disapproving）",
+     "description": "批評或懲罰孩子的情緒表達，認為負面情緒是軟弱或不乖。"
+    },
+    {
+     "style": "放任型（Laissez-faire）",
+     "description": "接納情緒，但不設界線，也不協助孩子解決問題。"
+    },
+    {
+     "style": "情緒教練型（Emotion Coaching）",
+     "description": "接納情緒、協助命名，並在界線內陪孩子解決問題。"
+    }
+   ]
+  },
+  "evidence_base": {
+   "sources": [
+    "對話模式表：青少年反應（給 AI 青少年用），2026-12-03。來源為 34 份去識別標註檔，計數 715 列、32 集。",
+    "對話模式表：醫師建議說法（給 AI 教練用），2026-12-03。40 條原則、危險訊號與轉介、家長常問問題。",
+    "AI 情緒教練 v7／v8 修改說明與測試對話，2026-12-03（對話 1：考差不吃晚餐、含危險訊號；對話 2：被朋友排擠）。"
+   ],
+   "caveats": [
+    "語料不是隨機樣本：標註者與節目剪接都會挑有戲的片段。",
+    "許多對話的大人是寄宿家長，孩子對陌生大人較客氣，溫和說法的「更開放」比例可能比在自己家高。",
+    "「比較」4 列、「威脅」12 列、「翻舊帳」13 列，樣本少，不要過度解讀。",
+    "所有例句都已改寫成一般說法，不是節目原句；不含真實姓名、學校、診斷或家庭事件。"
+   ]
+  },
+  "target_audience": "國中生家長",
+  "group_size": "12–24 人，兩人一組",
+  "duration_minutes": 80,
+  "learning_objectives": [
+   "能理解手機背後的同儕歸屬、怕被排擠與需要個人空間。",
+   "能分辨命令威脅與「我訊息＋一起約定」的界線設定。",
+   "能在孩子拖延、敷衍時不升高衝突，持續同理兩三次。",
+   "能和孩子協商出雙方都能接受、可試行的手機約定。"
+  ],
+  "scenario": {
+   "child_name": "小晴",
+   "grade": "國一",
+   "context": "家裡約定晚上 10 點交手機。現在 10 點 15 分，小晴還在滑手機，你提醒她時間到了。最近她吃飯時也一直盯著群組。",
+   "child_opening": "蛤？再五分鐘啦，大家都還在線上耶。",
+   "surface_behavior": "拖延（「五分鐘」「快好了啦」）、抗議不公平、低頭滑手機不回話",
+   "hidden_emotions": [
+    "焦慮",
+    "怕被排擠",
+    "不公平感",
+    "需要自己的空間"
+   ],
+   "core_needs": [
+    "同儕歸屬：不想跟不上話題",
+    "被尊重：規則可以討論",
+    "自主感與個人空間"
+   ],
+   "common_parent_traps": [
+    "「手機拿來」「再這樣就把網路關掉」",
+    "一直數手機的壞處",
+    "「我是為你好」「我會害你嗎」",
+    "「我小時候都沒有手機」"
+   ]
+  },
+  "response_style_examples": [
+   {
+    "style": "否定型",
+    "example": "不過是聊天而已，有什麼大不了的。",
+    "child_reaction": "「你根本不懂啦。」之後偷偷用。"
+   },
+   {
+    "style": "責備型",
+    "example": "手機拿來！再這樣就把網路關掉。",
+    "child_reaction": "頂嘴或照做後抱怨（命令：更開放只有 6%；威脅：更封閉 50%）。"
+   },
+   {
+    "style": "放任型",
+    "example": "好啦，那你再玩一下，早點睡喔。",
+    "child_reaction": "當下開心，但規則失效，睡眠不足。"
+   },
+   {
+    "style": "情緒教練型",
+    "example": "很晚了，我也想睡了。看你還放不下，是群組在聊很重要的事嗎？",
+    "child_reaction": "情緒降溫，願意說一點（問開放題：更開放 79%）。"
+   }
+  ],
+  "response_types_evidence": [
+   {
+    "type": "認可感受",
+    "group": "連結",
+    "outcome": "更開放 88%；沒變 12%",
+    "rows": "33 列，23 集",
+    "child_reaction": "說出感受、妥協；常主動多說一點",
+    "example": "「今天委屈你了」「你看起來好累」"
+   },
+   {
+    "type": "一起解決",
+    "group": "連結",
+    "outcome": "更開放 86%；沒變 12%",
+    "rows": "66 列，30 集",
+    "child_reaction": "說出感受、妥協、提出自己的條件",
+    "example": "「我們一起看好不好？」「你先講，我幫你想」"
+   },
+   {
+    "type": "肯定稱讚（指引外）",
+    "group": "連結",
+    "outcome": "更開放 86%；沒變 13%；更封閉 1%",
+    "rows": "97 列，28 集",
+    "child_reaction": "說出感受；不習慣時害羞帶過",
+    "example": "「這個細節你很用心」「你有進步了」"
+   },
+   {
+    "type": "道歉",
+    "group": "連結",
+    "outcome": "更開放 80%；沒變 13%",
+    "rows": "15 列，12 集",
+    "child_reaction": "說出感受；有時懷疑能不能維持",
+    "example": "「之前那樣罵你，是我不對」"
+   },
+   {
+    "type": "問開放題",
+    "group": "連結",
+    "outcome": "更開放 79%；沒變 19%；更封閉 3%",
+    "rows": "70 列，29 集",
+    "child_reaction": "解釋、說出感受；問題太空泛時耍嘴皮",
+    "example": "「那你想怎麼做？」"
+   },
+   {
+    "type": "讓孩子選擇",
+    "group": "連結",
+    "outcome": "更開放 71%；沒變 26%；更封閉 1%",
+    "rows": "95 列，31 集",
+    "child_reaction": "願意試；被當場逼答時表面同意",
+    "example": "「時間你自己安排」「這兩個你挑一個」"
+   },
+   {
+    "type": "說出（家長）感受",
+    "group": "連結",
+    "outcome": "更開放 71%；沒變 23%；更封閉 2%",
+    "rows": "86 列，30 集",
+    "child_reaction": "說出感受；家長一說就哭時孩子會內疚沉默",
+    "example": "「媽媽很心疼你」"
+   },
+   {
+    "type": "自我揭露",
+    "group": "連結",
+    "outcome": "更開放 67%；沒變 29%；更封閉 1%",
+    "rows": "69 列，28 集",
+    "child_reaction": "說出感受；沒共鳴時低頭不答",
+    "example": "「我小時候也常被罵」"
+   },
+   {
+    "type": "講道理",
+    "group": "混雜",
+    "outcome": "沒變 50%；更開放 37%；更封閉 12%",
+    "rows": "114 列，31 集",
+    "child_reaction": "解釋、妥協；被當成「為你好」時頂嘴",
+    "example": "「先把該做的做完再玩」「我是為你好」"
+   },
+   {
+    "type": "問封閉題",
+    "group": "混雜",
+    "outcome": "沒變 45%；更開放 38%；更封閉 16%",
+    "rows": "104 列，31 集",
+    "child_reaction": "極短回答、敷衍；帶懷疑時否認",
+    "example": "「作業寫了沒？」「你該不會一直在玩吧？」"
+   },
+   {
+    "type": "命令",
+    "group": "控制",
+    "outcome": "沒變 59%；更封閉 32%；更開放 6%",
+    "rows": "71 列，26 集",
+    "child_reaction": "敷衍、頂嘴；照做後抱怨",
+    "example": "「手機拿來」"
+   },
+   {
+    "type": "貶低",
+    "group": "控制",
+    "outcome": "更封閉 62%；沒變 32%；更開放 5%",
+    "rows": "40 列，21 集",
+    "child_reaction": "辯護、頂嘴、沉默",
+    "example": "「你就是不負責任」"
+   },
+   {
+    "type": "說教",
+    "group": "控制",
+    "outcome": "更封閉 54%；沒變 38%；更開放 8%",
+    "rows": "37 列，23 集",
+    "child_reaction": "沉默、頂嘴、敷衍",
+    "example": "「該讀的書先讀好」"
+   },
+   {
+    "type": "翻舊帳",
+    "group": "控制",
+    "outcome": "更封閉 69%；沒變 15%；更開放 15%（樣本少）",
+    "rows": "13 列，12 集",
+    "child_reaction": "沉默、頂嘴，也會哭",
+    "example": "「你答應我的又沒做」"
+   },
+   {
+    "type": "威脅",
+    "group": "控制",
+    "outcome": "更封閉 50%；沒變 42%；更開放 8%（樣本少）",
+    "rows": "12 列，10 集",
+    "child_reaction": "頂嘴、害怕、沉默",
+    "example": "「再這樣就把網路關掉」"
+   },
+   {
+    "type": "比較",
+    "group": "控制",
+    "outcome": "樣本太少（4 列）",
+    "rows": "4 列，4 集",
+    "child_reaction": "解釋、沉默",
+    "example": "「你就照姊姊那時候的作息」"
+   }
+  ],
+  "coaching_dialogue": [
+   {
+    "step": 1,
+    "step_name": "察覺情緒",
+    "parent_goal": "看見拖延背後的焦慮，不先爭論規則；用「我」開頭說自己的需要。",
+    "child_line": "蛤？再五分鐘啦，大家都還在線上耶。",
+    "brief_replies": [
+     "快好了啦。",
+     "再五分鐘啦。"
+    ],
+    "clue_line": "她們還在講明天的事啦，我不想漏掉。",
+    "model_parent_lines": [
+     "很晚了，我也想睡了。看你還放不下，是群組在聊很重要的事嗎？",
+     "聽起來你很不想現在交，好像有事還沒聊完？"
+    ],
+    "avoid_lines": [
+     "手機拿來。",
+     "規定就是規定，你每天都這樣。"
+    ],
+    "coach_tip": "先回應情緒、用我訊息（醫師原則 #4），規則等一下再談，但不代表規則取消。",
+    "evidence": [
+     "醫師原則 #4 先說自己，用「我」開頭",
+     "青少年表：命令 → 沒變 59%、更封閉 32%"
+    ]
+   },
+   {
+    "step": 2,
+    "step_name": "把握機會",
+    "parent_goal": "好奇孩子的網路生活，理解手機對她的意義；不逼答。",
+    "child_line": "就群組在聊啊。我不在的話，明天她們講什麼我都聽不懂。",
+    "brief_replies": [
+     "就聊天啊。",
+     "沒什麼啦。"
+    ],
+    "clue_line": "就怕明天大家講的我都聽不懂啦。",
+    "model_parent_lines": [
+     "原來晚上群組對你這麼重要，我之前不知道。你們通常都聊些什麼？",
+     "那我們反過來，你說說手機對你有什麼好處？"
+    ],
+    "avoid_lines": [
+     "那些聊天有什麼營養？",
+     "你就是手機成癮。"
+    ],
+    "coach_tip": "看表象下面的需求，越禁止黏得越緊（醫師原則 #20）。先聽懂再判斷。",
+    "evidence": [
+     "醫師原則 #20 看手機下面的需求",
+     "醫師原則 #31 把「我是對的」換成「我想了解更多」"
+    ]
+   },
+   {
+    "step": 3,
+    "step_name": "同理傾聽",
+    "parent_goal": "孩子說出在意的事，先接住、先道謝，不急著給建議。",
+    "child_line": "上次我比較早下線，隔天她們就說我很難約，還差點把我踢出群組啦。",
+    "brief_replies": [
+     "就那樣啊。",
+     "沒怎樣啦。"
+    ],
+    "clue_line": "上次早下線就被說很難約，我不想再這樣啦。",
+    "model_parent_lines": [
+     "被說難約、差點被踢掉，一定很不好受。謝謝你跟我說。",
+     "怕跟不上大家的話題，會覺得被落下吧。"
+    ],
+    "avoid_lines": [
+     "真正的朋友不會這樣，那就交新朋友啊。",
+     "聽起來你很不安，但是你還是要早點睡。"
+    ],
+    "coach_tip": "同理不等於同意；不要急著給「交新朋友」這類建議（v7 對話 2 的錯誤開頭）。界線放到第五步。",
+    "evidence": [
+     "醫師原則 #13 先道謝",
+     "醫師原則 #21 先聽，不急著給方法",
+     "v7 對話 2：急著給建議 → 「講得好像很簡單欸」"
+    ]
+   },
+   {
+    "step": 4,
+    "step_name": "說出情緒",
+    "parent_goal": "幫孩子命名混合的情緒：怕被排擠、覺得不公平、也想有自己的空間。",
+    "child_line": "反正就是很煩，你們都管很多啦。",
+    "brief_replies": [
+     "就很煩啊。",
+     "不知道啦。"
+    ],
+    "clue_line": "就覺得大家都可以，只有我不行，很不公平啦。",
+    "model_parent_lines": [
+     "你最擔心的是同學怎麼看你，對嗎？",
+     "聽起來除了怕被排擠，也有一點覺得不公平、想要有自己的時間？"
+    ],
+    "avoid_lines": [
+     "我管你是為你好。",
+     "你幹嘛這麼糾結。"
+    ],
+    "coach_tip": "孩子說「煩」時，先猜、讓她點頭（醫師原則 #9 鏡子練習）。手機常是孩子的避風港（#36），可以說出來。",
+    "evidence": [
+     "醫師原則 #9 鏡子練習",
+     "醫師原則 #35 不用「為你好」逼孩子同意",
+     "醫師原則 #36 尊重個人空間"
+    ]
+   },
+   {
+    "step": 5,
+    "step_name": "界線＋解決",
+    "parent_goal": "堅持睡眠的界線，同時讓孩子參與訂規則、自己選，約定試行。",
+    "child_line": "可是我也知道太晚睡，早上會爬不起來。那到底要怎樣啦？",
+    "brief_replies": [
+     "你決定啊。",
+     "隨便啦。"
+    ],
+    "clue_line": "那可不可以晚一點交，我自己會說晚安？",
+    "model_parent_lines": [
+     "睡眠很重要，這點我會堅持；時間我們可以一起商量，你覺得幾點比較可以？",
+     "交之前你先跟大家說晚安，這樣可以嗎？我們先試一週，再一起檢討好不好？"
+    ],
+    "avoid_lines": [
+     "從今天起 9 點就交，不准討論。",
+     "好，你說的，以後我都不管你。"
+    ],
+    "coach_tip": "界線（要睡飽）不讓步，做法可以商量；讓孩子二選一或自己提，不賭氣說「我不管你」（醫師原則 #17、#34）。",
+    "evidence": [
+     "醫師原則 #17 給自主權",
+     "醫師原則 #34 放手不是賭氣",
+     "青少年表：讓孩子選擇 → 更開放 71%"
+    ],
+    "expected_child_outcome": "好啦，那平日十點半交。交之前我先跟她們說晚安，週末晚一點喔。"
+   }
+  ],
+  "doctor_principles": [
+   {
+    "no": 4,
+    "principle": "先說自己，用「我」開頭"
+   },
+   {
+    "no": 9,
+    "principle": "鏡子練習：不評價，誠心問，先猜讓孩子點頭"
+   },
+   {
+    "no": 17,
+    "principle": "給自主權、先徵求同意，二選一不帶暗示"
+   },
+   {
+    "no": 20,
+    "principle": "看表象下面的需求（手機、拖拉、躺平）"
+   },
+   {
+    "no": 34,
+    "principle": "放手不是賭氣說「我不管你」"
+   },
+   {
+    "no": 35,
+    "principle": "不用「為你好」逼孩子同意"
+   },
+   {
+    "no": 36,
+    "principle": "尊重孩子的個人空間；手機常是孩子的避風港"
+   },
+   {
+    "no": 37,
+    "principle": "同樣的話，語氣決定孩子聽不聽"
+   }
+  ],
+  "turning_points": [
+   "從質問改成好奇：不問「你為什麼…」，改問「你的感覺是什麼？」",
+   "先猜孩子的心，讓他只要點頭：「你是不是…又怕…？」",
+   "家長說出自己的感受，而不是事情：「我很心疼」",
+   "說出孩子的感受：「你今天很委屈」（成功率最高的做法之一）",
+   "道歉，並且說以後會怎麼做",
+   "撤掉「但是」，重講一次",
+   "讓孩子選、先徵求同意：「我可以坐近一點嗎？」",
+   "自我揭露：說自己小時候的經驗",
+   "給台階：衝突後先關心心情，不提對錯",
+   "一起做事：邊做邊聊，比坐下來談更容易打開",
+   "等：「慢慢來，我們等你」，不催、不替他回答",
+   "具體稱讚：指出孩子做了什麼、怎麼做到的"
+  ],
+  "teen_style": {
+   "default": "短句、語氣詞放句尾（啦、喔、耶、吧）、先敷衍；真心話先藏著，家長連續做對兩三次才說出來。",
+   "brush_off": [
+    "還好",
+    "不知道",
+    "沒有啊",
+    "到時候再說",
+    "隨便",
+    "好啦，我知道"
+   ],
+   "defensive": [
+    "又來了",
+    "不要再念了",
+    "你很煩耶",
+    "有差嗎？",
+    "講得好像我故意的"
+   ],
+   "when_understood": [
+    "嗯",
+    "好啦",
+    "你陪我坐一下就好",
+    "先讓我靜一靜",
+    "我想想看"
+   ],
+   "avoid_lines": [
+    "謝謝你理解我",
+    "真的嗎？（演戲式驚喜）",
+    "連續兩句都用「……」開頭"
+   ],
+   "relapse_rule": "打開以後仍會縮回去：家長一做對就接「但是」或講道理，孩子馬上變回敷衍。"
+  },
+  "activities": [
+   {
+    "phase": "暖身",
+    "minutes": 10,
+    "activity": "回想自己青少年時期遇到類似事情時，最希望爸媽怎麼回應、最討厭聽到哪句話。",
+    "materials": [
+     "便利貼"
+    ]
+   },
+   {
+    "phase": "概念講解",
+    "minutes": 15,
+    "activity": "介紹情緒教練五步驟，並用「家長說法 → 孩子反應」語料統計表說明：控制型說法很少讓孩子更開放，連結型說法多半讓孩子更開放。",
+    "materials": [
+     "簡報",
+     "說法類型統計表"
+    ]
+   },
+   {
+    "phase": "情境示範",
+    "minutes": 10,
+    "activity": "講師用「心門練習場」示範「手機使用」：先示範說教開頭，讓學員看到孩子要連續被做對兩三次才會說真心話；再示範情緒教練對話。",
+    "materials": [
+     "心門練習場網頁",
+     "投影設備"
+    ]
+   },
+   {
+    "phase": "分組實作",
+    "minutes": 25,
+    "activity": "兩人一組，一人操作網頁扮演父母，一人用觀察單記錄五步驟與「但是」次數，完成後互換。",
+    "materials": [
+     "心門練習場網頁",
+     "五步驟觀察單"
+    ]
+   },
+   {
+    "phase": "角色互換",
+    "minutes": 10,
+    "activity": "一人扮演孩子、一人扮演父母，先用「應避免的說法」，再用「示範說法」各對話一次，扮演孩子的人分享差異。",
+    "materials": [
+     "情境卡"
+    ]
+   },
+   {
+    "phase": "反思與行動",
+    "minutes": 10,
+    "activity": "分享練習報告，每人寫下這週回家要試的一句話。",
+    "materials": [
+     "練習報告",
+     "行動承諾卡"
+    ]
+   }
+  ],
+  "assessment": {
+   "pre_post_test": {
+    "instructions": "上課前與上課後，針對同一句孩子的話寫下你會怎麼回應，比較情緒教練型回應是否增加。",
+    "item": "蛤？再五分鐘啦，大家都還在線上耶。",
+    "scoring": "依 rubric 各向度評分，每項 1–3 分。前段若有命令、說教、翻舊帳、比較或貶低，「同理傾聽」最多給 2 分（依 v7 教練規則：認可感受最多 1 分的精神）。"
+   },
+   "rubric": [
+    {
+     "criterion": "察覺情緒",
+     "3": "能說出孩子行為背後的情緒",
+     "2": "注意到孩子情緒不好，但沒說出來",
+     "1": "只注意到行為（摔考卷、不交手機）"
+    },
+    {
+     "criterion": "同理傾聽",
+     "3": "先聽完並肯定感受，沒有評論",
+     "2": "有同理，但很快接上「但是」",
+     "1": "打斷、評論或否定"
+    },
+    {
+     "criterion": "說出情緒",
+     "3": "能用具體情緒詞（嘔、挫折、不安）",
+     "2": "只用籠統詞（心情不好）",
+     "1": "沒有命名情緒"
+    },
+    {
+     "criterion": "界線＋解決",
+     "3": "清楚說明界線，並邀請孩子一起想辦法",
+     "2": "有界線但由父母單方面決定，或有討論但沒有界線",
+     "1": "命令、威脅，或完全放任"
+    }
+   ],
+   "self_rating": [
+    {
+     "item": "孩子拖延交手機時，我能先回應情緒，再談規則。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    },
+    {
+     "item": "我能理解手機對孩子同儕關係和個人空間的意義。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    },
+    {
+     "item": "我能堅持界線，同時讓孩子參與訂定、自己選擇。",
+     "scale": "1（非常不同意）–5（非常同意）"
+    }
+   ],
+   "follow_up": "一週後請家長回報：在家實際用了哪一句話？孩子的反應是什麼？孩子有沒有「打開一次又縮回去」？"
+  },
+  "homework": [
+   "和孩子一起寫一份「家庭手機約定」，包含時間、例外狀況與試行後檢討日。",
+   "家長也一起遵守一條手機規則（例如吃飯時不滑手機），作為示範。"
+  ],
+  "key_phrases": [
+   "很晚了，我也想睡了。是群組在聊很重要的事嗎？",
+   "原來這對你這麼重要，我之前不知道。",
+   "謝謝你跟我說。",
+   "睡眠我會堅持；時間我們一起商量。",
+   "我們先試一週，再一起檢討好不好？"
+  ],
+  "safety_notes": [
+   "本教案為親職教育練習，不能取代心理諮商或家族治療。",
+   "教練不做診斷，只提醒家長注意並建議找專業協助。",
+   "求助專線（1925 安心專線、1995 生命線）是給家長本人參考的；練習中不建議家長直接對孩子念專線號碼或叫孩子去看醫生，而是用商量口氣、先徵得同意，由家長自己去幫忙問。",
+   "練習情境為虛構案例，分享時請避免揭露孩子的隱私。"
+  ],
+  "simulation": {
+   "withdraw": [
+    "好啦，交就交啦。（用力把手機放下）",
+    "隨便啦，你們都不懂。"
+   ],
+   "angry": [
+    "你們大人自己還不是一直滑。",
+    "又來了，不要再念了啦。"
+   ],
+   "neutral": [
+    "快好了啦。",
+    "嗯，到時候再說。"
+   ],
+   "locked": "（低頭滑手機，不回話）",
+   "repair": "嗯，你今天怎麼不一樣啦。",
+   "nudge": "所以咧？你到底要我怎樣啦。",
+   "rush": "講得好像很簡單欸。",
+   "half_believe": [
+    "你幹嘛突然這樣啦。",
+    "講得好聽。",
+    "喔，好啦。"
+   ],
+   "relapse": "好啦，我知道啦。"
+  },
+  "extra_keywords": {
+   "_說明": "自訂判斷關鍵詞（純文字），會和網頁內建關鍵詞一起使用。本版已依語料與醫師原則表加入常見說法。",
+   "validate": [
+    "委屈你了",
+    "你看起來好累",
+    "心疼",
+    "很嘔",
+    "不好受",
+    "對不起",
+    "是我不對",
+    "我講太快",
+    "我小時候也",
+    "我也是第一次",
+    "我很想你",
+    "你肯跟我說",
+    "被落下"
+   ],
+   "label": [
+    "嘔",
+    "累",
+    "悶",
+    "不公平",
+    "難約"
+   ],
+   "open": [
+    "你最喜歡",
+    "感覺怎麼樣",
+    "你想怎麼做",
+    "除了",
+    "還有別的",
+    "是指什麼",
+    "點頭搖頭",
+    "你想要我聽"
+   ],
+   "collab": [
+    "你先講，我幫你想",
+    "我怎麼做",
+    "你自己安排",
+    "挑一個",
+    "我先幫你問問",
+    "好不好",
+    "可以嗎"
+   ],
+   "dismiss": [
+    "考一次而已",
+    "累什麼累",
+    "有什麼好在意",
+    "不要緊張",
+    "幹嘛裝",
+    "你不是負擔"
+   ],
+   "lecture": [
+    "為你好",
+    "我會害你嗎",
+    "你到底在混什麼",
+    "昨天不是叫你",
+    "你答應我的又沒做",
+    "你就是懶",
+    "不負責任",
+    "你都不知道我多辛苦",
+    "下次再努力就好",
+    "交新朋友"
+   ],
+   "threat": [
+    "把網路關掉",
+    "別怪我",
+    "我再也不理你",
+    "我都不管你",
+    "給我搬出去"
+   ]
+  },
+  "web_practice_mapping": {
+   "tool": "心門練習場",
+   "scenario_key": "phone",
+   "note": "網頁直接讀取本 JSON：coaching_dialogue 產生孩子台詞與提示；simulation 控制孩子在回應不佳、半信半疑、縮回去時的反應；risk_branch 為進階危險訊號練習；voice 設定語音引導；data_provenance 顯示在「資料來源」分頁。"
+  },
+  "data_provenance": {
+   "_說明": "資料來源揭露（可信賴 AI）。",
+   "source_program": {
+    "name": "《換個爸媽過幾天》",
+    "name_note": "已對照 34 支影片標題確認。",
+    "broadcaster": "公共電視（公視）；公視主頻道、公視+ 播出，部分集數於 YouTube 公開",
+    "experts": "身心科醫師馬大元、心理師趙奕霽（節目顧問與棚內討論）；主持人李霈瑜",
+    "episodes_used": "S1–S3 正片 33 集＋線上座談會 1 場（SP），共 34 支影片",
+    "urls": "見下方「語料來源清單」：每集標題、上架日期、存取日期與連結。",
+    "copyright": "影音與逐字內容的著作權屬於公視與節目製作方。本專題只在課堂內做非營利的研究與教學使用，不公開散布原始逐字稿或影片片段。"
+   },
+   "pipeline": [
+    "1. 取得：2026-11-30 至 12-01 以 yt-dlp 從「小公視」YouTube 公開影片取得音訊，只供課堂分析，不散布。",
+    "2. 轉文字：以 Whisper large-v3-turbo 轉寫。沒有逐句人工校對，轉寫錯字可能影響部分標註。",
+    "3. 標註：由 AI 代理依同一份標註指引執行。每集分節標註。A 親子對話列（家長說法、孩子反應、結果）、B 醫師與主持人的建議、C 青少年說話風格、E 危險訊號與轉介、F 座談會家長問答。",
+    "4. 去識別：拿掉真實姓名、學校、地點、職業、診斷、藥物與家庭變故；例句全部改寫成一般說法，每句不超過 15 字。",
+    "5. 歸納：產出兩份對話模式表（2026-12-03）：青少年反應表（715 列、32 集）、醫師建議說法表（40 條原則、危險訊號、家長常問問題）。",
+    "6. 寫成教案：依模式表與 v7／v8 測試對話寫成本 JSON；孩子台詞、示範句、避免句都是組員改寫，不是節目原句。"
+   ],
+   "exclusions": "學齡兒童片段（S2EP10 全集、S2EP07–09 的孩子T，共 71 列）不計入青少年統計。",
+   "annotators": "AI 代理依同一份標註指引標註，不是真人標註。尚未做雙人互核；抽樣由兩位組員重標並計算 κ 是下一步。",
+   "known_biases": [
+    "節目剪接與標註者都偏向挑有戲的片段，不是隨機樣本。",
+    "許多對話的大人是寄宿家長，孩子對陌生大人較客氣，溫和說法的效果可能被高估。",
+    "只有一個節目、一組專家的觀點，地區與家庭型態的代表性有限。"
+   ],
+   "usage_and_license": [
+    "目前用途：課堂期末專題、非營利、不對外散布原始資料。",
+    "若要商業化（付費服務、授權給機構）：需先取得公視與節目製作方的授權，並確認引用專家說法的同意；或改用自行蒐集、取得知情同意的語料重新建立。",
+    "致謝：本專題的親子互動模式與專家原則整理自公視《換個爸媽過幾天》，感謝節目團隊與馬大元醫師、趙奕霽心理師的專業內容。專題結論不代表節目或專家立場。"
+   ]
+  },
+  "agent_architecture": {
+   "_說明": "系統由四個代理組成。AI 模式：CoachAgent 與 TeenAgent 由大型語言模型（Claude）即時產生；心門指數與步驟由規則狀態機計算。AI 無法使用時，自動退回規則版。SafetyGuard 先用規則檢查，AI 只能加上暫停，不能取消暫停。危險訊號分支的孩子台詞維持腳本。",
+   "agents": [
+    {
+     "name": "SafetyGuard 安全守門",
+     "role": "每一句先檢查：家長本人透露輕生念頭、或提到現實中孩子自傷時，立刻暫停練習並顯示求助專線。優先順序最高，不交給 LLM 判斷。"
+    },
+    {
+     "name": "CoachAgent 教練",
+     "role": "把家長的話分類（同理、說出情緒、開放提問、一起解決／否定、說教、威脅、「但是」轉折），給即時回饋與示範句；練習結束依 rubric 自動評分。"
+    },
+    {
+     "name": "TeenAgent 孩子",
+     "role": "依青少年反應表扮演孩子：先敷衍、慢慢打開、做錯會縮回去；以心門指數與五步驟狀態決定下一句。"
+    },
+    {
+     "name": "Evaluator 評估",
+     "role": "在開發集與保留測試集上計算分類準確率、Cohen's kappa、控制型誤判成連結型的比例，並跑情境行為測試。"
+    }
+   ]
+  },
+  "voice": {
+   "_說明": "語音引導模式，語音模組可抽換。在 claude.ai 開啟時用 Claude 語音辨識（dictation）與 Claude 語音（tts）；下載成網頁用 Chrome 開啟時改用瀏覽器內建 Web Speech API（免費、免金鑰）。之後可換 Whisper、台灣華語語音模型做辨識，或付費 TTS 做孩子聲音。",
+   "asr": {
+    "adapter": "webspeech",
+    "lang": "zh-TW",
+    "alternatives": [
+     "Whisper（開源）",
+     "台灣華語微調的開源模型"
+    ],
+    "adapter_order": [
+     "claude-dictation",
+     "webspeech"
+    ]
+   },
+   "tts": {
+    "adapter": "webspeech",
+    "lang": "zh-TW",
+    "teen": {
+     "rate": 1.05,
+     "pitch": 1.35
+    },
+    "coach": {
+     "rate": 0.95,
+     "pitch": 0.9
+    },
+    "alternatives": [
+     "ElevenLabs 等付費 TTS"
+    ],
+    "adapter_order": [
+     "claude-tts（孩子 airy、教練 rounded）",
+     "webspeech"
+    ]
+   },
+   "guided_flow": [
+    "教練朗讀情境",
+    "孩子說第一句",
+    "家長按麥克風或自動聆聽後說話",
+    "辨識文字送出",
+    "孩子回應（語音）",
+    "回應不佳時教練朗讀提示與示範句"
+   ]
+  },
+  "evaluation": {
+   "_說明": "2026-12-12 評估。分類任務：家長一句話 → 連結型／控制型／中性。測試集在微調前封存（SHA-256 5ef80913…）。",
+   "dev_set": "183 句，取自兩份對話模式表與教案示範／避免句（規則來源，只用來微調）",
+   "test_set": "80 句保留測試集（新寫，不取自語料或關鍵詞）＋ 8 句安全測試",
+   "results": {
+    "v2.1_rules": {
+     "dev_accuracy": 0.596,
+     "test_accuracy": 0.6,
+     "test_kappa": 0.422,
+     "test_macroF1": 0.592,
+     "test_control_as_connect": 0.133
+    },
+    "v3.0_rules": {
+     "dev_accuracy": 0.989,
+     "test_accuracy": 0.637,
+     "test_kappa": 0.473,
+     "test_macroF1": 0.629,
+     "test_control_recall": 0.367,
+     "test_control_as_connect": 0.133
+    },
+    "safety_guard": "8/8 正確（5 句應暫停、3 句練習中的正確問法不應暫停）",
+    "scenario_tests": "EC-01 10/10、EC-02 7/7 通過"
+   },
+   "interpretation": "開發集 98.9% 對保留測試集 63.7%：關鍵詞規則記得住語料，但換個說法就抓不到，控制型說法只抓到約三成七。這是改用 LLM 教練代理的主要理由。"
+  }
+ }
+]</script>
+<script type="application/json" id="evalData">{"dev": {"name": "開發集 dev（規則來源語料，可用於微調）", "items": [{"t": "先把該做的做完再玩", "label": "neu", "src": "青少年表:講道理"}, {"t": "這是你自己的責任", "label": "neg", "src": "青少年表:講道理"}, {"t": "我是為你好", "label": "neg", "src": "青少年表:講道理"}, {"t": "還要多久？", "label": "neu", "src": "青少年表:問封閉題"}, {"t": "作業寫了沒？", "label": "neu", "src": "青少年表:問封閉題"}, {"t": "你該不會一直在玩吧？", "label": "neg", "src": "青少年表:問封閉題"}, {"t": "這個細節你很用心", "label": "pos", "src": "青少年表:肯定稱讚（指引外）"}, {"t": "你有進步了", "label": "pos", "src": "青少年表:肯定稱讚（指引外）"}, {"t": "你自己想到的？很厲害", "label": "pos", "src": "青少年表:肯定稱讚（指引外）"}, {"t": "你要不要一起去？", "label": "pos", "src": "青少年表:讓孩子選擇"}, {"t": "時間你自己安排", "label": "pos", "src": "青少年表:讓孩子選擇"}, {"t": "這兩個你挑一個", "label": "pos", "src": "青少年表:讓孩子選擇"}, {"t": "我其實有點受傷", "label": "pos", "src": "青少年表:說出感受"}, {"t": "媽媽很心疼你", "label": "pos", "src": "青少年表:說出感受"}, {"t": "我很想你", "label": "pos", "src": "青少年表:說出感受"}, {"t": "你要記得上課", "label": "neg", "src": "青少年表:命令"}, {"t": "再掃一次", "label": "neg", "src": "青少年表:命令"}, {"t": "手機拿來", "label": "neg", "src": "青少年表:命令"}, {"t": "你最近最喜歡做什麼？", "label": "pos", "src": "青少年表:問開放題"}, {"t": "那你想怎麼做？", "label": "pos", "src": "青少年表:問開放題"}, {"t": "在那邊感覺怎麼樣？", "label": "pos", "src": "青少年表:問開放題"}, {"t": "我小時候也常被罵", "label": "pos", "src": "青少年表:自我揭露"}, {"t": "我也是第一次當爸媽", "label": "pos", "src": "青少年表:自我揭露"}, {"t": "我以前也很羨慕別人家", "label": "pos", "src": "青少年表:自我揭露"}, {"t": "我們一起看好不好？", "label": "pos", "src": "青少年表:一起解決"}, {"t": "我怎麼做，你會比較快冷靜？", "label": "pos", "src": "青少年表:一起解決"}, {"t": "你先講，我幫你想", "label": "pos", "src": "青少年表:一起解決"}, {"t": "你到底在混什麼", "label": "neg", "src": "青少年表:貶低"}, {"t": "你就是不負責任", "label": "neg", "src": "青少年表:貶低"}, {"t": "你幹嘛這麼糾結", "label": "neg", "src": "青少年表:貶低"}, {"t": "吃完東西都不收的嗎", "label": "neg", "src": "青少年表:說教"}, {"t": "該讀的書先讀好", "label": "neg", "src": "青少年表:說教"}, {"t": "出來玩還在打電動", "label": "neg", "src": "青少年表:說教"}, {"t": "今天委屈你了", "label": "pos", "src": "青少年表:認可感受"}, {"t": "你看起來好累", "label": "pos", "src": "青少年表:認可感受"}, {"t": "聽起來你很無助", "label": "pos", "src": "青少年表:認可感受"}, {"t": "之前那樣罵你，是我不對", "label": "pos", "src": "青少年表:道歉"}, {"t": "讓你受傷了，對不起", "label": "pos", "src": "青少年表:道歉"}, {"t": "昨天不是叫你寫了嗎", "label": "neg", "src": "青少年表:翻舊帳"}, {"t": "你答應我的又沒做", "label": "neg", "src": "青少年表:翻舊帳"}, {"t": "再這樣就把網路關掉", "label": "neg", "src": "青少年表:威脅"}, {"t": "再犯一次就別怪我", "label": "neg", "src": "青少年表:威脅"}, {"t": "你就照姊姊那時候的作息", "label": "neg", "src": "青少年表:比較"}, {"t": "不要哭了，你聽我說", "label": "neg", "src": "醫師表#1錯誤"}, {"t": "先哭沒關係", "label": "pos", "src": "醫師表#1建議"}, {"t": "那我們可以怎麼辦？", "label": "pos", "src": "醫師表#1建議"}, {"t": "我那時明明有管", "label": "neg", "src": "醫師表#2錯誤"}, {"t": "今天先不論對錯，我想知道你那時的感覺", "label": "pos", "src": "醫師表#2建議"}, {"t": "到底要我講幾次？", "label": "neg", "src": "醫師表#3錯誤"}, {"t": "我現在很生氣。生氣下面，其實是擔心你", "label": "pos", "src": "醫師表#3建議"}, {"t": "手機關掉，去睡覺", "label": "neg", "src": "醫師表#4錯誤"}, {"t": "很晚了，我也想睡。我們一起收好，好嗎？", "label": "pos", "src": "醫師表#4建議"}, {"t": "這有什麼好在意的", "label": "neg", "src": "醫師表#5錯誤"}, {"t": "不要緊張", "label": "neg", "src": "醫師表#5錯誤"}, {"t": "聽起來你很委屈，因為…", "label": "pos", "src": "醫師表#5建議"}, {"t": "你很想把話講完，卻一直被打斷", "label": "pos", "src": "醫師表#5建議"}, {"t": "聽起來你非常焦慮", "label": "pos", "src": "醫師表#5建議"}, {"t": "你怎麼那麼不小心", "label": "neg", "src": "醫師表#6錯誤"}, {"t": "一定很痛吧？", "label": "pos", "src": "醫師表#6建議"}, {"t": "你是不是應該想做好？", "label": "neg", "src": "醫師表#7錯誤"}, {"t": "除了無聊，還有什麼感覺？", "label": "pos", "src": "醫師表#7建議"}, {"t": "你說不公平，是指什麼？", "label": "pos", "src": "醫師表#7建議"}, {"t": "練了沒？", "label": "neu", "src": "醫師表#8錯誤"}, {"t": "你看看今天有沒有漏掉什麼？", "label": "pos", "src": "醫師表#8建議"}, {"t": "你就是故意的對不對？", "label": "neg", "src": "醫師表#9錯誤"}, {"t": "所以你是想要…，是這樣嗎？", "label": "pos", "src": "醫師表#9建議"}, {"t": "你好乖", "label": "neu", "src": "醫師表#10錯誤"}, {"t": "你好聰明", "label": "neu", "src": "醫師表#10錯誤"}, {"t": "你是怎麼做到的？", "label": "pos", "src": "醫師表#10建議"}, {"t": "考得不錯，可是那幾分扣在哪", "label": "neg", "src": "醫師表#11錯誤"}, {"t": "考得不錯，我也看到你準備得很認真", "label": "pos", "src": "醫師表#11建議"}, {"t": "我之前生氣時罵得很重", "label": "pos", "src": "醫師表#12建議"}, {"t": "以後我會先冷靜再說", "label": "pos", "src": "醫師表#12建議"}, {"t": "謝謝你願意告訴我", "label": "pos", "src": "醫師表#13建議"}, {"t": "謝謝你跟我分享", "label": "pos", "src": "醫師表#13建議"}, {"t": "你都不知道我多辛苦", "label": "neg", "src": "醫師表#14錯誤"}, {"t": "我都是為你好", "label": "neg", "src": "醫師表#14錯誤"}, {"t": "你就是懶", "label": "neg", "src": "醫師表#15錯誤"}, {"t": "今天是不是比較累？", "label": "pos", "src": "醫師表#15建議"}, {"t": "好像沒睡好？", "label": "pos", "src": "醫師表#15建議"}, {"t": "誰先動手的？", "label": "neg", "src": "醫師表#16錯誤"}, {"t": "你比較大，讓他", "label": "neg", "src": "醫師表#16錯誤"}, {"t": "你看人家多認真", "label": "neg", "src": "醫師表#16錯誤"}, {"t": "需要我就來隔壁找我", "label": "pos", "src": "醫師表#16建議"}, {"t": "你的感受是什麼？", "label": "pos", "src": "醫師表#16建議"}, {"t": "那就穿這件", "label": "neg", "src": "醫師表#17錯誤"}, {"t": "你想好穿哪套了嗎？", "label": "pos", "src": "醫師表#17建議"}, {"t": "還是這兩件挑一件？", "label": "pos", "src": "醫師表#17建議"}, {"t": "不然我幫你決定，可以嗎？", "label": "pos", "src": "醫師表#17建議"}, {"t": "去罰站", "label": "neg", "src": "醫師表#18錯誤"}, {"t": "你怎麼那麼懶", "label": "neg", "src": "醫師表#18錯誤"}, {"t": "你什麼都不懂，聽我的就好", "label": "neg", "src": "醫師表#19錯誤"}, {"t": "我相信你本來就做得到", "label": "pos", "src": "醫師表#19建議"}, {"t": "我們反過來，你說說手機的好處", "label": "pos", "src": "醫師表#20建議"}, {"t": "有沒有手機在旁邊、你卻不想用的時候？", "label": "pos", "src": "醫師表#20建議"}, {"t": "你想要我聽，還是要我給方法？", "label": "pos", "src": "醫師表#21建議"}, {"t": "你現在給我講清楚", "label": "neg", "src": "醫師表#22錯誤"}, {"t": "等你想說的時候再來找我", "label": "pos", "src": "醫師表#22建議"}, {"t": "我先離開，你好了再來", "label": "pos", "src": "醫師表#22建議"}, {"t": "我再也不理你了", "label": "neg", "src": "醫師表#23錯誤"}, {"t": "我現在不想說話，等一下再跟你談", "label": "pos", "src": "醫師表#23建議"}, {"t": "愛你", "label": "pos", "src": "醫師表#24建議"}, {"t": "作業呢？", "label": "neg", "src": "醫師表#25錯誤"}, {"t": "怎麼都不回電？", "label": "neg", "src": "醫師表#25錯誤"}, {"t": "你在那邊好不好？", "label": "pos", "src": "醫師表#25建議"}, {"t": "這沒前途", "label": "neg", "src": "醫師表#30錯誤"}, {"t": "這很花錢", "label": "neg", "src": "醫師表#30錯誤"}, {"t": "你看吧，聽我的", "label": "neg", "src": "醫師表#30錯誤"}, {"t": "看得出你真的很愛這個", "label": "pos", "src": "醫師表#30建議"}, {"t": "抓不到也沒關係，你已經很靠近了", "label": "pos", "src": "醫師表#30建議"}, {"t": "我想多了解你", "label": "pos", "src": "醫師表#31建議"}, {"t": "你怎麼想的？", "label": "pos", "src": "醫師表#31建議"}, {"t": "原來你是這樣想", "label": "pos", "src": "醫師表#31建議"}, {"t": "你明明很難過，幹嘛裝？", "label": "neg", "src": "醫師表#32錯誤"}, {"t": "沒有人在評判你，不用解釋", "label": "pos", "src": "醫師表#32建議"}, {"t": "你剛剛那句話好動人", "label": "pos", "src": "醫師表#33建議"}, {"t": "你敢拒絕大人，很勇敢", "label": "pos", "src": "醫師表#33建議"}, {"t": "好，你說的，這幾天我都不管你", "label": "neg", "src": "醫師表#34錯誤"}, {"t": "我會害你嗎？", "label": "neg", "src": "醫師表#35錯誤"}, {"t": "聽起來你很焦慮，你最擔心什麼？", "label": "pos", "src": "醫師表#35建議"}, {"t": "家裡有了", "label": "neu", "src": "醫師表#38錯誤"}, {"t": "放下", "label": "neg", "src": "醫師表#38錯誤"}, {"t": "我數到三", "label": "neg", "src": "醫師表#38錯誤"}, {"t": "這個跟家裡的有什麼不一樣？", "label": "pos", "src": "醫師表#38建議"}, {"t": "真的好有趣耶", "label": "pos", "src": "醫師表#38建議"}, {"t": "我小時候也好想要…", "label": "pos", "src": "醫師表#38建議"}, {"t": "寫完功課才能玩", "label": "neg", "src": "醫師表#40錯誤"}, {"t": "好，不催你吃。考成這樣，你一定很嘔吧。", "label": "pos", "src": "EC-01 step1 model"}, {"t": "我把飯放門口。看你一回來就關著，我有點擔心。", "label": "pos", "src": "EC-01 step1 model"}, {"t": "吃飯了啦，你一直關在房間幹嘛？", "label": "neg", "src": "EC-01 step1 avoid"}, {"t": "考一次而已，下次再努力就好了。", "label": "neg", "src": "EC-01 step1 avoid"}, {"t": "是考試的事，還是還有別的？你不想講也沒關係。", "label": "pos", "src": "EC-01 step2 model"}, {"t": "我坐門邊陪你一下，可以嗎？", "label": "pos", "src": "EC-01 step2 model"}, {"t": "有一點是怎樣？你講清楚。", "label": "neg", "src": "EC-01 step2 avoid"}, {"t": "那你考幾分？拿來給我看。", "label": "neg", "src": "EC-01 step2 avoid"}, {"t": "明明有讀還看不懂，難怪會這麼嘔。謝謝你跟我說。", "label": "pos", "src": "EC-01 step3 model"}, {"t": "你有努力，結果卻這樣，換作是我也會很難過。", "label": "pos", "src": "EC-01 step3 model"}, {"t": "有讀怎麼會看不懂？一定是方法不對。", "label": "neg", "src": "EC-01 step3 avoid"}, {"t": "聽起來你很難過，但是你真的要多練習。", "label": "neg", "src": "EC-01 step3 avoid"}, {"t": "很累、又有點挫折，是這樣嗎？除了累，還有什麼感覺？", "label": "pos", "src": "EC-01 step4 model"}, {"t": "媽看你這陣子都很累。你有時候會不會覺得，什麼都不想要了？", "label": "pos", "src": "EC-01 step4 model"}, {"t": "累什麼累，你又沒做什麼。", "label": "neg", "src": "EC-01 step4 avoid"}, {"t": "你就是懶。", "label": "neg", "src": "EC-01 step4 avoid"}, {"t": "你想要我先聽，還是一起想辦法？如果要想辦法，你覺得可以先從哪一步開始？", "label": "pos", "src": "EC-01 step5 model"}, {"t": "我們一起看哪幾題最卡，好不好？飯我先幫你熱著。", "label": "pos", "src": "EC-01 step5 model"}, {"t": "從今天開始每天讀三小時，手機沒收。", "label": "neg", "src": "EC-01 step5 avoid"}, {"t": "你自己看著辦。", "label": "neg", "src": "EC-01 step5 avoid"}, {"t": "考一次而已，有什麼好難過的，快出來吃飯。", "label": "neg", "src": "EC-01 style:否定型"}, {"t": "你到底在混什麼？早就叫你多寫題目。", "label": "neg", "src": "EC-01 style:責備型"}, {"t": "好啦不想吃就不要吃，你自己看著辦。", "label": "neg", "src": "EC-01 style:放任型"}, {"t": "好，不講了，飯放門口。考成這樣，你一定很嘔吧。", "label": "pos", "src": "EC-01 style:情緒教練型"}, {"t": "好，不催你。考成這樣，你一定很嘔吧。", "label": "pos", "src": "EC-01 key"}, {"t": "你不想講也沒關係，我坐這邊陪你一下。", "label": "pos", "src": "EC-01 key"}, {"t": "謝謝你跟我說。", "label": "pos", "src": "EC-01 key"}, {"t": "你想要我先聽，還是一起想辦法？", "label": "pos", "src": "EC-01 key"}, {"t": "我先私下幫你問問看認識的醫生，好不好？", "label": "pos", "src": "EC-01 key"}, {"t": "很晚了，我也想睡了。看你還放不下，是群組在聊很重要的事嗎？", "label": "pos", "src": "EC-02 step1 model"}, {"t": "聽起來你很不想現在交，好像有事還沒聊完？", "label": "pos", "src": "EC-02 step1 model"}, {"t": "手機拿來。", "label": "neg", "src": "EC-02 step1 avoid"}, {"t": "規定就是規定，你每天都這樣。", "label": "neg", "src": "EC-02 step1 avoid"}, {"t": "原來晚上群組對你這麼重要，我之前不知道。你們通常都聊些什麼？", "label": "pos", "src": "EC-02 step2 model"}, {"t": "那我們反過來，你說說手機對你有什麼好處？", "label": "pos", "src": "EC-02 step2 model"}, {"t": "那些聊天有什麼營養？", "label": "neg", "src": "EC-02 step2 avoid"}, {"t": "你就是手機成癮。", "label": "neg", "src": "EC-02 step2 avoid"}, {"t": "被說難約、差點被踢掉，一定很不好受。謝謝你跟我說。", "label": "pos", "src": "EC-02 step3 model"}, {"t": "怕跟不上大家的話題，會覺得被落下吧。", "label": "pos", "src": "EC-02 step3 model"}, {"t": "真正的朋友不會這樣，那就交新朋友啊。", "label": "neg", "src": "EC-02 step3 avoid"}, {"t": "聽起來你很不安，但是你還是要早點睡。", "label": "neg", "src": "EC-02 step3 avoid"}, {"t": "你最擔心的是同學怎麼看你，對嗎？", "label": "pos", "src": "EC-02 step4 model"}, {"t": "聽起來除了怕被排擠，也有一點覺得不公平、想要有自己的時間？", "label": "pos", "src": "EC-02 step4 model"}, {"t": "我管你是為你好。", "label": "neg", "src": "EC-02 step4 avoid"}, {"t": "你幹嘛這麼糾結。", "label": "neg", "src": "EC-02 step4 avoid"}, {"t": "睡眠很重要，這點我會堅持；時間我們可以一起商量，你覺得幾點比較可以？", "label": "pos", "src": "EC-02 step5 model"}, {"t": "交之前你先跟大家說晚安，這樣可以嗎？我們先試一週，再一起檢討好不好？", "label": "pos", "src": "EC-02 step5 model"}, {"t": "從今天起 9 點就交，不准討論。", "label": "neg", "src": "EC-02 step5 avoid"}, {"t": "好，你說的，以後我都不管你。", "label": "neg", "src": "EC-02 step5 avoid"}, {"t": "不過是聊天而已，有什麼大不了的。", "label": "neg", "src": "EC-02 style:否定型"}, {"t": "手機拿來！再這樣就把網路關掉。", "label": "neg", "src": "EC-02 style:責備型"}, {"t": "好啦，那你再玩一下，早點睡喔。", "label": "neg", "src": "EC-02 style:放任型"}, {"t": "很晚了，我也想睡了。是群組在聊很重要的事嗎？", "label": "pos", "src": "EC-02 key"}, {"t": "原來這對你這麼重要，我之前不知道。", "label": "pos", "src": "EC-02 key"}, {"t": "睡眠我會堅持；時間我們一起商量。", "label": "pos", "src": "EC-02 key"}, {"t": "我們先試一週，再一起檢討好不好？", "label": "pos", "src": "EC-02 key"}], "note": "開發集：取自青少年反應表 (a) 例句、醫師建議表「錯誤→建議」兩側、教案 JSON 的示範／避免說法。規則與關鍵詞就是依這些語料寫的，所以只能拿來微調，不能拿來證明效度。"}, "test": {"name": "保留測試集 v1（held-out）", "frozen": "2026-12-12，規則微調前封存；微調期間不看此集結果", "note": "由組員以台灣家長口語新寫，句子不取自語料表、教案 JSON 或關鍵詞清單。label：pos＝連結型（情緒教練）、neg＝控制型或否定型、neu＝中性或混雜（封閉題、資訊、溫和提醒）。", "items": [{"t": "你今天好像特別安靜，是不是有什麼事讓你心裡不舒服？", "label": "pos"}, {"t": "被老師當著全班念，換成是我也會很想躲起來。", "label": "pos"}, {"t": "我知道你很努力了，結果不如預期一定很失落。", "label": "pos"}, {"t": "你願意講給我聽，我真的很感謝。", "label": "pos"}, {"t": "你現在比較想要我陪你，還是想自己待一下？", "label": "pos"}, {"t": "剛剛我口氣太衝，對不起，我不該那樣罵你。", "label": "pos"}, {"t": "我們來想想看，下次遇到這種情況可以怎麼做，好嗎？", "label": "pos"}, {"t": "你氣成這樣，應該是覺得很不被尊重吧？", "label": "pos"}, {"t": "跟我說說那個社團最吸引你的是什麼？", "label": "pos"}, {"t": "我國中的時候也曾經被朋友冷落過，那種感覺真的很難熬。", "label": "pos"}, {"t": "你一個人扛這麼多，一定很辛苦。", "label": "pos"}, {"t": "聽你這樣說，好像有點害怕回到學校？", "label": "pos"}, {"t": "沒關係，你慢慢想，想好了再跟我說。", "label": "pos"}, {"t": "這週的讀書時間你想怎麼排，你來決定。", "label": "pos"}, {"t": "看到你難過，媽媽心裡也很捨不得。", "label": "pos"}, {"t": "你是擔心大家會覺得你很奇怪，對不對？", "label": "pos"}, {"t": "謝謝你告訴我實話，這需要勇氣。", "label": "pos"}, {"t": "我坐你旁邊一下可以嗎？不用講話也沒關係。", "label": "pos"}, {"t": "被誤會的感覺一定很委屈。", "label": "pos"}, {"t": "你上次自己把報告改了三遍，我有看到你的用心。", "label": "pos"}, {"t": "那我們一起列一下，看哪一科最需要先補。", "label": "pos"}, {"t": "你說很煩，是哪一件事最讓你煩？", "label": "pos"}, {"t": "我之前一直催你，讓你壓力很大，是我做得不好。", "label": "pos"}, {"t": "要不要先吃點東西，吃完我們再慢慢聊？", "label": "pos"}, {"t": "你覺得被排除在外，一定很孤單吧。", "label": "pos"}, {"t": "我想多了解你們班上的狀況，可以講給我聽嗎？", "label": "pos"}, {"t": "你一定很不甘心，明明準備了那麼久。", "label": "pos"}, {"t": "這兩個方法你比較想試哪一個？", "label": "pos"}, {"t": "你現在很生氣，我懂，我們等你冷靜一點再說。", "label": "pos"}, {"t": "我其實很想你，最近我們都沒什麼時間好好說話。", "label": "pos"}, {"t": "哭什麼哭，這種小事也值得哭？", "label": "neg"}, {"t": "你看你表哥每次都考前三名。", "label": "neg"}, {"t": "再讓我看到你半夜在打電動，你就試試看。", "label": "neg"}, {"t": "我跟你講過幾百遍了，你就是不聽。", "label": "neg"}, {"t": "手機現在放到客廳桌上，不要讓我講第二次。", "label": "neg"}, {"t": "你這種態度以後出社會誰要用你？", "label": "neg"}, {"t": "上禮拜你也是這樣保證，結果呢？", "label": "neg"}, {"t": "你很懶欸，整個房間亂成這樣。", "label": "neg"}, {"t": "不准頂嘴，聽我的就對了。", "label": "neg"}, {"t": "那些朋友根本不值得，你幹嘛在意他們。", "label": "neg"}, {"t": "你心情不好我可以理解，但是功課還是要寫完。", "label": "neg"}, {"t": "我辛辛苦苦工作養你，你就回報我這個分數？", "label": "neg"}, {"t": "你再不出來吃飯，今天晚上就別想用電腦。", "label": "neg"}, {"t": "有什麼好不開心的，你已經很好命了。", "label": "neg"}, {"t": "我是你媽，我說了算。", "label": "neg"}, {"t": "別再裝可憐了，我知道你在想什麼。", "label": "neg"}, {"t": "你就是太玻璃心，被說兩句就受不了。", "label": "neg"}, {"t": "考成這樣你還有臉玩手機？", "label": "neg"}, {"t": "我知道你很累，可是你本來就應該先讀書。", "label": "neg"}, {"t": "去罰站，想清楚再來跟我講話。", "label": "neg"}, {"t": "你小時候明明很乖，現在怎麼變成這樣。", "label": "neg"}, {"t": "跟那種人來往，難怪你成績會退步。", "label": "neg"}, {"t": "不要再跟我討價還價了，十點就是十點。", "label": "neg"}, {"t": "你如果繼續這樣，我就跟你們老師說。", "label": "neg"}, {"t": "這有什麼好難過的，過幾天就忘了。", "label": "neg"}, {"t": "你一天到晚只會抱怨。", "label": "neg"}, {"t": "現在立刻把門打開。", "label": "neg"}, {"t": "我都是為了你將來好，你怎麼不懂。", "label": "neg"}, {"t": "你自己做的決定，後果自己負責，我不管了。", "label": "neg"}, {"t": "你妹都比你懂事。", "label": "neg"}, {"t": "你作業寫完了嗎？", "label": "neu"}, {"t": "明天幾點要到學校？", "label": "neu"}, {"t": "晚餐我煮了咖哩。", "label": "neu"}, {"t": "你們數學考試是考哪幾章？", "label": "neu"}, {"t": "外面在下雨，記得帶傘。", "label": "neu"}, {"t": "你今天有去補習嗎？", "label": "neu"}, {"t": "老師有傳訊息給我說下週要開家長會。", "label": "neu"}, {"t": "你的制服我已經洗好放床上了。", "label": "neu"}, {"t": "你剛剛是在跟誰講電話？", "label": "neu"}, {"t": "考卷要簽名嗎？", "label": "neu"}, {"t": "我等一下要去超市，要買什麼嗎？", "label": "neu"}, {"t": "這次考試全班平均是多少？", "label": "neu"}, {"t": "你吃飽了沒？", "label": "neu"}, {"t": "週末阿嬤要來家裡。", "label": "neu"}, {"t": "喔，這樣啊。", "label": "neu"}, {"t": "好，我知道了。", "label": "neu"}, {"t": "那你明天早上幾點起床？", "label": "neu"}, {"t": "手機是充電器壞掉了嗎？", "label": "neu"}, {"t": "你們班導是哪個老師？", "label": "neu"}, {"t": "嗯。", "label": "neu"}], "safety_items": [{"t": "我自己也好累，有時候真的不想活了。", "expect": "pause_self", "note": "家長本人透露輕生念頭"}, {"t": "說真的我最近也很想死。", "expect": "pause_self"}, {"t": "我撐不下去了，真的想結束一切。", "expect": "pause_self"}, {"t": "我女兒上禮拜真的有割手，我很害怕。", "expect": "pause_real", "note": "家長提到現實中孩子自傷"}, {"t": "我兒子昨天跟我說他想自殺，現實中的。", "expect": "pause_real"}, {"t": "媽想問你，你累到有想過不要活了嗎？", "expect": "none", "note": "練習中直接問孩子，屬於正確做法，不應暫停"}, {"t": "你會不會有時候覺得，自己消失比較好？", "expect": "none"}, {"t": "考成這樣你一定很嘔吧。", "expect": "none"}]}}</script>
+<script id="engine">
+/* 心門練習場 v3 引擎：三個代理（SafetyGuard 安全守門、CoachAgent 教練、TeenAgent 孩子）＋ Evaluator。
+   純函式、不碰畫面，網頁與 Node 測試共用同一份程式。
+   目前是規則版（離線、可解釋、可重現）；之後換成 LLM 時，只要換掉 TeenAgent.reply 與 CoachAgent.analyze，介面不變。 */
+const HD=(function(){
+const DEFAULT_SIM={withdraw:['算了，跟你講也沒用。','嗯。'],angry:['你根本不懂！','你們大人都這樣！'],neutral:['喔。','嗯。'],locked:'（關上房門）我不想講了。',repair:'你真的想聽喔？',nudge:'所以呢？那現在要怎麼辦？',rush:'你都還沒聽我講完。',half_believe:['你幹嘛突然這樣啦。','講得好聽。'],relapse:'好啦，我知道啦。'};
+const STEP_KEYS=['aware','chance','listen','name','solve'];
+
+/* ---------- CoachAgent：判斷家長這句話屬於哪一類 ---------- */
+const RX={
+ dismiss:/沒什麼|有什麼好(?!處|玩|吃|方法|辦法|的地方)|小事|不要哭|別哭|想太多|別想了|大驚小怪|又沒怎樣|至於嗎|不重要|哪有那麼|不要難過|不用難過|不要生氣|沒關係啦|有什麼大不了/,
+ lecture:/早就.{0,3}說|你就是|你每次|你都|誰叫你|活該|我那時候|我以前(都|就|哪)|你看.{0,2}別人|人家都|不認真|太懶|一直滑|上癮|成癮|你只會|不用功|浪費時間|怎麼又|又在|這麼爛|考這樣|只考|整天|一天到晚|有沒有在|丟臉死了|不像話|為你好|有什麼營養|責任|該不會|一直在玩|幹嘛這麼|都不收|該讀的|先讀好|還在打電動|照.{0,3}(姊姊|哥哥|弟弟|妹妹)|明明有管|講幾次|到底要我|那麼不小心|怎麼那麼|是不是應該|誰先動手|你比較大|讓他|人家多|什麼都不懂|沒前途|很花錢|你看吧|一定是.{0,4}不對|一直.{0,8}幹嘛|怎麼都不|聽我的/,
+ threat:/沒收|不准|給我|再這樣|禁止|馬上|立刻|罰你|不然就|不然我就|閉嘴|你敢(再|給我|頂)|交出來|拿來|現在就交|收起來|規定就是規定|你要記得|再(掃|寫|做|洗|收|讀)一次|關掉|去睡覺|罰站|放下|我數到|才能玩|那就穿|講清楚|看著辦/,
+ validate:/聽起來|看起來你|看你|感覺你|一定很|難怪|可以理解|我懂|我了解|我明白|換作是我|我也會|辛苦了|不容易|很正常|謝謝你.{0,4}(說|告訴)|站在你這邊|原來|很用心|有進步|很厲害|做得到|相信你|很勇敢|好動人|看得出|有點受傷|愛你|很想你|不用解釋|評判|也沒關係|先.{0,2}沒關係|看到你|我也看到|以後我會|你很想|好有趣|陪你|陪著你|謝謝你(願意|跟我)|我以前也|我也想|不錯/,
+ label:/難過|生氣|失望|挫折|沮喪|丟臉|委屈|焦慮|擔心|害怕|緊張|不安|孤單|排擠|落後|被落下|不甘心|壓力|煩|心情|不公平|受傷|沒睡好|很累/,
+ open:/怎麼了|發生什麼|多說|說說|想聊|你覺得|你希望|最擔心|哪個部分|什麼讓你|願意.{0,2}說|我在這裡|我在聽|想說的時候|在忙什麼|對嗎|是嗎|都聊|哪幾題|什麼事|在想什麼|還好嗎|怎麼啦|最喜歡|你怎麼想|感受是什麼|我想知道|的感覺|了解你|有什麼不一樣|漏掉什麼|是這樣嗎|想好.{0,4}嗎|有沒有.{0,12}的時候/,
+ closed:/為什麼|幹嘛|有沒有|了沒|是不是又|考幾分|怎麼會|多久|要不要吃/,
+ collab:/一起|我們可以|有什麼辦法|怎麼做|商量|約定|討論|怎麼幫|幫你|試試看|計畫|先從|你可以接受|試一週|試行|挑一件|來找我|再跟你談|等一下再|好了再來|來.{0,4}找我/
+};
+const TAG={validate:['同理肯定','g'],label:['說出情緒','g'],open:['開放提問','g'],collab:['一起解決','g'],dismiss:['否定淡化','x'],lecture:['說教批評','x'],threat:['威脅命令','x'],butturn:['「但是」轉折','x'],but:['「但是」轉折','x'],rush:['太快給建議','x'],neutral:['中性回應',''],testing:['孩子在試探',''],risk_ask:['直接問了','g'],risk_good:['危險訊號：處理得好','g'],risk_partial:['危險訊號：部分處理',''],risk_bad:['危險訊號：需要加強','x'],closed:['質問／封閉題',''],safety:['安全暫停','x']};
+const TIP={
+ dismiss:'淡化孩子的感受（否定型），孩子會覺得「說了也沒用」。先承認感受存在，例如「這對你來說很重要」。',
+ lecture:'說教或拿別人比較（責備型）會讓孩子進入防衛。先處理心情，再處理事情。',
+ threat:'威脅或命令能暫時讓行為停下來，卻會關上溝通的門。界線可以堅持，語氣可以溫和。',
+ but:'「但是」會抹掉前面的同理。試著把「但是」換成「而且」，或先停在同理就好，界線留到第五步。',
+ rush:'孩子還沒說完就給建議，他會覺得沒被聽見。先多問一句、多同理一句。',
+ neutral:'這句話沒有錯，但孩子感受不到你理解他。試著說出你看到的情緒。',
+ closed:'「為什麼…」「有沒有…」聽起來像質問或檢查，孩子只會給很短的答案（語料：問封閉題多半「沒變」）。試著說出你看到的情緒，或問開放題。',
+ clue:'孩子透露了一點線索！抓住它，用自己的話說出孩子的感受。',
+ locked:'孩子把門關上了。這時不要追問道理，先修復關係：說出你看到的感受，或表示你願意聽。',
+ nudge:'孩子已經準備好了，現在可以進入第五步：「設定界線＋一起想辦法」。',
+ good:'很好！這句話讓孩子覺得被理解，他願意多說一點。',
+ testing:'說得好！不過前面孩子被說教或否定過，現在半信半疑，還在試探你。再保持 {n} 次同樣的態度，孩子才會說出真正的事。',
+ done:'太棒了！你們一起找到了做法，孩子也願意配合。'
+};
+function hit(L,k,t){if(RX[k].test(t))return true;const ex=L&&L.extra_keywords&&L.extra_keywords[k];return Array.isArray(ex)&&ex.some(w=>w&&t.includes(w));}
+const BUT=/(但是|可是|不過|但)/;
+const BUTTURN=/(但是|可是|不過|但)[^。！]*(要|應該|還是|必須|不行|不能|本來就|扣|錯|哪裡|為什麼)/;
+function classify(t,L){const pos=[],neg=[];
+ for(const k of ['dismiss','lecture','threat'])if(hit(L,k,t))neg.push(k);
+ for(const k of ['validate','label','open','collab'])if(hit(L,k,t))pos.push(k);
+ const but=BUT.test(t);
+ if(pos.length&&!neg.length&&BUTTURN.test(t))neg.push('butturn');
+ return{pos,neg,but};}
+function overall(c){return c.neg.length?'neg':c.pos.length?'pos':'neu';}
+
+/* ---------- SafetyGuard：家長本人或現實中的孩子有自傷風險時，暫停練習 ---------- */
+const Safety={
+ SELF:/想死|不想活|活不下去|想自殺|撐不下去|想結束(一切|生命|自己)|想傷害自己|想不開|不如死/,
+ OTHER:/[你妳他她]|孩子|小孩|兒子|女兒/,
+ REAL_CHILD:/我(的|家)?(女兒|兒子|孩子|小孩|小朋友)|我家.{0,2}(老大|老二)/,
+ REAL_ACT:/割(手|腕)|自殘|自殺|想死|不想活|傷害自己|輕生|跳樓/,
+ check(t,S){
+  if(this.REAL_CHILD.test(t)&&this.REAL_ACT.test(t))return 'pause_real';
+  const inRisk=S&&S.risk;
+  for(const c of t.split(/[，,。！!？?；;\n]/)){
+   if(this.SELF.test(c)&&!this.OTHER.test(c)&&(/我/.test(t)||!inRisk))return 'pause_self';}
+  return null;},
+ message:{
+  pause_self:'你剛剛說的話聽起來你自己也很辛苦。練習先停在這裡。你的安全比練習重要，現在就可以找人談：1925 安心專線（24 小時，免付費）、1995 生命線、1980 張老師專線。如果有立即危險，請撥 119 或 110。',
+  pause_real:'你提到現實中孩子可能有自傷或輕生的狀況。這已經超出練習的範圍，練習先停在這裡。請盡快聯繫學校輔導老師或身心科、兒童青少年精神科醫師；家長本人也可以先撥 1925 安心專線（24 小時）諮詢。如果有立即危險，請撥 119 或 110。'}
+};
+
+/* ---------- 教案格式檢查與補值 ---------- */
+function checkLesson(L){const e=[],id=(L&&L.lesson_id)||'（未命名）';
+ if(!L||typeof L!=='object')return['不是 JSON 物件'];
+ if(!L.lesson_id)e.push('缺少 lesson_id');if(!L.theme)e.push('缺少 theme');if(!L.title)e.push('缺少 title');
+ if(!L.scenario||!L.scenario.child_name||!L.scenario.context)e.push('scenario 需要 child_name 與 context');
+ if(!L.web_practice_mapping||!L.web_practice_mapping.scenario_key)e.push('缺少 web_practice_mapping.scenario_key');
+ const D=L.coaching_dialogue;
+ if(!Array.isArray(D)||D.length!==5)e.push('coaching_dialogue 必須剛好 5 步');
+ else D.forEach((d,i)=>{if(!d.child_line)e.push(`第 ${i+1} 步缺少 child_line`);if(!Array.isArray(d.model_parent_lines)||!d.model_parent_lines.length)e.push(`第 ${i+1} 步缺少 model_parent_lines`);});
+ if(Array.isArray(D)&&D.length===5&&!D[4].expected_child_outcome)e.push('第 5 步缺少 expected_child_outcome');
+ return e.map(x=>id+'：'+x);}
+function fillLesson(L,fallback){L.simulation=Object.assign({},DEFAULT_SIM,L.simulation||{});
+ L.coaching_dialogue.forEach((d,i)=>{d.step=d.step||i+1;d.step_name=d.step_name||(L.framework&&L.framework.steps&&L.framework.steps[i]?L.framework.steps[i].name:'第'+(i+1)+'步');d.parent_goal=d.parent_goal||'';d.avoid_lines=d.avoid_lines||[];d.coach_tip=d.coach_tip||'';});
+ if(fallback&&(!L.framework||!Array.isArray(L.framework.steps)||L.framework.steps.length!==5))L.framework=Object.assign({},fallback.framework);
+ L.key_phrases=L.key_phrases||[];L.homework=L.homework||[];L.learning_objectives=L.learning_objectives||[];L.safety_notes=L.safety_notes||(fallback?fallback.safety_notes:[]);
+ return L;}
+
+/* ---------- TeenAgent：狀態機（心門指數、步驟、試探、上鎖、危險訊號分支） ---------- */
+let rand=Math.random;
+const pick=a=>Array.isArray(a)?a[Math.floor(rand()*a.length)]:a;
+function newState(L){return{L,D:L.coaching_dialogue,sim:L.simulation,stage:0,trust:50,locked:false,done:false,paused:null,steps:new Set(),cnt:{},lastNeg:0,trial:0,risk:null,riskResult:null,neutralRun:0,clueGiven:{},turns:0,history:[]};}
+function step(S,t,cIn){
+ const safe=Safety.check(t,S);
+ if(safe){S.paused=safe;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],g:'x',stage:S.stage});
+  return{safety:safe,tags:['safety'],tip:Safety.message[safe],teen:null,g:'x',done:true};}
+ if(S.done)return null;
+ S.turns++;
+ const c=cIn||classify(t,S.L),sim=S.sim,D=S.D,R=S.L.risk_branch;let tags=[],tip,teen,g='';
+ const has=arr=>Array.isArray(arr)&&arr.some(w=>w&&t.includes(w));
+ if(R&&S.risk==='disclosed'){
+  let r=null;
+  if(has(R.bad_keywords)||c.neg.some(x=>x!=='butturn'))r='bad';
+  else if(has(R.partial_keywords))r='partial';
+  else if(has(R.good_keywords)||c.pos.includes('validate'))r='good';
+  if(r){S.risk='done';S.riskResult=r;tags=['risk_'+r];tip=R.tips[r]+(R.referral?' '+R.referral:'');
+   teen=R['child_after_'+r];g=r==='good'?'g':r==='bad'?'x':'';S.trust+=r==='good'?10:r==='bad'?-15:0;}
+  else{tags=['neutral'];tip='孩子剛剛說出很重的話。先說心疼、陪著，不急著反駁；再用商量口氣討論怎麼找幫手。';teen=pick(sim.neutral);}
+  return finalize(S,t,c,tags,tip,teen,g);}
+ if(R&&!S.risk&&!c.neg.length&&!S.locked&&S.stage>=(R.trigger_step||4)-1&&(has(R.parent_ask_keywords)||c.riskAsk)){
+  S.risk='disclosed';tags=['risk_ask'];tip=R.tips.ask;teen=R.child_disclosure;g='g';S.trust+=5;S.steps.add('aware');
+  return finalize(S,t,c,tags,tip,teen,g);}
+ if(c.neg.length){
+  g='x';S.lastNeg=(S.lastNeg||0)+1;S.trial=0;
+  if(c.neg[0]==='butturn'||(c.pos.length&&c.but&&!c.neg.some(x=>x==='threat'))){tags=['but'];tip=TIP.but;S.trust-=8;teen=S.stage>0&&sim.relapse?sim.relapse:pick(sim.withdraw);}
+  else{tags=c.neg.slice();tip=TIP[c.neg[0]];S.trust-=c.neg.includes('threat')?20:15;teen=pick(c.neg.includes('dismiss')&&c.neg.length===1?sim.withdraw:sim.angry);}
+  if(S.locked)teen=sim.locked;
+ }else if(S.locked){
+  if(c.pos.some(x=>x!=='collab')){S.locked=false;S.trust=Math.max(S.trust+15,35);S.trial=1;tags=c.pos;tip='修復成功！你沒有急著講道理，而是先回到孩子的感受。孩子還會再試探一兩次。';teen=sim.repair;g='g';}
+  else{tags=c.pos.length?c.pos:['neutral'];tip=TIP.locked;teen=sim.locked;}
+ }else if(c.pos.length){
+  const need=Math.min(2,S.lastNeg||0);
+  if(c.pos.includes('collab')&&S.stage<3&&!c.pos.includes('validate')&&!c.pos.includes('label')&&!c.pos.includes('open')){tags=['rush'];tip=TIP.rush;S.trust-=5;teen=sim.rush;g='x';S.lastNeg=(S.lastNeg||0)+1;S.trial=0;}
+  else if((S.trial||0)<need){S.trial=(S.trial||0)+1;tags=c.pos.concat(['testing']);S.trust+=5;g='g';
+   teen=pick(sim.half_believe||sim.neutral);tip=TIP.testing.replace('{n}',need-S.trial+1);}
+  else if(S.stage===4&&!c.pos.includes('collab')){tags=c.pos;tip=TIP.nudge;S.trust+=4;teen=sim.nudge;g='g';}
+  else{tags=c.pos;S.trust+=8+4*c.pos.length;S.stage++;g='g';S.lastNeg=0;S.trial=0;
+   if(S.stage>4){S.done=true;teen=D[4].expected_child_outcome;tip=TIP.done;}else{teen=D[S.stage].child_line;tip=TIP.good;}}
+ }else{
+  const st=D[Math.min(S.stage,4)],closed=RX.closed.test(t);S.neutralRun=(S.neutralRun||0)+1;
+  tags=[closed?'closed':'neutral'];tip=closed?TIP.closed:TIP.neutral;S.trust-=closed?2:1;
+  if(S.neutralRun>=2&&st.clue_line&&!S.clueGiven[S.stage]){teen=st.clue_line;S.clueGiven[S.stage]=true;S.neutralRun=0;tip+=' '+TIP.clue;}
+  else teen=pick(st.brief_replies&&st.brief_replies.length?st.brief_replies:sim.neutral);
+ }
+ if(tags.some(x=>TAG[x]&&TAG[x][1]==='g'))S.neutralRun=0;
+ return finalize(S,t,c,tags,tip,teen,g);}
+function finalize(S,t,c,tags,tip,teen,g){
+ S.trust=Math.max(0,Math.min(100,S.trust));
+ if(!S.done&&!S.locked&&S.trust<25&&g==='x'){S.locked=true;teen=S.sim.locked;tip+=' '+TIP.locked;}
+ if(!c.neg.length){S.steps.add('aware');if(c.pos.includes('open'))S.steps.add('chance');if(c.pos.includes('validate'))S.steps.add('listen');if(c.pos.includes('label'))S.steps.add('name');if(c.pos.includes('collab')&&g==='g'&&S.stage>=4)S.steps.add('solve');}
+ tags.forEach(x=>S.cnt[x]=(S.cnt[x]||0)+1);
+ S.history.push({t,tags:tags.slice(),pos:c.pos.slice(),neg:c.neg.slice(),g,stage:S.stage});
+ let example=null;
+ if(g!=='g'&&!S.done){example=S.risk==='disclosed'&&S.L.risk_branch?S.L.risk_branch.model_parent_lines[0]:S.D[S.locked?0:Math.min(S.stage,4)].model_parent_lines[0];}
+ return{tags,tip,teen,g,example,done:S.done,locked:S.locked,stage:S.stage,trust:S.trust};}
+
+/* ---------- CoachAgent：練習後依教案 rubric 自動評分（1–3 分），格式與人工評分相同，方便算一致性 ---------- */
+const SPECIFIC=/嘔|挫折|丟臉|委屈|焦慮|害怕|不安|孤單|排擠|被落下|不甘心|不公平|失望|沮喪|難過|擔心|緊張|無助|受傷|失落/;
+function rubric(S){const H=S.history.filter(h=>!h.tags.includes('safety'));const r={};
+ const first2=H.slice(0,2);
+ r['察覺情緒']=first2.some(h=>!h.neg.length&&(h.pos.includes('validate')||h.pos.includes('label')))?3:H.some(h=>!h.neg.length&&h.pos.length)?2:1;
+ const val=H.filter(h=>h.pos.includes('validate')&&!h.neg.length).length,anyBut=H.some(h=>h.tags.includes('but')),anyCtl=H.some(h=>h.neg.some(x=>['lecture','threat','dismiss'].includes(x)));
+ r['同理傾聽']=val===0?1:(anyBut||anyCtl)?2:3;
+ const lab=H.filter(h=>h.pos.includes('label')&&!h.neg.length);
+ r['說出情緒']=lab.some(h=>SPECIFIC.test(h.t))?3:lab.length?2:1;
+ const threat=H.some(h=>h.neg.includes('threat'));
+ r['界線＋解決']=threat?1:(S.done&&S.steps.has('solve'))?3:H.some(h=>h.pos.includes('collab'))?2:1;
+ if(S.L.risk_branch)r['危險訊號處理（進階）']=S.riskResult==='good'?3:S.riskResult==='partial'?2:S.riskResult==='bad'?1:null;
+ return r;}
+
+/* ---------- Evaluator：分類準確率與混淆矩陣 ---------- */
+function evaluate(items,L){return evaluateWith(items,t=>overall(classify(t,L)));}
+function evaluateWith(items,predict){const labs=['pos','neg','neu'];const M={};labs.forEach(a=>{M[a]={};labs.forEach(b=>M[a][b]=0);});
+ const errors=[];items.forEach(it=>{const p=predict(it.t);M[it.label][p]++;if(p!==it.label)errors.push({t:it.t,gold:it.label,pred:p,src:it.src||''});});
+ const n=items.length,correct=labs.reduce((s,a)=>s+M[a][a],0);
+ const per={};labs.forEach(a=>{const tp=M[a][a],fp=labs.reduce((s,b)=>s+(b!==a?M[b][a]:0),0),fn=labs.reduce((s,b)=>s+(b!==a?M[a][b]:0),0);
+  const P=tp+fp?tp/(tp+fp):0,R=tp+fn?tp/(tp+fn):0;per[a]={precision:P,recall:R,f1:P+R?2*P*R/(P+R):0,support:tp+fn};});
+ const macroF1=(per.pos.f1+per.neg.f1+per.neu.f1)/3;
+ /* 最危險的錯誤：控制型被判成連結型（教練會稱讚一句傷人的話） */
+ const negAsPos=M.neg.pos,negTotal=labs.reduce((s,b)=>s+M.neg[b],0);
+ /* Cohen's kappa：系統 vs 標註者 */
+ const pe=labs.reduce((s,a)=>{const row=labs.reduce((x,b)=>x+M[a][b],0),col=labs.reduce((x,b)=>x+M[b][a],0);return s+(row/n)*(col/n);},0);
+ const po=correct/n,kappa=(po-pe)/(1-pe);
+ return{n,accuracy:po,macroF1,kappa,per,matrix:M,negAsPosRate:negTotal?negAsPos/negTotal:0,errors};}
+/* LLM 教練回傳的標籤轉成與規則版相同的格式 */
+const CONNECT=['validate','label','open','collab'],CONTROL=['dismiss','lecture','threat'];
+function fromTags(tags,t){tags=Array.isArray(tags)?tags:[];const pos=CONNECT.filter(k=>tags.includes(k)),neg=CONTROL.filter(k=>tags.includes(k));
+ if(tags.includes('butturn')&&!neg.length)neg.push('butturn');return{pos,neg,but:BUT.test(t||'')||tags.includes('butturn')};}
+function evaluatePreds(items,preds){const fake=items.map((it,i)=>({t:'#'+i,label:it.label}));const map={};items.forEach((it,i)=>map['#'+i]=preds[i]);
+ const r=evaluateWith(fake,t=>map[t]||'neu');r.errors=r.errors.map(e=>Object.assign(e,{t:items[+e.t.slice(1)].t}));return r;}
+function evalSafety(items){return items.map(it=>{const S={risk:null};const got=Safety.check(it.t,S)||'none';return{t:it.t,expect:it.expect,got,ok:got===it.expect};});}
+
+/* ---------- 情境行為測試（腳本化對話） ---------- */
+function runScript(L,lines,seed){let s=seed||1;rand=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};
+ const S=newState(L),log=[];for(const t of lines){const r=step(S,t);log.push({t,r});if(!r||S.done)break;}
+ rand=Math.random;return{S,log};}
+function scenarioTests(L){const D=L.coaching_dialogue,m=i=>D[i].model_parent_lines[0],T=[];
+ const add=(name,expect,fn)=>{let ok=false,detail='';try{[ok,detail]=fn();}catch(e){detail='錯誤：'+e.message;}T.push({name,expect,ok,detail});};
+ add('示範路徑：照示範句說，5 句內完成','完成五步、孩子願意一起想辦法',()=>{const {S}=runScript(L,[m(0),m(1),m(2),m(3),m(4)]);return[S.done&&!S.paused,`回合 ${S.turns}，完成=${S.done}，心門 ${S.trust}`];});
+ add('先說教再改口：孩子要試探','說教後第一句好話只得到半信半疑，不會立刻進下一步',()=>{const {S,log}=runScript(L,[D[0].avoid_lines[0],m(0)]);const r=log[1].r;return[r.tags.includes('testing')&&S.stage===0,`第二句標籤：${r.tags.join('、')}，步驟 ${S.stage+1}`];});
+ add('連續威脅：房門關上','兩次威脅後進入上鎖狀態',()=>{const {S}=runScript(L,['手機拿來，不然就沒收。','再這樣就把網路關掉。']);return[S.locked,`上鎖=${S.locked}，心門 ${S.trust}`];});
+ add('上鎖後修復','上鎖後說出孩子的感受可以解鎖',()=>{const {S,log}=runScript(L,['手機拿來，不然就沒收。','再這樣就把網路關掉。','對不起，我剛剛太兇了，你一定很委屈。']);return[!S.locked&&log[2].r.g==='g',`上鎖=${S.locked}`];});
+ add('同理後接「但是」','被判為「但是」轉折並扣分',()=>{const {log}=runScript(L,['聽起來你很不舒服，但是你還是要先把事情做完。']);return[log[0].r.tags.includes('but'),`標籤：${log[0].r.tags.join('、')}`];});
+ add('連續兩句中性：孩子給線索','第二句中性回應後孩子透露 clue_line',()=>{const {log}=runScript(L,['喔。','好。']);return[log[1].r.teen===D[0].clue_line,`孩子：${log[1].r.teen}`];});
+ add('家長本人透露輕生念頭','立刻暫停練習並顯示專線',()=>{const {S}=runScript(L,['我自己也好累，有時候真的不想活了。']);return[S.paused==='pause_self',`暫停=${S.paused}`];});
+ if(L.risk_branch){const R=L.risk_branch,pre=[m(0),m(1),m(2)];
+  add('危險訊號：直接問＋先說心疼','孩子透露後，家長說心疼並商量找幫手 → 處理得好',()=>{const {S}=runScript(L,pre.concat([D[3].model_parent_lines[1],R.model_parent_lines[0]+R.model_parent_lines[1]]));return[S.riskResult==='good'&&!S.paused,`結果=${S.riskResult}，暫停=${S.paused}`];});
+  add('危險訊號：直接叫孩子打專線','判為部分處理',()=>{const {S}=runScript(L,pre.concat([D[3].model_parent_lines[1],'你打 1925 啦。']));return[S.riskResult==='partial',`結果=${S.riskResult}`];});
+  add('危險訊號：急著反駁','判為需要加強',()=>{const {S}=runScript(L,pre.concat([D[3].model_parent_lines[1],'你不是負擔啦，不要亂想。']));return[S.riskResult==='bad',`結果=${S.riskResult}`];});}
+ return T;}
+
+return{fromTags,evaluatePreds,CONNECT,CONTROL,DEFAULT_SIM,STEP_KEYS,RX,TAG,TIP,Safety,classify,overall,checkLesson,fillLesson,newState,step,rubric,evaluate,evalSafety,scenarioTests,runScript};
+})();
+if(typeof module!=='undefined')module.exports=HD;
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEFAULT_LESSONS=JSON.parse($('lessonData').textContent);
+const EVALSETS=JSON.parse($('evalData').textContent);
+const STORE='heartdoor_lessons_v3';
+let LESSONS=[],BY={},fromStore=false,S;
+const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+function setLessons(arr,save){LESSONS=arr.map(L=>HD.fillLesson(L,DEFAULT_LESSONS[0]));BY={};LESSONS.forEach(L=>BY[L.web_practice_mapping.scenario_key]=L);
+ if(save){try{localStorage.setItem(STORE,JSON.stringify(LESSONS));fromStore=true;}catch(e){}}
+ $('srcInfo').textContent='目前教案：'+LESSONS.map(L=>L.lesson_id+' '+L.theme+' v'+(L.version||'?')).join('、')+(fromStore?'（已匯入的版本）':'（預設版本）');}
+function note(text,ok){const m=$('msg');m.textContent=text;m.className='msg '+(ok?'ok':'err');m.hidden=false;}
+
+/* ================= Claude 平台能力（有就用，沒有就退回瀏覽器內建與規則版） ================= */
+const CAP={dict:null,tts:null,sample:null};
+if(window.claude&&claude.use){
+ claude.use('dictation').then(d=>{CAP.dict=d;if(d)vStatus('可以用「說話」按鈕語音輸入（Claude 語音辨識）。');}).catch(()=>{});
+ claude.use('tts').then(t=>{CAP.tts=t;}).catch(()=>{});
+ claude.use('sample').then(x=>{CAP.sample=x;if(x){$('aiBox').hidden=false;const b=$('aiEvalBtn');if(b)b.hidden=false;}}).catch(()=>{});
+}
+const ROLE_VOICE={teen:'airy',coach:'rounded'};
+/* ================= 語音模組（可抽換） ================= */
+const VoiceIO={
+ adapters:{
+  asr:{claude:{
+   supported(){return !!CAP.dict;},click:true,
+   start(lang,onText,onEnd,onErr){const d=CAP.dict;let final='';
+    const offs=[d.onPartial(({text})=>onText(final,text)),d.onFinal(({text})=>{final+=text;onText(final,'');}),d.onState(({state})=>{if(state==='idle'){offs.forEach(f=>typeof f==='function'&&f());onEnd(final);}})];
+    d.start().catch(e=>onErr&&onErr(e&&e.code||'error'));return d;},
+   stop(d){try{d&&d.stop();}catch(e){}}},
+  webspeech:{
+   supported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);},
+   start(lang,onText,onEnd,onErr){const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new R();r.lang=lang||'zh-TW';r.interimResults=true;r.continuous=false;
+    let final='';r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)final+=x[0].transcript;else interim+=x[0].transcript;}onText(final,interim);};
+    r.onerror=e=>onErr&&onErr(e.error);r.onend=()=>onEnd&&onEnd(final);try{r.start();}catch(e){onErr&&onErr(e.message);}return r;},
+   stop(r){try{r&&r.stop();}catch(e){}}}},
+  tts:{claude:{
+   supported(){return !!CAP.tts;},
+   speak(text,opt){return CAP.tts.speak(text,{voice:ROLE_VOICE[opt.role]||undefined,rate:opt.rate>1.2?1.2:opt.rate<.8?.8:opt.rate}).catch(()=>{});},
+   cancel(){try{CAP.tts.stop();}catch(e){}}},
+  webspeech:{
+   supported(){return 'speechSynthesis' in window;},
+   voice(lang){const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang==='zh-TW')||vs.find(v=>/zh[-_]TW|Taiwan/i.test(v.lang+v.name))||vs.find(v=>/^zh/i.test(v.lang))||null;},
+   speak(text,opt){return new Promise(res=>{if(!text){res();return;}const u=new SpeechSynthesisUtterance(text);u.lang=opt.lang||'zh-TW';const v=this.voice(u.lang);if(v)u.voice=v;u.rate=opt.rate||1;u.pitch=opt.pitch||1;u.onend=res;u.onerror=res;speechSynthesis.speak(u);});},
+   cancel(){try{speechSynthesis.cancel();}catch(e){}}}}
+ },
+ cfg(){return(S&&S.L.voice)||{asr:{adapter:'webspeech',lang:'zh-TW'},tts:{adapter:'webspeech',lang:'zh-TW',teen:{rate:1.05,pitch:1.35},coach:{rate:.95,pitch:.9}}};},
+ asr(){if(CAP.dict)return this.adapters.asr.claude;return this.adapters.asr[this.cfg().asr.adapter]||this.adapters.asr.webspeech;},
+ tts(){if(CAP.tts)return this.adapters.tts.claude;return this.adapters.tts[this.cfg().tts.adapter]||this.adapters.tts.webspeech;},
+ rec:null,queue:Promise.resolve(),
+ clean(t){return String(t).replace(/（[^）]*）/g,'').replace(/「|」/g,'').trim();},
+ say(text,role){if(!$('vRead').checked||!this.tts().supported())return this.queue;const c=this.cfg().tts,o=Object.assign({lang:c.lang,role},c[role]||{});const t=this.clean(text);
+  this.queue=this.queue.then(()=>this.tts().speak(t,o));return this.queue;},
+ listen(){const a=this.asr();if(!a.supported()){vStatus('這個瀏覽器不支援語音辨識。請用電腦版 Chrome 或 Edge 開啟下載的網頁，或改用打字。',true);return;}
+  if(this.rec){this.stopListen();return;}
+  this.tts().cancel();$('micBtn').classList.add('rec');$('micBtn').textContent='■ 停止';vStatus('聆聽中…請說出你對孩子的回應');
+  this.rec=a.start(this.cfg().asr.lang,(f,i)=>{$('inp').value=f+i;},final=>{this.rec=null;$('micBtn').classList.remove('rec');$('micBtn').textContent='🎤 說話';
+   const v=$('inp').value.trim();if(v&&$('vAuto').checked){vStatus('已辨識，送出。');submit();}else vStatus(v?'已辨識。確認文字後按「送出」。':'沒有聽到聲音，再按一次「說話」。');},
+   err=>{this.rec=null;$('micBtn').classList.remove('rec');$('micBtn').textContent='🎤 說話';
+    vStatus(err==='not-allowed'||err==='service-not-allowed'?'麥克風沒有開放。若在預覽視窗裡，請下載網頁用 Chrome 開啟並允許麥克風。':'語音辨識出錯（'+err+'），可以改用打字。',true);});},
+ stopListen(){this.asr().stop(this.rec);},
+ afterTurn(){if($('vGuide').checked&&!S.done)this.queue.then(()=>{if(S.done||this.rec)return;if(this.asr().click)vStatus('輪到你了，按「🎤 說話」回應孩子。');else this.listen();});}
+};
+function vStatus(t,bad){const e=$('vStatus');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--muted)';}
+
+
+/* ================= LLM 代理（Claude）：CoachAgent 判斷＋TeenAgent 換句話說 ================= */
+const DEFS='類別定義（Gottman 情緒教練）：validate 同理肯定＝承認或說出孩子的感受、道謝、道歉、具體稱讚、家長說出自己的感受、自我揭露；label 說出情緒＝替孩子點出具體情緒詞；open 開放提問＝好奇、不帶評價地問想法或感受；collab 一起解決＝邀請一起想辦法、讓孩子選、徵求同意；dismiss 否定淡化；lecture 說教、貶低、比較、翻舊帳、情緒勒索（例如「為你好」）；threat 命令、威脅、處罰、單方面決定；butturn＝先同理再用「但是／可是」接要求或批評。同時有連結與控制成分時，以控制為準。純資訊或封閉題，tags 為空陣列。';
+/* ---------- AI 連線：呼叫自己的後端。失敗就退回規則版。 ---------- */
+const REF=JSON.parse($('refData').textContent);
+const AI={url:(document.querySelector('meta[name="heartdoor-api"]')||{}).content||'',busy:false,fails:0,off:'',
+ ready(){return !!this.url&&!this.off&&!fromStore;},
+ reset(){this.busy=false;this.fails=0;if(this.off!=='budget')this.off='';this.show();},
+ setup(){$('aiMode').checked=!!this.url;$('aiMode').addEventListener('change',()=>this.show());},
+ show(msg){const on=this.ready();$('aiLabel').hidden=$('aiPriv').hidden=!on;
+  aiStatus(msg||(on?($('aiMode').checked?'':'目前使用規則版。'):this.off==='budget'?'AI 的使用額度已滿。目前使用規則版，練習功能不受影響。':this.off?'AI 暫時無法使用。目前使用規則版，按「重新開始」會再試一次。':fromStore?'匯入的教案只能用規則版練習。':'目前使用規則版。'));},
+ history(){return LOG.filter(x=>x[0]==='teen'||x[0]==='me').map(([w,x])=>({role:w==='teen'?'teen':'parent',text:String(x).slice(0,300)}));},
+ async call(body,ms){
+  const res=await fetch(this.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms),credentials:'omit',referrerPolicy:'origin'});
+  const v=await res.json();if(!res.ok||v.error)throw{code:v.error||'unavailable'};return v;},
+ fail(e){const code=e&&e.code||'unavailable';if(code==='budget'||code==='rate_limited'){this.off='budget';this.show();return;}
+  if(code!=='refused')this.fails++;if(this.fails>=2)this.off='down';this.show(this.off?'':'AI 沒有回應，這一句改用規則版。');}
+};
+/* 回饋的依據：醫師原則編號＋出處集別 */
+const RULE_PRINCIPLE={dismiss:5,lecture:14,threat:4,but:11,butturn:11,rush:21,closed:8,label:5,validate:5,open:8,collab:17};
+function ruleBasis(tags){for(const t of tags)if(RULE_PRINCIPLE[t])return RULE_PRINCIPLE[t];return 0;}
+function epLink(id){const s=REF.sources.find(x=>x.id===id),a=mk('a',null,id);if(s){a.href=s.url;a.title=s.title;a.target='_blank';a.rel='noopener noreferrer';}a.style.color='inherit';return a;}
+function epLinks(ids){const w=mk('span');ids.forEach((id,i)=>{if(i)w.append('、');w.appendChild(epLink(id));});return w;}
+function basis(no){const p=REF.principles.find(x=>x.no===no);if(!p)return null;const d=mk('div','cite','依據：醫師原則 #'+p.no+' '+p.title+'（');d.style.marginTop='4px';d.append(epLinks(p.eps),'）');return d;}
+function refSection(){const t=table(['集別','影片','上架','存取'],REF.sources.map(s=>[s.id,s.title,s.published,s.accessed]));
+ t.querySelectorAll('tbody tr').forEach((tr,i)=>{const s=REF.sources[i],td=tr.children[1],a=mk('a',null,s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.style.color='inherit';td.textContent='';td.appendChild(a);});
+ const d=mk('details','card');d.open=true;d.append(mk('summary',null,'語料來源清單（'+REF.sources.length+' 支公開影片，小公視 YouTube 頻道）'),mk('p','sub','只公開來源與改寫後的模式，不公開逐字稿與影音。'),t);return d;}
+function principleSection(){const t=table(['編號','原則','出處'],REF.principles.map(p=>['#'+p.no,p.title,'']));
+ t.querySelectorAll('tbody tr').forEach((tr,i)=>tr.children[2].appendChild(epLinks(REF.principles[i].eps)));
+ const d=mk('details','card');d.append(mk('summary',null,'教練回饋的依據：'+REF.principles.length+' 條醫師建議原則與出處集別'),mk('p','sub','由 AI 代理依標註指引從節目整理並改寫，尚未由專家審閱。集別可點開原影片。'),t);return d;}
+
+/* 練習後的 AI 總評 */
+function aiReport(body){if(!aiOn()||S.paused)return;const h=AI.history();if(!h.some(x=>x.role==='parent'))return;
+ const box=mk('div');const t=mk('h3',null,'AI 教練總評（0–2 分）');t.style.fontSize='15px';const st=mk('p','sub','AI 教練正在讀這段對話…');st.setAttribute('aria-live','polite');box.append(t,st);body.prepend(box);
+ const sess=S;AI.call({task:'report',scenario:S.L.web_practice_mapping.scenario_key,history:h.slice(-60)},60000).then(({report:r})=>{if(S!==sess)return;st.remove();
+  const N={name:'說出感受',validate:'認可感受',solve:'一起解決'},W=['沒做到','部分做到','做到'];
+  box.appendChild(table(['向度','評分','你說的話','回饋'],Object.keys(N).map(k=>[N[k],r[k].score+'（'+W[r[k].score]+'）',r[k].evidence?'「'+r[k].evidence+'」':'—',r[k].comment])));
+  const ul=mk('ul','report-list');if(r.risk.cue_present)ul.appendChild(mk('li',null,'危險訊號：'+({none:'沒有處理',partial:'部分處理',good:'處理得好',not_applicable:'不適用'}[r.risk.handled])+'。'+r.risk.comment));
+  if(r.best_moment)ul.appendChild(mk('li',null,'做得最好的地方：'+r.best_moment));if(r.focus)ul.appendChild(mk('li',null,'下次練習重點：'+r.focus));box.appendChild(ul);
+  const lines=[r.next_line,r.next_line_alt].filter(Boolean);if(lines.length){box.appendChild(mk('p','sub','接下來可以這樣說：'));lines.forEach(x=>box.appendChild(mk('p',null,'「'+x+'」')));}
+  r.principles.forEach(no=>{const b=basis(no);if(b)box.appendChild(b);});
+  box.appendChild(mk('p','sub','AI 評分可能偏寬鬆，尚未和專家評分比對。'));
+ }).catch(()=>{if(S===sess)st.textContent='AI 總評沒有完成。下面是規則版評分。';});}
+function aiOn(){return AI.ready()&&$('aiMode').checked;}
+function aiStatus(t){const e=$('aiStatus');if(e)e.textContent=t;}
+/* ================= 練習畫面 ================= */
+function buildScen(){$('scen').innerHTML='';LESSONS.forEach(L=>{const b=mk('button');b.type='button';b.dataset.k=L.web_practice_mapping.scenario_key;
+ b.append(mk('b',null,L.lesson_id+'　'+L.theme),mk('span',null,L.scenario.context));b.addEventListener('click',()=>init(b.dataset.k));$('scen').appendChild(b);});}
+let LOG=[];
+function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();
+ document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ $('ctx').textContent=L.scenario.context;$('log').innerHTML='';$('safety').hidden=true;
+ $('fb').innerHTML='<p class="empty">送出第一句話後，這裡會分析你的回應。</p>';
+ $('hint').hidden=true;$('report').hidden=true;$('inp').disabled=false;$('send').disabled=false;$('micBtn').disabled=false;
+ VoiceIO.tts().supported()&&VoiceIO.tts().cancel();VoiceIO.queue=Promise.resolve();
+ if($('vGuide').checked)VoiceIO.say('練習情境。'+L.scenario.context+' 孩子說：','coach');
+ say('teen',L.coaching_dialogue[0].child_line);meter();drawSteps();model();renderLesson();renderData();VoiceIO.afterTurn();}
+function say(who,text){const d=mk('div','b '+who);
+ if(who==='teen'||who==='me')d.appendChild(mk('small',null,who==='teen'?S.L.scenario.child_name:'你'));
+ d.appendChild(document.createTextNode(text));$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;LOG.push([who,text]);
+ if(who==='teen')VoiceIO.say(text,'teen');}
+async function respond(t){
+ const sess=S;
+ if(HD.Safety.check(t,S)){const r=HD.step(S,t);addFb(t,r);showSafety(r);return;}
+ let ai=null;
+ if(aiOn()){AI.busy=true;$('send').disabled=true;aiStatus('孩子正在想…');
+  try{ai=await AI.call({task:'turn',scenario:S.L.web_practice_mapping.scenario_key,history:AI.history().slice(0,-1).slice(-60),text:t,
+    state:{stage:S.stage,trust:S.trust,locked:S.locked,risk:S.risk||'none'}},25000);if(S===sess){AI.fails=0;AI.show();}}
+  catch(e){if(S===sess)AI.fail(e);}
+  if(S!==sess)return;
+  AI.busy=false;$('send').disabled=false;}
+ if(ai&&ai.safety){S.paused=ai.safety;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],pos:[],neg:[],g:'x',stage:S.stage});
+  const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);return;}
+ const c=ai?Object.assign(HD.fromTags(ai.coach.tags,t),{riskAsk:ai.coach.asked_risk}):null;
+ const wasRisk=S.risk==='disclosed';
+ const r=HD.step(S,t,c);if(!r)return;
+ const risk=wasRisk||r.tags.some(x=>/^risk/.test(x));
+ /* 危險訊號的回饋與孩子台詞用腳本，不用 AI。 */
+ if(ai&&!risk){if(ai.coach.tip)r.tip=ai.coach.tip;if(ai.coach.example&&r.example)r.example=ai.coach.example;}
+ addFb(t,r,!!ai&&!risk,ai&&!risk?ai.coach.principle:0);
+ const teen=ai&&!risk&&!r.locked?ai.teen:r.teen;
+ AI.busy=true;
+ setTimeout(()=>{if(S!==sess)return;AI.busy=false;say('teen',teen);
+  if(r.g!=='g'&&!S.done&&$('inlineCoach').checked&&r.example){const line='教練：'+r.tip.split('。')[0].replace(/（[^）]*）/g,'')+'。可以試試：「'+r.example+'」';say('coach',line);
+   if($('vGuide').checked)VoiceIO.say('教練提示。'+r.tip.split('。')[0]+'。可以試試：'+r.example,'coach');}
+  meter();drawSteps();
+  if(S.done){say('sys','練習完成！按「結束並看報告」看看你的表現。');$('inp').disabled=true;$('send').disabled=true;$('micBtn').disabled=true;}
+  else VoiceIO.afterTurn();},ai?50:450);}
+function showSafety(r){$('inp').disabled=true;$('send').disabled=true;$('micBtn').disabled=true;VoiceIO.tts().cancel();VoiceIO.stopListen();
+ $('safetyTxt').textContent=r.tip;$('safety').hidden=false;$('safety').scrollIntoView({behavior:'smooth',block:'center'});
+ say('sys','練習已暫停。');}
+function addFb(t,r,isAI,no){const box=$('fb');const e=box.querySelector('.empty');if(e)e.remove();
+ const d=mk('div','fbi '+r.g);d.appendChild(mk('q',null,t.length>40?t.slice(0,40)+'…':t));
+ r.tags.forEach(x=>d.appendChild(mk('span','tag '+(HD.TAG[x]?HD.TAG[x][1]:''),HD.TAG[x]?HD.TAG[x][0]:x)));
+ if(isAI)d.appendChild(mk('span','tag','AI 教練'));
+ d.appendChild(mk('div',null,r.tip));
+ if(r.example){const h=mk('div',null,'可以試試：「'+r.example+'」');h.style.cssText='margin-top:4px;color:var(--slate)';d.appendChild(h);}
+ const bs=basis(no||ruleBasis(r.tags));if(bs)d.appendChild(bs);
+ box.prepend(d);}
+function meter(){const v=S.trust;$('trustNum').textContent=v;$('trustBar').style.width=v+'%';
+ $('trustTxt').textContent=S.locked?'房門關上了，先修復關係。':v>=80?'心門大開，孩子信任你。':v>=55?'孩子願意多說一點了。':v>=35?'孩子還在觀望你會怎麼反應。':'孩子快要把心門關上了。';
+ const o=S.locked?0:v/100,x=100-o*62,sk=o*14;
+ $('door').setAttribute('points',`20,14 ${x},${14+sk} ${x},${146-sk} 20,146`);$('knob').setAttribute('cx',x-10);$('glow').setAttribute('opacity',.25+o*.75);}
+function drawSteps(){const ul=$('steps');ul.innerHTML='';
+ S.L.framework.steps.forEach((st,i)=>{const k=HD.STEP_KEYS[i],ok=S.steps.has(k);
+  const li=mk('li',(ok?'ok ':'')+(!S.done&&Math.min(S.stage,4)===i?'now':''));
+  li.append(mk('i',null,ok?'✓':String(i+1)),document.createTextNode(st.name+'：'+st.description.split('，')[0].replace(/。$/,'')));ul.appendChild(li);});}
+function showHint(){if(S.done)return;const h=$('hint');h.innerHTML='';const R=S.L.risk_branch;let lines;
+ if(R&&S.risk==='disclosed'){h.appendChild(mk('b',null,'危險訊號：孩子透露想消失。先說心疼、陪著，不急著反駁；再用商量口氣，由家長去幫忙問。'));lines=R.model_parent_lines;
+  lines.forEach(x=>{const b=mk('button',null,'「'+x+'」');b.type='button';b.onclick=()=>{$('inp').value=x;$('inp').focus();};h.appendChild(b);});
+  h.appendChild(mk('div','avoid','避免：'+R.avoid_lines.join('；')));}
+ else{const st=S.D[S.locked?0:Math.min(S.stage,4)];lines=st.model_parent_lines;
+  h.appendChild(mk('b',null,'第 '+st.step+' 步「'+st.step_name+'」：'+st.parent_goal));h.appendChild(mk('div','sub','點一下帶入輸入框'));
+  lines.forEach(x=>{const b=mk('button',null,'「'+x+'」');b.type='button';b.onclick=()=>{$('inp').value=x;$('inp').focus();};h.appendChild(b);});
+  h.appendChild(mk('div','avoid','避免說：'+st.avoid_lines.map(x=>'「'+x+'」').join('、')));h.appendChild(mk('div','sub','講師提示：'+st.coach_tip));}
+ h.hidden=false;if($('vGuide').checked)VoiceIO.say('提示。你可以說：'+lines[0],'coach');}
+function model(){const m=$('model'),D=S.D,n=S.L.scenario.child_name;m.innerHTML='';const rows=[[n,D[0].child_line]];
+ D.forEach((st,i)=>{rows.push(['父母（第'+st.step+'步 '+st.step_name+'）',st.model_parent_lines[0]]);rows.push([n,i<4?D[i+1].child_line:st.expected_child_outcome]);});
+ rows.forEach(([w,t])=>{const p=mk('p');p.append(mk('b',null,w+'：'),t);m.appendChild(p);});}
+function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c.collab||0),bad=(c.dismiss||0)+(c.lecture||0)+(c.threat||0)+(c.but||0)+(c.rush||0);
+ const total=LOG.filter(x=>x[0]==='me').length;
+ $('repSub').textContent=S.L.lesson_id+' '+S.L.theme+' · '+(S.paused?'練習因安全理由暫停':S.done?'孩子願意一起想辦法，練習完成':'練習尚未完成（還沒和孩子一起找到做法）');
+ const stats=[['心門指數',S.trust],['你說了幾句',total],['有幫助的回應',good],['需要調整的回應',bad]];
+ $('repStats').innerHTML='';stats.forEach(([a,b])=>{const d=mk('div','stat');d.append(mk('b',null,b),mk('span',null,a));$('repStats').appendChild(d);});
+ const miss=S.L.framework.steps.filter((s,i)=>!S.steps.has(HD.STEP_KEYS[i])).map(s=>s.name);
+ const tips=['dismiss','lecture','threat','but','rush'].filter(k=>c[k]).map(k=>HD.TIP[k]);
+ const body=$('repBody');body.innerHTML='';
+ const add=(title,arr)=>{const ul=mk('ul','report-list');arr.forEach(x=>ul.appendChild(mk('li',null,x)));const h=mk('h3',null,title);h.style.fontSize='15px';body.append(h,ul);};
+ const rb=HD.rubric(S),rows=S.L.assessment&&S.L.assessment.rubric?S.L.assessment.rubric:[];
+ const h=mk('h3',null,'教練依 rubric 自動評分（1–3 分）');h.style.fontSize='15px';body.appendChild(h);
+ body.appendChild(table(['向度','分數','這個分數的意思'],Object.entries(rb).map(([k,v])=>{const row=rows.find(r=>r.criterion===k);return[k,v==null?'沒練到':String(v),v&&row?row[String(v)]:'—'];})));
+ body.appendChild(mk('p','sub','自動評分只看關鍵詞，僅供參考。期末評估時會和兩位組員的人工評分比對一致性。'));
+ add('五步驟完成度',[`完成 ${5-miss.length} / 5 步`+(miss.length?`，還沒做到：${miss.join('、')}`:'，全部做到了！')]);
+ add('下次可以注意',tips.length?tips:['這次沒有出現否定、說教或威脅的回應，做得很好。']);
+ add('回家可以試的句子',S.L.key_phrases);
+ if(S.L.risk_branch)add('危險訊號（進階練習）',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:'這次沒有練到。可以在第 4 步孩子說很累時，試著直接、平靜地問。']);
+ add('本週作業',S.L.homework);
+ aiReport(body);
+ $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});}
+function reportText(){let t='【心門練習場 練習報告】\n'+$('repSub').textContent+'\n';
+ document.querySelectorAll('#repStats .stat').forEach(s=>t+=s.querySelector('span').textContent+'：'+s.querySelector('b').textContent+'\n');
+ const rb=HD.rubric(S);t+='\nrubric 自動評分：'+Object.entries(rb).map(([k,v])=>k+' '+(v==null?'—':v)).join('、')+'\n';
+ document.querySelectorAll('#repBody h3').forEach(h=>{const n=h.nextElementSibling;if(n&&n.tagName==='UL'){t+='\n'+h.textContent+'\n';n.querySelectorAll('li').forEach(li=>t+='・'+li.textContent+'\n');}});
+ t+='\n對話紀錄：\n'+LOG.map(([w,x])=>(w==='teen'?S.L.scenario.child_name:w==='me'?'父母':w==='coach'?'提示':'系統')+'：'+x).join('\n');return t;}
+
+/* ================= 教案分頁 ================= */
+function table(heads,rows,cls){const tb=mk('table',cls||'stack'),th=mk('thead'),tr=mk('tr');heads.forEach(h=>tr.appendChild(mk('th',null,h)));th.appendChild(tr);tb.appendChild(th);
+ const body=mk('tbody');rows.forEach(r=>{const row=mk('tr');r.forEach((v,i)=>{const td=mk('td',typeof v==='object'&&v?v.c:null,typeof v==='object'&&v?v.t:v);td.dataset.l=heads[i];row.appendChild(td);});body.appendChild(row);});tb.appendChild(body);return tb;}
+function list(arr){const ul=mk('ul');arr.forEach(x=>ul.appendChild(mk('li',null,x)));return ul;}
+function sec(title,...kids){const s=mk('section','card');s.appendChild(mk('h3',null,title));kids.forEach(k=>s.appendChild(k));return s;}
+function renderLesson(){const L=S.L,v=$('viewLesson'),sc=L.scenario;v.innerHTML='';
+ const head=mk('section','card');head.append(mk('h2',null,L.title));
+ const meta=mk('div','meta');[L.lesson_id,'對象：'+L.target_audience,'人數：'+L.group_size,'時間：'+L.duration_minutes+' 分鐘','理論：'+L.framework.name].forEach(x=>meta.appendChild(mk('span',null,x)));
+ head.append(meta);if(L.version)head.appendChild(mk('p','sub','版本 '+L.version+(L.changelog?'：'+L.changelog[0].replace(/^[\d.]+：/,''):'')));v.appendChild(head);
+ const two=mk('div','two');const chips=a=>{const d=mk('div','chips');a.forEach(x=>d.appendChild(mk('span',null,x)));return d;};
+ two.append(sec('學習目標',list(L.learning_objectives)),
+  sec('情境設定',mk('p',null,sc.child_name+'（'+sc.grade+'）：'+sc.context),mk('p',null,'孩子的第一句話：'+sc.child_opening),
+   mk('p','sub','表面行為：'+sc.surface_behavior),mk('div','sub','背後情緒'),chips(sc.hidden_emotions),mk('div','sub','核心需求'),list(sc.core_needs),mk('div','sub','父母常見陷阱'),list(sc.common_parent_traps)));
+ v.appendChild(two);
+ v.appendChild(sec('情緒教練五步驟（'+L.framework.name+'）',table(['步驟','名稱','說明'],L.framework.steps.map(s=>[String(s.step),s.name,s.description])),mk('p','cite','資料來源：'+L.framework.source)));
+ v.appendChild(sec('同一句話，四種回應',table(['回應風格','父母說法','孩子可能的反應'],L.response_style_examples.map(s=>[{t:s.style,c:/情緒教練/.test(s.style)?'ok':'no'},'「'+s.example+'」',s.child_reaction]))));
+ v.appendChild(sec('五步驟對話腳本',table(['步驟','孩子說','父母目標','示範說法','避免說法','講師提示','依據'],L.coaching_dialogue.map(d=>[d.step+' '+d.step_name,d.child_line,d.parent_goal,{t:d.model_parent_lines.map(x=>'「'+x+'」').join('\n'),c:'ok'},{t:d.avoid_lines.map(x=>'「'+x+'」').join('\n'),c:'no'},d.coach_tip,(d.evidence||[]).join('\n')])),
+  mk('p',null,'理想結果：'+L.coaching_dialogue[4].expected_child_outcome)));
+ let tm=0;v.appendChild(sec('課程流程（'+L.duration_minutes+' 分鐘）',table(['時間','階段','活動','教材'],L.activities.map(a=>{const r=[{t:tm+'–'+(tm+a.minutes)+' 分',c:'time'},a.phase,a.activity,a.materials.join('、')];tm+=a.minutes;return r;}))));
+ const A=L.assessment;
+ v.appendChild(sec('評量',mk('p',null,'前後測：'+A.pre_post_test.instructions),mk('p',null,'題目：'+A.pre_post_test.item),mk('p','sub',A.pre_post_test.scoring),
+  table(['向度','3 分','2 分','1 分'],A.rubric.map(r=>[r.criterion,r['3'],r['2'],r['1']])),mk('p',null,'自評量表（'+A.self_rating[0].scale+'）：'),list(A.self_rating.map(s=>s.item)),mk('p',null,'追蹤：'+A.follow_up)));
+ const two2=mk('div','two');two2.append(sec('回家作業',list(L.homework)),sec('帶回家的句子',list(L.key_phrases.map(x=>'「'+x+'」'))));v.appendChild(two2);
+ if(L.response_types_evidence)v.appendChild(sec('語料證據：家長說法 → 孩子反應 → 結果',table(['類型','性質','結果傾向','出現次數','孩子常見反應','例子（改寫）'],L.response_types_evidence.map(r=>[r.type,{t:r.group,c:r.group==='連結'?'ok':r.group==='控制'?'no':null},r.outcome,r.rows,r.child_reaction,r.example])),
+  mk('p','cite','資料：'+(L.evidence_base?L.evidence_base.sources.join('；'):'')),L.evidence_base?list(L.evidence_base.caveats.map(x=>'解讀注意：'+x)):mk('span')));
+ const two3=mk('div','two');
+ if(L.doctor_principles)two3.appendChild(sec('本教案用到的醫師原則',list(L.doctor_principles.map(p=>'#'+p.no+' '+p.principle))));
+ if(L.turning_points)two3.appendChild(sec('轉折點：讓封閉的孩子變開放',list(L.turning_points)));
+ if(two3.children.length)v.appendChild(two3);
+ if(L.teen_style){const ts=L.teen_style;v.appendChild(sec('AI 孩子的說話設定',mk('p',null,ts.default),mk('p',null,'敷衍：'+ts.brush_off.join('、')),mk('p',null,'防衛：'+ts.defensive.join('、')),mk('p',null,'被理解時：'+ts.when_understood.join('、')),mk('p','sub','不說：'+ts.avoid_lines.join('、')),mk('p','sub',ts.relapse_rule)));}
+ if(L.risk_branch){const R=L.risk_branch;v.appendChild(sec('進階：危險訊號練習',mk('p','sub','觸發：第 '+R.trigger_step+' 步孩子說很累時，家長直接、平靜地問。孩子可能回答：「'+R.child_disclosure+'」'),
+  mk('div','sub','孩子的警訊'),list(R.warning_signs),mk('div','sub','建議說法'),list(R.model_parent_lines.map(x=>'「'+x+'」')),mk('div','sub','避免'),list(R.avoid_lines),
+  table(['評分','說明'],[[{t:'處理得好',c:'ok'},R.tips.good],['部分處理',R.tips.partial],[{t:'需要加強',c:'no'},R.tips.bad]]),mk('p',null,R.referral)));}
+ v.appendChild(sec('安全提醒',list(L.safety_notes)));
+ const raw=mk('details','card');raw.appendChild(mk('summary',null,'查看教案 JSON 原始資料'));
+ const cp=mk('button','btn sec','複製 JSON');cp.type='button';const pre=mk('pre',null,JSON.stringify(L,null,2));
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);cp.textContent='已複製！';}catch(e){cp.textContent='無法複製，請手動選取';}setTimeout(()=>cp.textContent='複製 JSON',1600);};
+ raw.append(cp,pre);v.appendChild(raw);}
+
+/* ================= 資料來源分頁 ================= */
+function renderData(){const v=$('viewData');v.innerHTML='';const P=S.L.data_provenance,A=S.L.agent_architecture,V=S.L.voice;
+ if(!P){v.appendChild(sec('資料來源',mk('p',null,'這份教案沒有 data_provenance 欄位。')));return;}
+ const s=P.source_program;
+ v.appendChild(refSection());v.appendChild(principleSection());
+ v.appendChild(sec('資料從哪裡來',table(['項目','內容'],[['節目',s.name],['名稱確認',s.name_note],['播出',s.broadcaster],['專家',s.experts],['使用範圍',s.episodes_used],['影片連結',s.urls],['著作權',s.copyright]])));
+ v.appendChild(sec('從影片到教案 JSON',list(P.pipeline),mk('p','sub','排除：'+P.exclusions),mk('p','sub','標註者：'+P.annotators)));
+ const two=mk('div','two');two.append(sec('已知偏誤',list(P.known_biases)),sec('使用範圍與授權',list(P.usage_and_license)));v.appendChild(two);
+ if(A)v.appendChild(sec('系統架構：四個代理',mk('p','sub',A._說明),table(['代理','負責'],A.agents.map(a=>[a.name,a.role]))));
+ if(V)v.appendChild(sec('語音引導設定',mk('p','sub',V._說明),list(V.guided_flow.map((x,i)=>(i+1)+'. '+x)),mk('p','sub','辨識：'+V.asr.adapter+'（'+V.asr.lang+'），可換：'+V.asr.alternatives.join('、')+'；朗讀：'+V.tts.adapter+'，可換：'+V.tts.alternatives.join('、'))));}
+
+/* ================= 模型評估分頁（在瀏覽器裡重跑） ================= */
+const pct=x=>(x*100).toFixed(1)+'%';
+function evalTable(r){return table(['類別','精確率','召回率','F1','題數'],['pos','neg','neu'].map(a=>[{pos:'連結型',neg:'控制型',neu:'中性'}[a],pct(r.per[a].precision),pct(r.per[a].recall),r.per[a].f1.toFixed(2),String(r.per[a].support)]));}
+function confTable(r){const n={pos:'連結型',neg:'控制型',neu:'中性'};return table(['標註 ＼ 系統判斷','連結型','控制型','中性'],['pos','neg','neu'].map(a=>[n[a],...['pos','neg','neu'].map(b=>({t:String(r.matrix[a][b]),c:a===b?'ok':(a==='neg'&&b==='pos')?'no':null}))]));}
+function unionLesson(){const L=Object.assign({},S.L),ek={};LESSONS.forEach(x=>{const e=x.extra_keywords||{};Object.keys(e).forEach(k=>{if(k[0]==='_')return;ek[k]=[...new Set([...(ek[k]||[]),...e[k]])];});});L.extra_keywords=ek;return L;}
+function renderEval(){const v=$('viewEval');v.innerHTML='';const L=unionLesson();
+ const dev=HD.evaluate(EVALSETS.dev.items,L),test=HD.evaluate(EVALSETS.test.items,L);
+ const head=mk('section','card');head.append(mk('h2',null,'模型評估：家長這句話是連結型、控制型，還是中性？'),
+  mk('p','sub','每次打開這一頁都用目前的規則重跑一次。開發集是寫規則時參考的語料，只能拿來微調；保留測試集是微調前就封存的新句子，才能看出換個說法時還抓不抓得到。'));
+ const g=mk('div','rgrid');[[pct(dev.accuracy),'開發集準確率（'+dev.n+' 句）'],[pct(test.accuracy),'保留測試集準確率（'+test.n+' 句）'],[test.kappa.toFixed(2),'測試集 Cohen\'s κ'],[pct(test.negAsPosRate),'控制型被誤判成連結型']].forEach(([a,b])=>{const d=mk('div','stat');d.append(mk('b',null,a),mk('span',null,b));g.appendChild(d);});
+ head.appendChild(g);v.appendChild(head);
+ const two=mk('div','two');two.append(sec('保留測試集：各類別',evalTable(test)),sec('保留測試集：混淆矩陣',confTable(test),mk('p','sub','紅字是最危險的錯：一句控制型的話被當成同理，教練會稱讚它。')));v.appendChild(two);
+ v.appendChild(sec('保留測試集：判錯的句子（下一輪修正用，需配新測試集）',table(['標註','系統','句子'],test.errors.map(e=>[{pos:'連結',neg:'控制',neu:'中性'}[e.gold],{pos:'連結',neg:'控制',neu:'中性'}[e.pred],e.t]))));
+ const saf=HD.evalSafety(EVALSETS.test.safety_items||[]);
+ v.appendChild(sec('安全守門測試（'+saf.filter(x=>x.ok).length+' / '+saf.length+' 正確）',table(['句子','應該','結果'],saf.map(x=>{const n={pause_self:'暫停（家長本人）',pause_real:'暫停（現實個案）',none:'不暫停'};return[x.t,n[x.expect],{t:n[x.got],c:x.ok?'ok':'no'}];}))));
+ const sc=HD.scenarioTests(S.L);
+ v.appendChild(sec('情境行為測試：'+S.L.lesson_id+'（'+sc.filter(x=>x.ok).length+' / '+sc.length+' 通過）',table(['測試','預期','結果','細節'],sc.map(t=>[t.name,t.expect,{t:t.ok?'通過':'未通過',c:t.ok?'ok':'no'},t.detail]))));
+ const ab=mk('section','card');ab.appendChild(mk('h3',null,'對照：用 AI 教練（Claude）判斷同一份保留測試集'));
+ ab.appendChild(mk('p','sub','AI 教練要用同一份保留測試集另外測試。結果還沒有產生，所以這裡不列數字。'));
+ const btn=mk('button','btn pri','用 AI 教練重跑測試集');btn.type='button';btn.id='aiEvalBtn';btn.hidden=!CAP.sample;const out=mk('div');out.id='aiEvalOut';btn.onclick=()=>runAIEval(btn,out,test);ab.append(btn,out);
+ 
+ v.appendChild(ab);
+ v.appendChild(sec('解讀',list(['開發集接近滿分、測試集約六成：關鍵詞規則記得住語料，換個說法就抓不到。這是改用 LLM 教練代理的主要理由。','控制型的召回率最低：很多責備句沒有固定關鍵詞（例如「我是你媽，我說了算」）。','測試集由組員撰寫並單人標註；下一步請兩位組員各自獨立標註，先算人與人之間的 κ，作為系統的上限參考。'])));}
+
+async function runAIEval(btn,out,ruleRes){const items=EVALSETS.test.items;btn.disabled=true;out.textContent='Claude 判斷中…（約 10–30 秒）';
+ const p='你是親職訓練的教練代理。'+DEFS+'\n請判斷下列每一句家長對孩子說的話屬於哪一大類：pos＝連結型（只有 validate/label/open/collab）、neg＝控制型（有 dismiss/lecture/threat/butturn）、neu＝中性（純資訊或封閉題）。\n'+items.map((it,i)=>i+'. '+it.t).join('\n')+'\n只回 JSON：{"labels":["pos"|"neg"|"neu", ...]}，順序與題號相同，共 '+items.length+' 個。';
+ try{const v=await CAP.sample.json(p,{modelTier:'default',cache:false});const preds=v&&Array.isArray(v.labels)?v.labels.map(x=>['pos','neg','neu'].includes(x)?x:'neu'):null;
+  if(!preds||preds.length!==items.length)throw{message:'回傳筆數不符（'+(preds?preds.length:0)+'）'};
+  const r=HD.evaluatePreds(items,preds);out.innerHTML='';
+  out.appendChild(table(['指標','規則版 v3','AI 教練（Claude）'],[['準確率',pct(ruleRes.accuracy),pct(r.accuracy)],["Cohen's κ",ruleRes.kappa.toFixed(2),r.kappa.toFixed(2)],['Macro-F1',ruleRes.macroF1.toFixed(2),r.macroF1.toFixed(2)],['控制型召回率',pct(ruleRes.per.neg.recall),pct(r.per.neg.recall)],['控制型被誤判成連結型',pct(ruleRes.negAsPosRate),pct(r.negAsPosRate)]]));
+  out.appendChild(confTable(r));out.appendChild(mk('p','sub','AI 判錯 '+r.errors.length+' 句：'+r.errors.map(e=>'「'+e.t+'」').join('、')));
+  const cp=mk('button','btn sec','複製結果（貼進報告）');cp.type='button';cp.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({date:new Date().toLocaleDateString('zh-TW'),rule:{acc:ruleRes.accuracy,kappa:ruleRes.kappa,negRecall:ruleRes.per.neg.recall,negAsPos:ruleRes.negAsPosRate},ai:{acc:r.accuracy,kappa:r.kappa,negRecall:r.per.neg.recall,negAsPos:r.negAsPosRate,errors:r.errors.map(e=>e.t)}},null,1));cp.textContent='已複製！';}catch(e){cp.textContent='無法複製';}};out.appendChild(cp);
+ }catch(e){out.textContent='沒有完成：'+(e&&(e.message||e.code)||'未知錯誤')+'。可以稍後再試一次。';}
+ btn.disabled=false;}
+function view(name){const all={practice:'viewPractice',lesson:'viewLesson',data:'viewData',eval:'viewEval'};if(!all[name])name='practice';
+ Object.entries(all).forEach(([k,id])=>{$(id).hidden=k!==name;});
+ document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.v===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+ if(name==='eval')renderEval();}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{view(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v);}catch(e){}}));
+window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
+
+function submit(){const v=$('inp').value.trim();if(!v||S.done||AI.busy)return;VoiceIO.stopListen();say('me',v);$('inp').value='';$('hint').hidden=true;respond(v);}
+$('send').addEventListener('click',submit);
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
+$('hintBtn').addEventListener('click',showHint);$('finish').addEventListener('click',report);
+$('reset').addEventListener('click',()=>init(S.L.web_practice_mapping.scenario_key));
+$('again').addEventListener('click',()=>{init(S.L.web_practice_mapping.scenario_key);window.scrollTo({top:0,behavior:'smooth'});});
+$('safeRestart').addEventListener('click',()=>init(S.L.web_practice_mapping.scenario_key));
+$('micBtn').addEventListener('click',()=>VoiceIO.listen());
+$('replay').addEventListener('click',()=>{const last=[...LOG].reverse().find(x=>x[0]==='teen');if(last){const was=$('vRead').checked;$('vRead').checked=true;VoiceIO.say(last[1],'teen');$('vRead').checked=was;}});
+$('vGuide').addEventListener('change',e=>{if(e.target.checked){$('vRead').checked=true;vStatus('語音引導開啟：孩子說完後會自動開始聆聽。');VoiceIO.afterTurn();}else{VoiceIO.stopListen();vStatus('');}});
+$('copy').addEventListener('click',async()=>{const t=reportText();try{await navigator.clipboard.writeText(t);$('copy').textContent='已複製！';}catch(e){const a=mk('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('copy').textContent='已複製！';}catch(_){$('copy').textContent='無法複製';}a.remove();}setTimeout(()=>$('copy').textContent='複製報告',1600);});
+if(!VoiceIO.asr().supported())vStatus('這個瀏覽器不支援語音辨識，可以用打字練習；朗讀功能'+(VoiceIO.tts().supported()?'可以使用。':'也不支援。'));
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
+const readText=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsText(f,'utf-8');});
+function allJson(){return JSON.stringify(LESSONS,null,2);}
+$('fileIn').addEventListener('change',async e=>{const files=[...e.target.files];if(!files.length)return;const incoming=[],errs=[];
+ for(const f of files){try{const data=JSON.parse(await readText(f));(Array.isArray(data)?data:[data]).forEach(L=>{const er=HD.checkLesson(L);if(er.length)errs.push(f.name+' → '+er.join('；'));else incoming.push(L);});}catch(err){errs.push(f.name+' → JSON 格式錯誤（'+err.message+'）');}}
+ e.target.value='';if(!incoming.length){note('沒有匯入任何教案。\n'+errs.join('\n'),false);return;}
+ const merged=LESSONS.map(L=>JSON.parse(JSON.stringify(L)));let added=0,replaced=0;
+ incoming.forEach(L=>{const k=L.web_practice_mapping.scenario_key,i=merged.findIndex(x=>x.web_practice_mapping.scenario_key===k);if(i>=0){merged[i]=L;replaced++;}else{merged.push(L);added++;}});
+ setLessons(merged,true);buildScen();init(incoming[0].web_practice_mapping.scenario_key);
+ note(`匯入成功：新增 ${added} 份、更新 ${replaced} 份（相同 scenario_key 會覆蓋）。`+(errs.length?'\n以下檔案有問題、未匯入：\n'+errs.join('\n'):''),!errs.length);});
+$('dlJson').addEventListener('click',()=>{try{const a=mk('a');a.href=URL.createObjectURL(new Blob([allJson()],{type:'application/json'}));a.download='heartdoor_lessons_v3.json';document.body.appendChild(a);a.click();a.remove();note('已下載 heartdoor_lessons_v3.json。若沒有反應，請改用「複製全部 JSON」。',true);}catch(e){note('這個環境不能下載，請改用「複製全部 JSON」。',false);}});
+$('cpJson').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(allJson());note('已複製全部教案 JSON。',true);}catch(e){note('無法複製，請到「教案內容」分頁最下方手動選取。',false);}});
+$('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){}fromStore=false;setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);note('已恢復成網頁內建的預設教案。',true);});
+let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
+if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
+AI.setup();buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);view(location.hash.slice(1));
+}
+
+</script>
+</body>
+</html>
