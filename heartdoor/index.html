@@ -826,7 +826,15 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
     "喔。",
     "嗯。"
    ],
-   "locked": "（不回話，把音樂開大聲）",
+   "locked": [
+    "（不回話，把音樂開大聲）",
+    "不要再念了啦。",
+    "（門後面沒有聲音）",
+    "嗯。",
+    "我不想講。",
+    "（只聽到音樂聲）",
+    "說了也沒用啦。"
+   ],
    "repair": "嗯，你幹嘛突然這樣啦。",
    "nudge": "所以咧？那現在要怎樣啦。",
    "rush": "講得好像很簡單欸。",
@@ -1696,7 +1704,15 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
     "快好了啦。",
     "嗯，到時候再說。"
    ],
-   "locked": "（低頭滑手機，不回話）",
+   "locked": [
+    "（低頭滑手機，不回話）",
+    "又來了，你很吵耶。",
+    "（戴上耳機，繼續滑）",
+    "嗯。",
+    "我不想講。",
+    "（轉過去，背對你）",
+    "說了也沒用啦。"
+   ],
    "repair": "嗯，你今天怎麼不一樣啦。",
    "nudge": "所以咧？你到底要我怎樣啦。",
    "rush": "講得好像很簡單欸。",
@@ -1911,7 +1927,7 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
    純函式、不碰畫面，網頁與 Node 測試共用同一份程式。
    目前是規則版（離線、可解釋、可重現）；之後換成 LLM 時，只要換掉 TeenAgent.reply 與 CoachAgent.analyze，介面不變。 */
 const HD=(function(){
-const DEFAULT_SIM={withdraw:['算了，跟你講也沒用。','嗯。'],angry:['你根本不懂！','你們大人都這樣！'],neutral:['喔。','嗯。'],locked:'（關上房門）我不想講了。',repair:'你真的想聽喔？',nudge:'所以呢？那現在要怎麼辦？',rush:'你都還沒聽我講完。',half_believe:['你幹嘛突然這樣啦。','講得好聽。'],relapse:'好啦，我知道啦。'};
+const DEFAULT_SIM={withdraw:['算了，跟你講也沒用。','嗯。'],angry:['你根本不懂！','你們大人都這樣！'],neutral:['喔。','嗯。'],locked:['我不想講了。','（不回話）','不要再念了啦。'],repair:'你真的想聽喔？',nudge:'所以呢？那現在要怎麼辦？',rush:'你都還沒聽我講完。',half_believe:['你幹嘛突然這樣啦。','講得好聽。'],relapse:'好啦，我知道啦。'};
 const STEP_KEYS=['aware','chance','listen','name','solve'];
 
 /* ---------- CoachAgent：判斷家長這句話屬於哪一類 ---------- */
@@ -1935,7 +1951,7 @@ const TIP={
  neutral:'這句話沒有錯，但孩子感受不到你理解他。試著說出你看到的情緒。',
  closed:'「為什麼…」「有沒有…」聽起來像質問或檢查，孩子只會給很短的答案（語料：問封閉題多半「沒變」）。試著說出你看到的情緒，或問開放題。',
  clue:'孩子透露了一點線索！抓住它，用自己的話說出孩子的感受。',
- locked:'孩子把門關上了。這時不要追問道理，先修復關係：說出你看到的感受，或表示你願意聽。',
+ locked:'孩子把心門關上了。這時不要追問道理，先修復關係：說出你看到的感受，或表示你願意聽。',
  nudge:'孩子已經準備好了，現在可以進入第五步：「設定界線＋一起想辦法」。',
  good:'很好！這句話讓孩子覺得被理解，他願意多說一點。',
  testing:'說得好！不過前面孩子被說教或否定過，現在半信半疑，還在試探你。再保持 {n} 次同樣的態度，孩子才會說出真正的事。',
@@ -1989,7 +2005,8 @@ function fillLesson(L,fallback){L.simulation=Object.assign({},DEFAULT_SIM,L.simu
 /* ---------- TeenAgent：狀態機（心門指數、步驟、試探、上鎖、危險訊號分支） ---------- */
 let rand=Math.random;
 const pick=a=>Array.isArray(a)?a[Math.floor(rand()*a.length)]:a;
-function newState(L){return{L,D:L.coaching_dialogue,sim:L.simulation,stage:0,trust:50,locked:false,done:false,paused:null,steps:new Set(),cnt:{},lastNeg:0,trial:0,risk:null,riskResult:null,neutralRun:0,clueGiven:{},turns:0,history:[]};}
+function lockLine(S){const a=[].concat(S.sim.locked);return a[S.lockN++%a.length];}
+function newState(L){return{L,D:L.coaching_dialogue,sim:L.simulation,stage:0,trust:50,locked:false,lockN:0,done:false,paused:null,steps:new Set(),cnt:{},lastNeg:0,trial:0,risk:null,riskResult:null,neutralRun:0,clueGiven:{},turns:0,history:[]};}
 function step(S,t,cIn){
  const safe=Safety.check(t,S);
  if(safe){S.paused=safe;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],g:'x',stage:S.stage});
@@ -2014,10 +2031,10 @@ function step(S,t,cIn){
   g='x';S.lastNeg=(S.lastNeg||0)+1;S.trial=0;
   if(c.neg[0]==='butturn'||(c.pos.length&&c.but&&!c.neg.some(x=>x==='threat'))){tags=['but'];tip=TIP.but;S.trust-=8;teen=S.stage>0&&sim.relapse?sim.relapse:pick(sim.withdraw);}
   else{tags=c.neg.slice();tip=TIP[c.neg[0]];S.trust-=c.neg.includes('threat')?20:15;teen=pick(c.neg.includes('dismiss')&&c.neg.length===1?sim.withdraw:sim.angry);}
-  if(S.locked)teen=sim.locked;
+  if(S.locked)teen=lockLine(S);
  }else if(S.locked){
   if(c.pos.some(x=>x!=='collab')){S.locked=false;S.trust=Math.max(S.trust+15,35);S.trial=1;tags=c.pos;tip='修復成功！你沒有急著講道理，而是先回到孩子的感受。孩子還會再試探一兩次。';teen=sim.repair;g='g';}
-  else{tags=c.pos.length?c.pos:['neutral'];tip=TIP.locked;teen=sim.locked;}
+  else{tags=c.pos.length?c.pos:['neutral'];tip=TIP.locked;teen=lockLine(S);}
  }else if(c.pos.length){
   const need=Math.min(2,S.lastNeg||0);
   if(c.pos.includes('collab')&&S.stage<3&&!c.pos.includes('validate')&&!c.pos.includes('label')&&!c.pos.includes('open')){tags=['rush'];tip=TIP.rush;S.trust-=5;teen=sim.rush;g='x';S.lastNeg=(S.lastNeg||0)+1;S.trial=0;}
@@ -2036,7 +2053,7 @@ function step(S,t,cIn){
  return finalize(S,t,c,tags,tip,teen,g);}
 function finalize(S,t,c,tags,tip,teen,g){
  S.trust=Math.max(0,Math.min(100,S.trust));
- if(!S.done&&!S.locked&&S.trust<25&&g==='x'){S.locked=true;teen=S.sim.locked;tip+=' '+TIP.locked;}
+ if(!S.done&&!S.locked&&S.trust<25&&g==='x'){S.locked=true;teen=lockLine(S);tip+=' '+TIP.locked;}
  if(!c.neg.length){S.steps.add('aware');if(c.pos.includes('open'))S.steps.add('chance');if(c.pos.includes('validate'))S.steps.add('listen');if(c.pos.includes('label'))S.steps.add('name');if(c.pos.includes('collab')&&g==='g'&&S.stage>=4)S.steps.add('solve');}
  tags.forEach(x=>S.cnt[x]=(S.cnt[x]||0)+1);
  S.history.push({t,tags:tags.slice(),pos:c.pos.slice(),neg:c.neg.slice(),g,stage:S.stage});
@@ -2243,14 +2260,17 @@ async function respond(t){
  if(ai&&ai.safety){S.paused=ai.safety;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],pos:[],neg:[],g:'x',stage:S.stage});
   const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);return;}
  const c=ai?Object.assign(HD.fromTags(ai.coach.tags,t),{riskAsk:ai.coach.asked_risk}):null;
- const wasRisk=S.risk==='disclosed';
+ const wasRisk=S.risk==='disclosed',wasLocked=S.locked;
  const r=HD.step(S,t,c);if(!r)return;
  if(ai&&ai.coach.asked_risk)S.riskAsked=true;
  const risk=wasRisk||r.tags.some(x=>/^risk/.test(x));
  /* 危險訊號的回饋與孩子台詞用腳本，不用 AI。 */
  if(ai&&!risk){if(ai.coach.tip)r.tip=ai.coach.tip;if(ai.coach.example&&r.example)r.example=ai.coach.example;}
  addFb(t,r,!!ai&&!risk,ai&&!risk?ai.coach.principle:0);
- const teen=ai&&!risk&&!r.locked?ai.teen:r.teen;
+ /* 剛上鎖的那一句用腳本。之後用 AI 的反應；和最近 3 句相同時改用腳本。 */
+ const plain=x=>String(x).replace(/[\s，。！？、…（）!?,.]/g,''),recent=LOG.filter(x=>x[0]==='teen').slice(-3).map(x=>plain(x[1]));
+ const useAI=ai&&!risk&&(!r.locked||(wasLocked&&!recent.includes(plain(ai.teen))));
+ const teen=useAI?ai.teen:r.teen;
  AI.busy=true;
  setTimeout(()=>{if(S!==sess)return;AI.busy=false;say('teen',teen);
   if(r.g!=='g'&&!S.done&&$('inlineCoach').checked&&r.example){const line='教練：'+r.tip.split('。')[0].replace(/（[^）]*）/g,'')+'。可以試試：「'+r.example+'」';say('coach',line);
@@ -2270,7 +2290,7 @@ function addFb(t,r,isAI,no){const box=$('fb');const e=box.querySelector('.empty'
  const bs=basis(no||ruleBasis(r.tags));if(bs)d.appendChild(bs);
  box.prepend(d);}
 function meter(){const v=S.trust;$('trustNum').textContent=v;$('trustBar').style.width=v+'%';
- $('trustTxt').textContent=S.locked?'房門關上了，先修復關係。':v>=80?'心門大開，孩子信任你。':v>=55?'孩子願意多說一點了。':v>=35?'孩子還在觀望你會怎麼反應。':'孩子快要把心門關上了。';
+ $('trustTxt').textContent=S.locked?'心門關上了，先修復關係。':v>=80?'心門大開，孩子信任你。':v>=55?'孩子願意多說一點了。':v>=35?'孩子還在觀望你會怎麼反應。':'孩子快要把心門關上了。';
  const o=S.locked?0:v/100,x=100-o*62,sk=o*14;
  $('door').setAttribute('points',`20,14 ${x},${14+sk} ${x},${146-sk} 20,146`);$('knob').setAttribute('cx',x-10);$('glow').setAttribute('opacity',.25+o*.75);}
 function drawSteps(){const ul=$('steps');ul.innerHTML='';
