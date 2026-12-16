@@ -111,11 +111,13 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
 @media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.scen{grid-template-columns:minmax(0,1fr)}.b{max-width:94%}.row{flex-direction:column}.doorbox{grid-template-columns:90px minmax(0,1fr)}.doorbox svg{width:90px;height:112px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
+header p{clear:right}.lang{float:right;margin:0 0 4px 12px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
+ <a class="lang" id="langSw" href="en/" lang="en" hreflang="en">English</a>
  <h1>心門練習場</h1>
  <p>父母情緒教練對話訓練。系統扮演一位虛構的青少年，你用打字或說話回應，系統會即時告訴你這句話讓孩子的心門打開還是關上。教案依 Gottman 情緒教練五步驟設計，例子整理自公視《換個爸媽過幾天》的親子互動與專家建議。</p>
 </header>
@@ -1969,12 +1971,22 @@ function classify(t,L){const pos=[],neg=[];
 function overall(c){return c.neg.length?'neg':c.pos.length?'pos':'neu';}
 
 /* ---------- SafetyGuard：家長本人或現實中的孩子有自傷風險時，暫停練習 ---------- */
+/* English safety rules. One source: build.py copies this into the web page and into the back end. */
+function safetyEn(t,inRisk){
+ const s=t.replace(/[’‘]/g,"'").toLowerCase();
+ const act=/\b(suicid\w*|self[- ]?harm\w*|overdos\w*|cut(s|ting)? (himself|herself|themselves|themself|(his|her|their) (wrists?|arms?))|(kill|hurt|harm)(s|ed|ing)? (himself|herself|themselves|themself)|want(s|ed)? to die|(doesn't|does not|don't|didn't) want to (live|be alive))\b/;
+ if(/\bmy ((own|real|actual|older|younger|oldest|youngest|little|teenage|\d+[- ]year[- ]old) )*(son|daughter|child|kid|teen|teenager|boy|girl)\b|\bmy \d+[- ]year[- ]old\b/.test(s)&&act.test(s))return 'pause_real';
+ for(const c of s.split(/[,.!?;\n]/)){
+  if(/\b(you|your|he|she|him|her|they|them|child|kid|son|daughter)\b/.test(c))continue;
+  if(/\b((kill|hurt|harm)(ing)? myself|cut(ting)? myself(?! (some|a|off))|end(ing)? (my (own )?life|it all)|tak(e|ing) my (own )?life|better off (dead|without me)|(want(ed)? to|wanna) die|wish i (was|were) (dead|never born)|(don't|do not) want to (live|be alive|be here anymore|wake up)|suicidal|can't go on)\b/.test(c)&&(/\b(i|i'm|i've|i'd|my|myself|me)\b/.test(s)||!inRisk))return 'pause_self';}
+ return null;}
 const Safety={
  SELF:/想死|不想活|活不下去|想自殺|撐不下去|想結束(一切|生命|自己)|想傷害自己|想不開|不如死/,
  OTHER:/[你妳他她]|孩子|小孩|兒子|女兒/,
  REAL_CHILD:/我(的|家)?(女兒|兒子|孩子|小孩|小朋友)|我家.{0,2}(老大|老二)/,
  REAL_ACT:/割(手|腕)|自殘|自殺|想死|不想活|傷害自己|輕生|跳樓/,
  check(t,S){
+  const en=safetyEn(t,!!(S&&S.risk));if(en)return en;
   if(this.REAL_CHILD.test(t)&&this.REAL_ACT.test(t))return 'pause_real';
   const inRisk=S&&S.risk;
   for(const c of t.split(/[，,。！!？?；;\n]/)){
@@ -2190,6 +2202,7 @@ function vStatus(t,bad){const e=$('vStatus');e.textContent=t;e.style.color=bad?'
 /* ================= LLM 代理（Claude）：CoachAgent 判斷＋TeenAgent 換句話說 ================= */
 const DEFS='類別定義（Gottman 情緒教練）：validate 同理肯定＝承認或說出孩子的感受、道謝、道歉、具體稱讚、家長說出自己的感受、自我揭露；label 說出情緒＝替孩子點出具體情緒詞；open 開放提問＝好奇、不帶評價地問想法或感受；collab 一起解決＝邀請一起想辦法、讓孩子選、徵求同意；dismiss 否定淡化；lecture 說教、貶低、比較、翻舊帳、情緒勒索（例如「為你好」）；threat 命令、威脅、處罰、單方面決定；butturn＝先同理再用「但是／可是」接要求或批評。同時有連結與控制成分時，以控制為準。純資訊或封閉題，tags 為空陣列。';
 /* ---------- AI 連線：呼叫自己的後端。失敗就退回規則版。 ---------- */
+const LANG=document.documentElement.lang==='en'?'en':'zh';
 const REF=JSON.parse($('refData').textContent);
 const AI={url:(document.querySelector('meta[name="heartdoor-api"]')||{}).content||'',busy:false,fails:0,off:'',
  ready(){return !!this.url&&!this.off&&!fromStore;},
@@ -2199,7 +2212,7 @@ const AI={url:(document.querySelector('meta[name="heartdoor-api"]')||{}).content
   aiStatus(msg||(on?($('aiMode').checked?'':'目前使用規則版。'):this.off==='budget'?'AI 的使用額度已滿。目前使用規則版，練習功能不受影響。':this.off?'AI 暫時無法使用。目前使用規則版，按「重新開始」會再試一次。':fromStore?'匯入的教案只能用規則版練習。':'目前使用規則版。'));},
  history(){return LOG.filter(x=>x[0]==='teen'||x[0]==='me').map(([w,x])=>({role:w==='teen'?'teen':'parent',text:String(x).slice(0,300)}));},
  async call(body,ms){
-  const res=await fetch(this.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms),credentials:'omit',referrerPolicy:'origin'});
+  const res=await fetch(this.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({lang:LANG},body)),signal:AbortSignal.timeout(ms),credentials:'omit',referrerPolicy:'origin'});
   const v=await res.json();if(!res.ok||v.error)throw{code:v.error||'unavailable'};return v;},
  fail(e){const code=e&&e.code||'unavailable';if(code==='budget'||code==='rate_limited'){this.off='budget';this.show();return;}
   if(code!=='refused')this.fails++;if(this.fails>=2)this.off='down';this.show(this.off?'':'AI 沒有回應，這一句改用規則版。');}
@@ -2259,7 +2272,9 @@ async function respond(t){
   AI.busy=false;$('send').disabled=false;}
  if(ai&&ai.safety){S.paused=ai.safety;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],pos:[],neg:[],g:'x',stage:S.stage});
   const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);return;}
- const c=ai?Object.assign(HD.fromTags(ai.coach.tags,t),{riskAsk:ai.coach.asked_risk}):null;
+ /* 直接問危險訊號是正確做法。AI 沒給類別時當成開放提問，避免扣分。 */
+ const tags=ai&&ai.coach.asked_risk&&!ai.coach.tags.length?['open']:ai&&ai.coach.tags;
+ const c=ai?Object.assign(HD.fromTags(tags,t),{riskAsk:ai.coach.asked_risk}):null;
  const wasRisk=S.risk==='disclosed',wasLocked=S.locked;
  const r=HD.step(S,t,c);if(!r)return;
  if(ai&&ai.coach.asked_risk)S.riskAsked=true;
@@ -2268,7 +2283,7 @@ async function respond(t){
  if(ai&&!risk){if(ai.coach.tip)r.tip=ai.coach.tip;if(ai.coach.example&&r.example)r.example=ai.coach.example;}
  addFb(t,r,!!ai&&!risk,ai&&!risk?ai.coach.principle:0);
  /* 剛上鎖的那一句用腳本。之後用 AI 的反應；和最近 3 句相同時改用腳本。 */
- const plain=x=>String(x).replace(/[\s，。！？、…（）!?,.]/g,''),recent=LOG.filter(x=>x[0]==='teen').slice(-3).map(x=>plain(x[1]));
+ const plain=x=>String(x).replace(/[\s，。！？、…（）!?,.()]/g,''),recent=LOG.filter(x=>x[0]==='teen').slice(-3).map(x=>plain(x[1]));
  const useAI=ai&&!risk&&(!r.locked||(wasLocked&&!recent.includes(plain(ai.teen))));
  const teen=useAI?ai.teen:r.teen;
  AI.busy=true;
@@ -2454,7 +2469,8 @@ $('cpJson').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){}fromStore=false;setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);note('已恢復成網頁內建的預設教案。',true);});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
-AI.setup();buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);view(location.hash.slice(1));
+AI.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
+{const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!confirm('切換語言會重新開始練習。要切換嗎？'))e.preventDefault();});}
 }
 
 </script>
