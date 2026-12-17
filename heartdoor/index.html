@@ -115,6 +115,7 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
 header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2px solid var(--slate);border-radius:999px;overflow:hidden;background:var(--card);font-size:15px;font-weight:700}.lang>*{display:flex;align-items:center;min-height:42px;padding:0 16px;color:var(--ink);text-decoration:none}.lang [aria-current]{background:var(--slate);color:var(--card)}
 .scen[hidden],.tabs[hidden],#aiStatus:empty,#vStatus:empty{display:none}
+.beta{border:2px solid var(--slate);border-radius:14px;padding:14px 16px;margin:0 0 14px;background:var(--card)}#rateBox{margin:18px 0}.beta p{margin:6px 0}.beta[hidden],#betaLine[hidden],#rateMsg:empty,#betaAdmin[hidden]{display:none}#rateBtns{display:flex;gap:8px;margin:10px 0}#rateBtns button{flex:1 1 0;min-height:48px;font-size:18px;padding:0}#rateBtns [aria-pressed=true]{background:var(--slate);color:var(--card)}#rateText{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin:6px 0 12px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}#betaMsg{font-weight:700}
 .acctrow,.acctform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#adminOpen[hidden],#trialMsg:empty,#acct[hidden],#loginOpen[hidden],.acctrow[hidden],.acctform[hidden]{display:none}.acctrow>:first-child{margin-right:auto}.acctform{margin-top:10px;align-items:flex-end}.acctform label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}.acctform input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}#acct .btn{min-height:44px}#trialMsg{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--teen);font-weight:700}.btn:disabled{opacity:.4;cursor:not-allowed}a#teamLink{display:inline-flex;align-items:center;text-decoration:none}#loginMsg:empty,#adminMsg:empty{display:none}
 </style>
 </head>
@@ -147,10 +148,12 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
   <h2 id="chatTitle">對話練習</h2>
   <p class="sub">打字回應孩子。不知道怎麼說時，按「給我提示」。</p>
   <div class="aibox" id="aiBox"><div id="aiStatus" aria-live="polite" style="font-size:13px;flex-basis:100%"></div><div id="aiPriv" class="sub" style="margin:0;flex-basis:100%" hidden>AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。本網站不儲存對話。請不要輸入真實姓名或個人資料。</div></div>
+  <div id="betaBox" class="beta" hidden><b>開始前請先看</b><p>這個網站正在內測。系統會記錄你輸入的每句話、孩子與教練的回應，以及你的評分。專題團隊會用這些紀錄改進系統。</p><p>請不要輸入真實姓名、學校、電話或病歷。沒有人即時看這些對話。如果你或孩子有立即危險，請打 119；需要談一談，請打 1925。</p><button class="btn pri" id="betaOk" type="button">我了解並同意，開始練習</button></div>
   <div class="ctx" id="ctx"></div>
   <div class="log" id="log" aria-live="polite"></div>
   <div id="trialMsg" role="status"></div>
   <div class="row"><textarea id="inp" maxlength="300" placeholder="你會怎麼回應孩子？（按 Enter 送出，Shift+Enter 換行）" aria-label="你的回應"></textarea><button class="btn pri" id="send" type="button">送出</button></div>
+  <p id="betaLine" class="sub" style="margin:8px 0 0" hidden>內測中：系統會記錄對話與評分。請不要輸入真實姓名或個人資料。</p>
   <div class="voice" aria-label="語音">
    <button class="btn pri" id="micBtn" type="button">🎤 說話</button>
    <button class="btn sec" id="replay" type="button">🔊 再聽一次</button>
@@ -194,6 +197,7 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
  <h2 id="repTitle">練習報告</h2>
  <p class="sub" id="repSub"></p>
  <div class="rgrid" id="repStats"></div>
+ <div id="rateBox" class="beta" hidden><b>這次練習對你有幫助嗎？</b><p>1 是沒有幫助，5 是很有幫助。</p><div id="rateBtns" role="group" aria-label="評分 1 到 5"></div><label for="rateText">哪裡不像真的孩子？哪裡可以改進？（可以不填）</label><textarea id="rateText" maxlength="1000" rows="3"></textarea><button class="btn pri" id="rateGo" type="button">送出評分</button><p id="rateMsg" role="status"></p><p class="sub">紀錄編號：<span id="rateId"></span>。如果想刪除這段對話，請把編號告訴專題團隊。</p></div>
  <div id="repBody"></div>
  <p id="saveMsg" role="status" style="font-weight:700"></p>
  <div class="acts"><button class="btn pri" id="copy" type="button">複製報告</button><button class="btn sec" id="again" type="button">再練一次</button></div>
@@ -202,12 +206,13 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
 </div>
 
 <div id="viewRecords" class="lesson" hidden>
-<section class="card"><div class="acctrow"><h2 style="margin:0">我的紀錄</h2><button class="btn sec" id="recBack" type="button">← 回到練習</button></div><p class="sub">只有你登入後看得到這些紀錄。專題團隊的管理頁只顯示練習次數。資料庫的管理者在技術上可以讀取內容，所以請不要輸入真實姓名。</p><div id="recList"></div><button class="btn sec" id="recDelAll" type="button" hidden>刪除全部紀錄</button></section>
+<section class="card"><div class="acctrow"><h2 style="margin:0">我的紀錄</h2><button class="btn sec" id="recBack" type="button">← 回到練習</button></div><p class="sub">這裡只列出你自己的紀錄。內測期間，系統另外存一份不含帳號的對話給專題團隊看。你刪除這裡的紀錄，不會刪除內測的那一份。請不要輸入真實姓名。</p><div id="recList"></div><button class="btn sec" id="recDelAll" type="button" hidden>刪除全部紀錄</button></section>
 <section class="card"><h2>更改密碼</h2><form id="pwForm" class="acctform"><label>新密碼（至少 10 個字元）<input id="newPw" type="password" autocomplete="new-password" maxlength="72"></label><button class="btn sec" id="pwGo" type="submit">更改密碼</button></form><div id="pwMsg" role="status"></div></section>
 </div>
 <div id="viewSettings" class="lesson" hidden>
 <section class="card" id="adminHint" hidden><h2>帳號管理</h2><div class="acctrow"><span>管理者登入後，可以在這裡新增帳號和重設密碼。</span><button class="btn pri" id="adminLogin" type="button">管理者登入</button></div></section>
-<section class="card" id="adminBox" hidden><h2>帳號管理</h2><p class="sub">這裡看得到練習次數，看不到對話內容。帳號名稱請用代號，不要用真實姓名。</p><form id="adminForm" class="acctform"><label>新帳號名稱<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">新增帳號</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
+<section class="card" id="adminBox" hidden><h2>帳號管理</h2><p class="sub">這張表只顯示練習次數。對話內容在下面的「內測對話」，不會顯示帳號。帳號名稱請用代號，不要用真實姓名。</p><form id="adminForm" class="acctform"><label>新帳號名稱<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">新增帳號</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
+<section class="card" id="betaAdmin" hidden><h2>內測對話與回饋</h2><p class="sub">使用者同意後，系統會記錄每段對話。安全暫停的那句話不記錄。請不要把內容轉傳給團隊以外的人。</p><div class="acctrow"><span id="betaSum" role="status"></span><button class="btn sec" id="betaLoad" type="button">重新讀取</button><button class="btn pri" id="betaCsv" type="button" disabled>下載 CSV</button></div><div id="betaList"></div></section>
 <section class="card"><h2>設定</h2><p class="sub">這一頁給專題團隊使用。設定只在這次開啟網頁時有效。</p>
 <div class="voice" aria-label="練習設定"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI 模式：由 AI 即時扮演孩子並給回饋</label><label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> 在對話中顯示教練提示（練習熟了可以關掉）</label><label><input type="checkbox" id="vRead"> 朗讀孩子台詞</label><label><input type="checkbox" id="vGuide"> 語音引導（教練念情境與提示）</label><label><input type="checkbox" id="vAuto" checked> 說完自動送出</label></div></section>
 <section class="card"><h2>教案管理</h2><div class="tools" aria-label="教案管理">
@@ -2273,7 +2278,7 @@ function aiStatus(t){const e=$('aiStatus');if(e)e.textContent=t;}
 function buildScen(){$('scen').innerHTML='';LESSONS.forEach(L=>{const b=mk('button');b.type='button';b.dataset.k=L.web_practice_mapping.scenario_key;
  b.append(mk('b',null,L.theme),mk('span',null,L.scenario.context));b.addEventListener('click',()=>{if(Trial.leave())init(b.dataset.k);});$('scen').appendChild(b);});}
 let LOG=[];
-function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();
+function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();Beta.reset();
  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  $('ctx').textContent=L.scenario.context;$('log').innerHTML='';$('safety').hidden=true;
  $('fb').innerHTML='<p class="empty">送出第一句話後，這裡會分析你的回應。</p>';
@@ -2285,7 +2290,7 @@ function say(who,text){const d=mk('div','b '+who);
  if(who==='teen'||who==='me')d.appendChild(mk('small',null,who==='teen'?S.L.scenario.child_name:'你'));
  d.appendChild(document.createTextNode(text));$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;LOG.push([who,text]);
  if(who==='teen')VoiceIO.say(text,'teen');}
-/* ---------- 帳號與練習紀錄。沒有登入時不儲存。登入憑證只放在這個分頁（sessionStorage）。 ---------- */
+/* ---------- 帳號與練習紀錄。沒有登入時不存到「我的紀錄」。內測記錄在 beta.js。登入憑證只放在這個分頁（sessionStorage）。 ---------- */
 const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}).content||'',key:(document.querySelector('meta[name="heartdoor-key"]')||{}).content||'',me:null,job:null,
  async http(path,o={}){const h={apikey:this.key,'content-type':'application/json'};if(o.token)h.authorization='Bearer '+o.token;if(o.prefer)h.prefer=o.prefer;
   const r=await fetch(this.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,credentials:'omit',referrerPolicy:'origin',signal:AbortSignal.timeout(15000)});
@@ -2295,8 +2300,8 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  /* 帳號停用或憑證失效時登出，並請使用者重新登入。 */
  async call(path,o={}){try{return await this.http(path,Object.assign({},o,{token:await this.token()}));}catch(e){if(e.status===401||e.status===400&&!/rest|functions/.test(path)||['user_banned','refresh_token_not_found','invalid_credentials'].includes(e.code)){this.out();this.open();$('loginMsg').textContent='登入已失效。請重新登入。';}throw e;}},
  open(){$('loginForm').hidden=false;$('loginOpen').hidden=true;$('loginName').focus();},
- out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';this.show();if(location.hash==='#records')go('practice');},
- show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}const ad=on&&this.me.role==='admin';$('adminBox').hidden=$('adminOpen').hidden=!ad;$('adminHint').hidden=ad||!this.url;if(ad&&!$('viewSettings').hidden)this.accounts();if(S)Trial.show();},
+ out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';Beta.clear();this.show();if(location.hash==='#records')go('practice');},
+ show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}const ad=on&&this.me.role==='admin';$('adminBox').hidden=$('betaAdmin').hidden=$('adminOpen').hidden=!ad;$('adminHint').hidden=ad||!this.url;if(ad&&!$('viewSettings').hidden)this.accounts();if(S)Trial.show();},
  async login(name,pw){const v=await this.http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:name.trim().toLowerCase()+'@heartdoor.invalid',password:pw}});this.keep(v);
   const a=(await this.http('/rest/v1/heartdoor_account?select=username,role,active',{token:v.access_token})||[])[0];if(!a||!a.active){this.out();throw{code:'user_banned'};}
   this.me.name=a.username;this.me.role=a.role;sessionStorage.setItem('heartdoor_login',JSON.stringify(this.me));this.show();},
@@ -2313,7 +2318,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
    d.append(mk('summary',null,when(r.created_at)+'　'+(L?L.theme:r.scenario)+'　'+'心門指數 '+r.trust),pre,del);box.appendChild(d);});},
  async wipe(q){try{await this.call('/rest/v1/heartdoor_record?'+q,{method:'DELETE'});}catch(e){alert('沒有刪除成功，請稍後再試。');}if(this.me)this.records();},
  async admin(body){return this.call('/functions/v1/heartdoor-account',{method:'POST',body});},
- async accounts(){let v;try{v=await this.admin({action:'list'});}catch(e){$('adminMsg').textContent='讀取失敗，請稍後再試。';return;}
+ async accounts(){Beta.load();let v;try{v=await this.admin({action:'list'});}catch(e){$('adminMsg').textContent='讀取失敗，請稍後再試。';return;}
   const rows=v.accounts,t=table(['帳號','狀態','練習次數','最後練習','動作'],rows.map(a=>[a.username,a.role==='admin'?'管理員':a.active?'使用中':'已停用',String(a.records),a.last_record?when(a.last_record):'—','']));
   t.querySelectorAll('tbody tr').forEach((tr,i)=>{const a=rows[i];tr.dataset.u=a.username;if(a.role==='admin')return;const w=mk('span');w.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
    [['reset','重設密碼'],a.active?['disable','停用']:['enable','啟用'],['remove','刪除']].forEach(([k,n])=>{const b=mk('button','btn sec',n);b.type='button';b.dataset.a=k;b.style.cssText='min-height:40px;font-size:14px';b.onclick=()=>this.act(k,a);w.appendChild(b);});tr.children[4].appendChild(w);});
@@ -2321,7 +2326,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  async act(k,a){if(k==='remove'&&!confirm('帳號「'+a.username+'」和所有練習紀錄都會刪除，無法復原。要刪除嗎？'))return;if(k==='reset'&&!confirm('重設後，「'+a.username+'」的舊密碼就不能用了。要重設嗎？'))return;
   try{const r=await this.admin({action:k,id:a.id});$('adminMsg').textContent=r.password?newPass(r):'已完成。';}catch(e){$('adminMsg').textContent='沒有完成，請稍後再試。';}if(this.me)this.accounts();},
  setup(){try{const v=JSON.parse(sessionStorage.getItem('heartdoor_login'));if(v&&v.token&&v.name)this.me=v;}catch(e){}if(!this.url)this.me=null;this.show();if(!this.url)return;
-  $('aiPriv').textContent='AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。沒有登入時，本網站不儲存對話。登入後，你按「結束並看報告」時會儲存這次的對話與報告。請不要輸入真實姓名或個人資料。';
+  $('aiPriv').textContent='AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。內測期間，本網站會記錄對話與評分，用來改進系統。請不要輸入真實姓名或個人資料。';
   $('loginOpen').onclick=()=>this.open();$('logout').onclick=()=>{const t=this.me&&this.me.token;this.out();if(t)this.http('/auth/v1/logout?scope=local',{method:'POST',token:t}).catch(()=>{});};
   $('recOpen').onclick=()=>go('records');$('adminOpen').onclick=()=>go('settings');$('adminLogin').onclick=()=>{this.open();$('acct').scrollIntoView({block:'center'});};$('recBack').onclick=()=>go('practice');$('recDelAll').onclick=()=>{if(confirm('所有練習紀錄都會刪除，無法復原。要全部刪除嗎？'))this.wipe('user_id=eq.'+this.me.id);};
   $('loginForm').onsubmit=async e=>{e.preventDefault();const m=$('loginMsg'),b=$('loginGo');m.textContent='登入中…';b.disabled=true;
@@ -2339,7 +2344,7 @@ const Trial={MAX:10,GAP:600000,sess:null,timer:0,
  used(){return LOG.filter(x=>x[0]==='me').length;},
  wait(){return this.on()&&this.sess!==S?this.left():0;},
  full(){return this.on()&&this.used()>=this.MAX;},
- locked(){return this.full()||this.wait()>0;},
+ locked(){return Beta.need()||this.full()||this.wait()>0;},
  min(ms){return Math.max(1,Math.ceil(ms/60000));},
  start(){if(!this.on()||this.sess===S)return;this.sess=S;try{localStorage.setItem('heartdoor_trial',String(Date.now()));}catch(e){}},
  /* 練習到一半要離開時先確認，因為離開後要等時間到才能再試。 */
@@ -2351,9 +2356,43 @@ const newPass=r=>'帳號：'+r.username+'　密碼：'+r.password+'　密碼只�
 const when=t=>new Date(t).toLocaleString(LANG==='en'?'en-GB':'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const go=name=>{view(name);try{history.replaceState(null,'','#'+name);}catch(e){}scrollTo(0,0);};
 function aiText(){const b=$('aiRep');if(!b)return'';return'\n\n'+[...b.children].map(e=>e.tagName==='TABLE'?[...e.querySelectorAll('tbody tr')].map(r=>'・'+[...r.children].map(c=>c.textContent).join('｜')).join('\n'):e.tagName==='UL'?[...e.children].map(l=>'・'+l.textContent).join('\n'):e.textContent).join('\n');}
+/* ---------- 內測記錄：使用者同意後，每句話存一次整段對話。不存帳號。安全暫停的那句話不存。 ---------- */
+const Beta={VER:'2026-12-17',ok:false,id:'',turns:[],extra:{},ended:false,job:Promise.resolve(),saved:false,n:0,rows:[],
+ on(){return !!Account.url;},
+ need(){return this.on()&&!this.ok;},
+ reset(){this.id=crypto.randomUUID();this.turns=[];this.extra={};this.ended=false;this.saved=false;this.n=0;$('rateBox').hidden=true;$('rateText').value='';$('rateMsg').textContent='';this.mark();},
+ turn(r,x){if(!this.ok)return;this.turns.push(Object.assign({parent:x.t,teen:x.teen,tags:r.tags,tip:r.tip,example:r.example||'',ai:x.ai,trust:S.trust,stage:S.stage}));this.save();},
+ pause(){if(!this.ok)return;this.turns.push({safety:S.paused});this.save();},
+ data(){const d=Object.assign({ver:this.VER,login:!!Account.me,start:LOG.length?LOG[0][1]:'',turns:this.turns.slice(),cut:0},this.extra),size=()=>new TextEncoder().encode(JSON.stringify(d)).length;while(size()>50000&&d.turns.length>1){d.turns.shift();d.cut++;}return d;},
+ /* 依序寫入。失敗時不打擾練習，下一句會把整段一起補存。 */
+ save(){if(!this.on()||!this.ok||!this.turns.length)return this.job;const body={p_id:this.id,p_scenario:S.L.web_practice_mapping.scenario_key,p_lang:LANG,p_trust:Math.max(0,Math.min(100,Math.round(S.trust))),p_ended:this.ended,p_data:this.data()};
+  return this.job=this.job.then(()=>Account.http('/rest/v1/rpc/heartdoor_session_save',{method:'POST',body})).then(()=>{if(this.id===body.p_id)this.saved=true;},()=>{if(this.id===body.p_id)this.saved=false;});},
+ async end(wait){if(!this.on()||!this.ok||!this.turns.length||S.paused)return;const id=this.id;this.ended=true;$('rateBox').hidden=false;$('rateId').textContent=id.slice(0,8);this.save();await wait;if(this.id!==id)return;const t=aiText().trim();if(t){this.extra.report=t.slice(0,4000);this.save();}},
+ mark(){document.querySelectorAll('#rateBtns button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===this.n)));},
+ async rate(){const m=$('rateMsg'),id=this.id,b=$('rateGo');if(!this.n){m.textContent='請先選 1 到 5 分。';return;}b.disabled=true;m.textContent='傳送中…';
+  try{await this.job;if(!this.saved)await this.save();await Account.http('/rest/v1/rpc/heartdoor_session_rate',{method:'POST',body:{p_id:id,p_rating:this.n,p_comment:$('rateText').value.slice(0,1000)}});if(this.id===id)m.textContent='已收到，謝謝你。你可以修改後再送出一次。';}
+  catch(e){if(this.id===id)m.textContent='沒有送出。請稍後再按一次。';}b.disabled=false;},
+ show(){$('betaBox').hidden=!this.need();$('betaLine').hidden=!this.on()||!this.ok;},
+ setup(){this.ok=this.on()&&sessionStorage.getItem('heartdoor_beta')==='1';this.show();
+  $('betaOk').onclick=()=>{this.ok=true;sessionStorage.setItem('heartdoor_beta','1');this.show();Trial.show();};
+  for(let i=1;i<=5;i++){const b=mk('button','btn sec',String(i));b.type='button';b.dataset.n=i;b.onclick=()=>{this.n=i;this.mark();$('rateMsg').textContent='';};$('rateBtns').appendChild(b);}
+  $('rateGo').onclick=()=>this.rate();$('betaCsv').onclick=()=>{const a=mk('a');a.href=URL.createObjectURL(new Blob([this.csv(this.rows)],{type:'text/csv'}));a.download='heartdoor_beta.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};$('betaLoad').onclick=()=>this.load();},
+ /* ---- 管理後台 ---- */
+ clear(){this.rows=[];$('betaList').innerHTML='';$('betaSum').textContent='';},
+ async load(){const s=$('betaSum');s.textContent='讀取中…';let v;try{v=await Account.call('/rest/v1/heartdoor_session?select=*&order=created_at.desc&limit=1000');}catch(e){s.textContent='讀取失敗，請稍後再試。';return;}if(!Account.me)return;
+  this.rows=v||[];const r=this.rows.filter(x=>x.rating),avg=r.length?(r.reduce((a,x)=>a+x.rating,0)/r.length).toFixed(1):'—';s.textContent='對話 '+this.rows.length+' 段　有評分 '+r.length+' 段　平均 '+avg+' 分'+(this.rows.length>=1000?'　（只讀取最新 1000 段）':'');$('betaCsv').disabled=!this.rows.length;
+  const box=$('betaList');box.innerHTML='';this.rows.slice(0,200).forEach(x=>{const d=mk('details','card'),L=BY[x.scenario],t=x.data.turns||[];d.dataset.id=x.id;d.append(mk('summary',null,when(x.created_at)+'　'+(L?L.theme:x.scenario)+'　'+x.lang+'　'+(x.rating?'評分 '+x.rating:'沒有評分')+'　'+t.length+' 句　'+x.id.slice(0,8)));
+   const p=(a,b)=>{const e=mk('p');e.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';e.append(mk('b',null,a+'：'),b);d.appendChild(e);};
+   if(x.comment)p('文字回饋',x.comment);p('孩子',x.data.start||'');t.forEach(q=>{if(q.safety){p('系統','安全暫停。原句沒有儲存。');return;}p('家長',q.parent);p('教練',(q.tags||[]).map(k=>HD.TAG[k]?HD.TAG[k][0]:k).join('、')+'｜'+q.tip+(q.example?'｜'+q.example:''));p('孩子',q.teen+'（'+q.trust+'，'+(q.ai?'AI':'規則版')+'）');});if(x.data.report)p('AI 總評',x.data.report);
+   const b=mk('button','btn sec betaDel','刪除這段對話');b.type='button';b.onclick=async()=>{if(!confirm('刪除後無法復原。要刪除這段對話嗎？'))return;try{await Account.call('/rest/v1/heartdoor_session?id=eq.'+x.id,{method:'DELETE'});}catch(e){alert('沒有刪除成功，請稍後再試。');}if(Account.me)this.load();};d.appendChild(b);box.appendChild(d);});},
+ /* 一句一列。開頭是 = + - @ 的文字加上單引號，避免試算表當成公式。 */
+ csv(rows){const c=v=>{let s=v==null?'':String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"';},o=[['id','created_at','scenario','lang','rating','comment','final_trust','ended','login','version','turn','parent','teen','tags','tip','example','ai','trust','safety','report']];
+  rows.forEach(x=>{const d=x.data,t=d.turns&&d.turns.length?d.turns:[null];t.forEach((q,i)=>{const z=q||{};o.push([x.id,x.created_at,x.scenario,x.lang,x.rating,x.comment,x.trust,x.ended,d.login,d.ver,q?i+1+(d.cut||0):'',z.parent,z.teen,(z.tags||[]).join(' '),z.tip,z.example,z.ai,z.trust,z.safety,i?'':d.report]);});});
+  return'﻿'+o.map(r=>r.map(c).join(',')).join('\r\n')+'\r\n';}
+};
 async function respond(t){
  const sess=S;
- if(HD.Safety.check(t,S)){const r=HD.step(S,t);addFb(t,r);showSafety(r);return;}
+ if(HD.Safety.check(t,S)){const r=HD.step(S,t);addFb(t,r);showSafety(r);Beta.pause();return;}
  let ai=null;
  if(aiOn()){AI.busy=true;$('send').disabled=true;aiStatus('孩子正在想…');
   try{ai=await AI.call({task:'turn',scenario:S.L.web_practice_mapping.scenario_key,history:AI.history().slice(0,-1).slice(-60),text:t,
@@ -2362,7 +2401,7 @@ async function respond(t){
   if(S!==sess)return;
   AI.busy=false;$('send').disabled=false;}
  if(ai&&ai.safety){S.paused=ai.safety;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],pos:[],neg:[],g:'x',stage:S.stage});
-  const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);return;}
+  const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);Beta.pause();return;}
  /* 直接問危險訊號是正確做法。AI 沒給類別時當成開放提問，避免扣分。 */
  const tags=ai&&ai.coach.asked_risk&&!ai.coach.tags.length?['open']:ai&&ai.coach.tags;
  const c=ai?Object.assign(HD.fromTags(tags,t),{riskAsk:ai.coach.asked_risk}):null;
@@ -2377,7 +2416,7 @@ async function respond(t){
  const plain=x=>String(x).replace(/[\s，。！？、…（）!?,.()]/g,''),recent=LOG.filter(x=>x[0]==='teen').slice(-3).map(x=>plain(x[1]));
  const useAI=ai&&!risk&&(!r.locked||(wasLocked&&!recent.includes(plain(ai.teen))));
  const teen=useAI?ai.teen:r.teen;
- AI.busy=true;
+ Beta.turn(r,{t,teen,ai:!!ai});AI.busy=true;
  setTimeout(()=>{if(S!==sess)return;AI.busy=false;say('teen',teen);
   if(r.g!=='g'&&!S.done&&$('inlineCoach').checked&&r.example){const line='教練：'+r.tip.split('。')[0].replace(/（[^）]*）/g,'')+'。可以試試：「'+r.example+'」';say('coach',line);
    if($('vGuide').checked)VoiceIO.say('教練提示。'+r.tip.split('。')[0]+'。可以試試：'+r.example,'coach');}
@@ -2433,7 +2472,7 @@ function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c
  add('回家可以試的句子',S.L.key_phrases);
  if(S.L.risk_branch)add('危險訊號（進階練習）',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:S.riskAsked?'你有直接問，這很重要。這次孩子還沒有說出想消失的話。下次可以在第 4 步孩子說很累時再問一次，練習後面的回應。':'這次沒有練到。可以在第 4 步孩子說很累時，試著直接、平靜地問。']);
  add('本週作業',S.L.homework);
- Account.save(aiReport(body));
+ const w=aiReport(body);Account.save(w);Beta.end(w);
  $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});}
 function reportText(){let t='【心門練習場 練習報告】\n'+$('repSub').textContent+'\n';
  document.querySelectorAll('#repStats .stat').forEach(s=>t+=s.querySelector('span').textContent+'：'+s.querySelector('b').textContent+'\n');
@@ -2568,7 +2607,7 @@ $('cpJson').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){}fromStore=false;setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);note('已恢復成網頁內建的預設教案。',true);});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
-AI.setup();Account.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
+AI.setup();Account.setup();Beta.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
 {const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!Trial.leave('切換語言會重新開始練習。要切換嗎？'))e.preventDefault();});}
 }
 

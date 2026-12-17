@@ -111,6 +111,7 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
 header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2px solid var(--slate);border-radius:999px;overflow:hidden;background:var(--card);font-size:15px;font-weight:700}.lang>*{display:flex;align-items:center;min-height:42px;padding:0 16px;color:var(--ink);text-decoration:none}.lang [aria-current]{background:var(--slate);color:var(--card)}
 .scen[hidden],.tabs[hidden],#aiStatus:empty,#vStatus:empty{display:none}
+.beta{border:2px solid var(--slate);border-radius:14px;padding:14px 16px;margin:0 0 14px;background:var(--card)}#rateBox{margin:18px 0}.beta p{margin:6px 0}.beta[hidden],#betaLine[hidden],#rateMsg:empty,#betaAdmin[hidden]{display:none}#rateBtns{display:flex;gap:8px;margin:10px 0}#rateBtns button{flex:1 1 0;min-height:48px;font-size:18px;padding:0}#rateBtns [aria-pressed=true]{background:var(--slate);color:var(--card)}#rateText{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin:6px 0 12px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}#betaMsg{font-weight:700}
 .acctrow,.acctform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#adminOpen[hidden],#trialMsg:empty,#acct[hidden],#loginOpen[hidden],.acctrow[hidden],.acctform[hidden]{display:none}.acctrow>:first-child{margin-right:auto}.acctform{margin-top:10px;align-items:flex-end}.acctform label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}.acctform input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}#acct .btn{min-height:44px}#trialMsg{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--teen);font-weight:700}.btn:disabled{opacity:.4;cursor:not-allowed}a#teamLink{display:inline-flex;align-items:center;text-decoration:none}#loginMsg:empty,#adminMsg:empty{display:none}
 </style>
 </head>
@@ -143,10 +144,12 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
   <h2 id="chatTitle">Conversation practice</h2>
   <p class="sub">Type your answer to the child. If you do not know what to say, press “Give me a hint”.</p>
   <div class="aibox" id="aiBox"><div id="aiStatus" aria-live="polite" style="font-size:13px;flex-basis:100%"></div><div id="aiPriv" class="sub" style="margin:0;flex-basis:100%" hidden>AI mode sends the text you type in this practice to Claude (by Anthropic) to generate replies. This website does not store conversations. Do not enter real names or personal data.</div></div>
+  <div id="betaBox" class="beta" hidden><b>Before you start</b><p>This website is in beta testing. The system will record every sentence you type, the replies of the child and the coach, and your rating. The project team uses these records to improve the system.</p><p>Do not enter real names, schools, phone numbers or medical records. Nobody reads these conversations live. If you or your child is in immediate danger, call your local emergency number (119 in Taiwan). To talk to someone in Taiwan, call 1925.</p><button class="btn pri" id="betaOk" type="button">I understand and agree. Start practice</button></div>
   <div class="ctx" id="ctx"></div>
   <div class="log" id="log" aria-live="polite"></div>
   <div id="trialMsg" role="status"></div>
   <div class="row"><textarea id="inp" maxlength="300" placeholder="How would you answer the child? (Enter to send, Shift+Enter for a new line)" aria-label="Your answer"></textarea><button class="btn pri" id="send" type="button">Send</button></div>
+  <p id="betaLine" class="sub" style="margin:8px 0 0" hidden>Beta test: the system will record conversations and ratings. Do not enter real names or personal data.</p>
   <div class="voice" aria-label="Voice">
    <button class="btn pri" id="micBtn" type="button">🎤 Speak</button>
    <button class="btn sec" id="replay" type="button">🔊 Play again</button>
@@ -190,6 +193,7 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
  <h2 id="repTitle">Practice report</h2>
  <p class="sub" id="repSub"></p>
  <div class="rgrid" id="repStats"></div>
+ <div id="rateBox" class="beta" hidden><b>Did this practice help you?</b><p>1 means no help. 5 means very helpful.</p><div id="rateBtns" role="group" aria-label="Rating from 1 to 5"></div><label for="rateText">What did not feel like a real child? What can we improve? (optional)</label><textarea id="rateText" maxlength="1000" rows="3"></textarea><button class="btn pri" id="rateGo" type="button">Send rating</button><p id="rateMsg" role="status"></p><p class="sub">Record number: <span id="rateId"></span>. To have this conversation deleted, give this number to the project team.</p></div>
  <div id="repBody"></div>
  <p id="saveMsg" role="status" style="font-weight:700"></p>
  <div class="acts"><button class="btn pri" id="copy" type="button">Copy report</button><button class="btn sec" id="again" type="button">Practice again</button></div>
@@ -198,12 +202,13 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
 </div>
 
 <div id="viewRecords" class="lesson" hidden>
-<section class="card"><div class="acctrow"><h2 style="margin:0">My records</h2><button class="btn sec" id="recBack" type="button">← Back to practice</button></div><p class="sub">Only you can see these records after you sign in. The team's account page shows only how many times you practiced. The database owner can technically read the content, so do not enter real names.</p><div id="recList"></div><button class="btn sec" id="recDelAll" type="button" hidden>Delete all records</button></section>
+<section class="card"><div class="acctrow"><h2 style="margin:0">My records</h2><button class="btn sec" id="recBack" type="button">← Back to practice</button></div><p class="sub">This page lists only your own records. During the beta test, the system also keeps a copy of each conversation, without your account, for the project team. Deleting a record here does not delete that copy. Do not enter real names.</p><div id="recList"></div><button class="btn sec" id="recDelAll" type="button" hidden>Delete all records</button></section>
 <section class="card"><h2>Change password</h2><form id="pwForm" class="acctform"><label>New password (at least 10 characters)<input id="newPw" type="password" autocomplete="new-password" maxlength="72"></label><button class="btn sec" id="pwGo" type="submit">Change password</button></form><div id="pwMsg" role="status"></div></section>
 </div>
 <div id="viewSettings" class="lesson" hidden>
 <section class="card" id="adminHint" hidden><h2>Accounts</h2><div class="acctrow"><span>Admins can sign in to add accounts and reset passwords here.</span><button class="btn pri" id="adminLogin" type="button">Admin sign in</button></div></section>
-<section class="card" id="adminBox" hidden><h2>Accounts</h2><p class="sub">This page shows how many times each account practiced. It does not show conversations. Use a code for the username, not a real name.</p><form id="adminForm" class="acctform"><label>New username<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">Add account</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
+<section class="card" id="adminBox" hidden><h2>Accounts</h2><p class="sub">This table shows only how many times each account practiced. Conversations are under “Beta conversations” below, without accounts. Use a code for the username, not a real name.</p><form id="adminForm" class="acctform"><label>New username<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">Add account</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
+<section class="card" id="betaAdmin" hidden><h2>Beta conversations and feedback</h2><p class="sub">The system records each conversation after the user agrees. It does not record the sentence that triggers a safety pause. Do not share the content outside the team.</p><div class="acctrow"><span id="betaSum" role="status"></span><button class="btn sec" id="betaLoad" type="button">Reload</button><button class="btn pri" id="betaCsv" type="button" disabled>Download CSV</button></div><div id="betaList"></div></section>
 <section class="card"><h2>Settings</h2><p class="sub">This page is for the project team. The settings apply only until you reload the page.</p>
 <div class="voice" aria-label="Practice settings"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI mode: AI plays the child and gives feedback in real time</label><label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> Show coach hints in the conversation (turn this off when you are confident)</label><label><input type="checkbox" id="vRead"> Read the child's lines aloud</label><label><input type="checkbox" id="vGuide"> Voice guidance (the coach reads the scenario and hints)</label><label><input type="checkbox" id="vAuto" checked> Send automatically after speaking</label></div></section>
 <section class="card"><h2>Lesson management</h2><div class="tools" aria-label="Lesson management">
@@ -2132,7 +2137,7 @@ function aiStatus(t){const e=$('aiStatus');if(e)e.textContent=t;}
 function buildScen(){$('scen').innerHTML='';LESSONS.forEach(L=>{const b=mk('button');b.type='button';b.dataset.k=L.web_practice_mapping.scenario_key;
  b.append(mk('b',null,L.theme),mk('span',null,L.scenario.context));b.addEventListener('click',()=>{if(Trial.leave())init(b.dataset.k);});$('scen').appendChild(b);});}
 let LOG=[];
-function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();
+function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();Beta.reset();
  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  $('ctx').textContent=L.scenario.context;$('log').innerHTML='';$('safety').hidden=true;
  $('fb').innerHTML='<p class="empty">After you send your first sentence, the analysis of your response appears here.</p>';
@@ -2154,8 +2159,8 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  
  async call(path,o={}){try{return await this.http(path,Object.assign({},o,{token:await this.token()}));}catch(e){if(e.status===401||e.status===400&&!/rest|functions/.test(path)||['user_banned','refresh_token_not_found','invalid_credentials'].includes(e.code)){this.out();this.open();$('loginMsg').textContent='Your sign-in has ended. Please sign in again.';}throw e;}},
  open(){$('loginForm').hidden=false;$('loginOpen').hidden=true;$('loginName').focus();},
- out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';this.show();if(location.hash==='#records')go('practice');},
- show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}const ad=on&&this.me.role==='admin';$('adminBox').hidden=$('adminOpen').hidden=!ad;$('adminHint').hidden=ad||!this.url;if(ad&&!$('viewSettings').hidden)this.accounts();if(S)Trial.show();},
+ out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';Beta.clear();this.show();if(location.hash==='#records')go('practice');},
+ show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}const ad=on&&this.me.role==='admin';$('adminBox').hidden=$('betaAdmin').hidden=$('adminOpen').hidden=!ad;$('adminHint').hidden=ad||!this.url;if(ad&&!$('viewSettings').hidden)this.accounts();if(S)Trial.show();},
  async login(name,pw){const v=await this.http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:name.trim().toLowerCase()+'@heartdoor.invalid',password:pw}});this.keep(v);
   const a=(await this.http('/rest/v1/heartdoor_account?select=username,role,active',{token:v.access_token})||[])[0];if(!a||!a.active){this.out();throw{code:'user_banned'};}
   this.me.name=a.username;this.me.role=a.role;sessionStorage.setItem('heartdoor_login',JSON.stringify(this.me));this.show();},
@@ -2172,7 +2177,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
    d.append(mk('summary',null,when(r.created_at)+'　'+(L?L.theme:r.scenario)+'　'+'Heart-door score '+r.trust),pre,del);box.appendChild(d);});},
  async wipe(q){try{await this.call('/rest/v1/heartdoor_record?'+q,{method:'DELETE'});}catch(e){alert('Delete failed. Try again later.');}if(this.me)this.records();},
  async admin(body){return this.call('/functions/v1/heartdoor-account',{method:'POST',body});},
- async accounts(){let v;try{v=await this.admin({action:'list'});}catch(e){$('adminMsg').textContent='Loading failed. Try again later.';return;}
+ async accounts(){Beta.load();let v;try{v=await this.admin({action:'list'});}catch(e){$('adminMsg').textContent='Loading failed. Try again later.';return;}
   const rows=v.accounts,t=table(['Username','Status','Practices','Last practice','Actions'],rows.map(a=>[a.username,a.role==='admin'?'Admin':a.active?'Active':'Disabled',String(a.records),a.last_record?when(a.last_record):'—','']));
   t.querySelectorAll('tbody tr').forEach((tr,i)=>{const a=rows[i];tr.dataset.u=a.username;if(a.role==='admin')return;const w=mk('span');w.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
    [['reset','Reset password'],a.active?['disable','Disable']:['enable','Enable'],['remove','Delete']].forEach(([k,n])=>{const b=mk('button','btn sec',n);b.type='button';b.dataset.a=k;b.style.cssText='min-height:40px;font-size:14px';b.onclick=()=>this.act(k,a);w.appendChild(b);});tr.children[4].appendChild(w);});
@@ -2180,7 +2185,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  async act(k,a){if(k==='remove'&&!confirm('This deletes the account “'+a.username+'” and all its records. You cannot undo this. Delete?'))return;if(k==='reset'&&!confirm('The old password of “'+a.username+'” will stop working. Reset it?'))return;
   try{const r=await this.admin({action:k,id:a.id});$('adminMsg').textContent=r.password?newPass(r):'Done.';}catch(e){$('adminMsg').textContent='That did not work. Try again later.';}if(this.me)this.accounts();},
  setup(){try{const v=JSON.parse(sessionStorage.getItem('heartdoor_login'));if(v&&v.token&&v.name)this.me=v;}catch(e){}if(!this.url)this.me=null;this.show();if(!this.url)return;
-  $('aiPriv').textContent='AI mode sends the text you type in this practice to Claude (by Anthropic) to generate replies. If you are not signed in, this website does not store conversations. If you are signed in, it saves the conversation and the report when you press “Finish and see report”. Do not enter real names or personal data.';
+  $('aiPriv').textContent='AI mode sends the text you type in this practice to Claude (by Anthropic) to generate replies. During the beta test, this website records conversations and ratings to improve the system. Do not enter real names or personal data.';
   $('loginOpen').onclick=()=>this.open();$('logout').onclick=()=>{const t=this.me&&this.me.token;this.out();if(t)this.http('/auth/v1/logout?scope=local',{method:'POST',token:t}).catch(()=>{});};
   $('recOpen').onclick=()=>go('records');$('adminOpen').onclick=()=>go('settings');$('adminLogin').onclick=()=>{this.open();$('acct').scrollIntoView({block:'center'});};$('recBack').onclick=()=>go('practice');$('recDelAll').onclick=()=>{if(confirm('This deletes all your practice records. You cannot undo this. Delete all?'))this.wipe('user_id=eq.'+this.me.id);};
   $('loginForm').onsubmit=async e=>{e.preventDefault();const m=$('loginMsg'),b=$('loginGo');m.textContent='Signing in…';b.disabled=true;
@@ -2198,7 +2203,7 @@ const Trial={MAX:10,GAP:600000,sess:null,timer:0,
  used(){return LOG.filter(x=>x[0]==='me').length;},
  wait(){return this.on()&&this.sess!==S?this.left():0;},
  full(){return this.on()&&this.used()>=this.MAX;},
- locked(){return this.full()||this.wait()>0;},
+ locked(){return Beta.need()||this.full()||this.wait()>0;},
  min(ms){return Math.max(1,Math.ceil(ms/60000));},
  start(){if(!this.on()||this.sess===S)return;this.sess=S;try{localStorage.setItem('heartdoor_trial',String(Date.now()));}catch(e){}},
  
@@ -2210,10 +2215,44 @@ const newPass=r=>'Username: '+r.username+'  Password: '+r.password+'  This passw
 const when=t=>new Date(t).toLocaleString(LANG==='en'?'en-GB':'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const go=name=>{view(name);try{history.replaceState(null,'','#'+name);}catch(e){}scrollTo(0,0);};
 function aiText(){const b=$('aiRep');if(!b)return'';return'\n\n'+[...b.children].map(e=>e.tagName==='TABLE'?[...e.querySelectorAll('tbody tr')].map(r=>'・'+[...r.children].map(c=>c.textContent).join(' | ')).join('\n'):e.tagName==='UL'?[...e.children].map(l=>'・'+l.textContent).join('\n'):e.textContent).join('\n');}
+
+const Beta={VER:'2026-12-17',ok:false,id:'',turns:[],extra:{},ended:false,job:Promise.resolve(),saved:false,n:0,rows:[],
+ on(){return !!Account.url;},
+ need(){return this.on()&&!this.ok;},
+ reset(){this.id=crypto.randomUUID();this.turns=[];this.extra={};this.ended=false;this.saved=false;this.n=0;$('rateBox').hidden=true;$('rateText').value='';$('rateMsg').textContent='';this.mark();},
+ turn(r,x){if(!this.ok)return;this.turns.push(Object.assign({parent:x.t,teen:x.teen,tags:r.tags,tip:r.tip,example:r.example||'',ai:x.ai,trust:S.trust,stage:S.stage}));this.save();},
+ pause(){if(!this.ok)return;this.turns.push({safety:S.paused});this.save();},
+ data(){const d=Object.assign({ver:this.VER,login:!!Account.me,start:LOG.length?LOG[0][1]:'',turns:this.turns.slice(),cut:0},this.extra),size=()=>new TextEncoder().encode(JSON.stringify(d)).length;while(size()>50000&&d.turns.length>1){d.turns.shift();d.cut++;}return d;},
+ 
+ save(){if(!this.on()||!this.ok||!this.turns.length)return this.job;const body={p_id:this.id,p_scenario:S.L.web_practice_mapping.scenario_key,p_lang:LANG,p_trust:Math.max(0,Math.min(100,Math.round(S.trust))),p_ended:this.ended,p_data:this.data()};
+  return this.job=this.job.then(()=>Account.http('/rest/v1/rpc/heartdoor_session_save',{method:'POST',body})).then(()=>{if(this.id===body.p_id)this.saved=true;},()=>{if(this.id===body.p_id)this.saved=false;});},
+ async end(wait){if(!this.on()||!this.ok||!this.turns.length||S.paused)return;const id=this.id;this.ended=true;$('rateBox').hidden=false;$('rateId').textContent=id.slice(0,8);this.save();await wait;if(this.id!==id)return;const t=aiText().trim();if(t){this.extra.report=t.slice(0,4000);this.save();}},
+ mark(){document.querySelectorAll('#rateBtns button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===this.n)));},
+ async rate(){const m=$('rateMsg'),id=this.id,b=$('rateGo');if(!this.n){m.textContent='Choose 1 to 5 first.';return;}b.disabled=true;m.textContent='Sending…';
+  try{await this.job;if(!this.saved)await this.save();await Account.http('/rest/v1/rpc/heartdoor_session_rate',{method:'POST',body:{p_id:id,p_rating:this.n,p_comment:$('rateText').value.slice(0,1000)}});if(this.id===id)m.textContent='Thank you. We received your rating. You can change it and send it again.';}
+  catch(e){if(this.id===id)m.textContent='Your rating was not sent. Try again in a moment.';}b.disabled=false;},
+ show(){$('betaBox').hidden=!this.need();$('betaLine').hidden=!this.on()||!this.ok;},
+ setup(){this.ok=this.on()&&sessionStorage.getItem('heartdoor_beta')==='1';this.show();
+  $('betaOk').onclick=()=>{this.ok=true;sessionStorage.setItem('heartdoor_beta','1');this.show();Trial.show();};
+  for(let i=1;i<=5;i++){const b=mk('button','btn sec',String(i));b.type='button';b.dataset.n=i;b.onclick=()=>{this.n=i;this.mark();$('rateMsg').textContent='';};$('rateBtns').appendChild(b);}
+  $('rateGo').onclick=()=>this.rate();$('betaCsv').onclick=()=>{const a=mk('a');a.href=URL.createObjectURL(new Blob([this.csv(this.rows)],{type:'text/csv'}));a.download='heartdoor_beta.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};$('betaLoad').onclick=()=>this.load();},
+ 
+ clear(){this.rows=[];$('betaList').innerHTML='';$('betaSum').textContent='';},
+ async load(){const s=$('betaSum');s.textContent='Loading…';let v;try{v=await Account.call('/rest/v1/heartdoor_session?select=*&order=created_at.desc&limit=1000');}catch(e){s.textContent='Loading failed. Try again later.';return;}if(!Account.me)return;
+  this.rows=v||[];const r=this.rows.filter(x=>x.rating),avg=r.length?(r.reduce((a,x)=>a+x.rating,0)/r.length).toFixed(1):'—';s.textContent='Conversations: '+this.rows.length+'  Rated: '+r.length+'  Average: '+avg+(this.rows.length>=1000?'  (latest 1000 only)':'');$('betaCsv').disabled=!this.rows.length;
+  const box=$('betaList');box.innerHTML='';this.rows.slice(0,200).forEach(x=>{const d=mk('details','card'),L=BY[x.scenario],t=x.data.turns||[];d.dataset.id=x.id;d.append(mk('summary',null,when(x.created_at)+'　'+(L?L.theme:x.scenario)+'　'+x.lang+'　'+(x.rating?'Rating '+x.rating:'Not rated')+'　'+t.length+' turns　'+x.id.slice(0,8)));
+   const p=(a,b)=>{const e=mk('p');e.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';e.append(mk('b',null,a+'：'),b);d.appendChild(e);};
+   if(x.comment)p('Comment',x.comment);p('Child',x.data.start||'');t.forEach(q=>{if(q.safety){p('System','Safety pause. The sentence was not saved.');return;}p('Parent',q.parent);p('Coach',(q.tags||[]).map(k=>HD.TAG[k]?HD.TAG[k][0]:k).join(', ')+' | '+q.tip+(q.example?' | '+q.example:''));p('Child',q.teen+' ('+q.trust+', '+(q.ai?'AI':'rule-based')+')');});if(x.data.report)p('AI summary',x.data.report);
+   const b=mk('button','btn sec betaDel','Delete this conversation');b.type='button';b.onclick=async()=>{if(!confirm('You cannot undo this. Delete this conversation?'))return;try{await Account.call('/rest/v1/heartdoor_session?id=eq.'+x.id,{method:'DELETE'});}catch(e){alert('Delete failed. Try again later.');}if(Account.me)this.load();};d.appendChild(b);box.appendChild(d);});},
+ 
+ csv(rows){const c=v=>{let s=v==null?'':String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"';},o=[['id','created_at','scenario','lang','rating','comment','final_trust','ended','login','version','turn','parent','teen','tags','tip','example','ai','trust','safety','report']];
+  rows.forEach(x=>{const d=x.data,t=d.turns&&d.turns.length?d.turns:[null];t.forEach((q,i)=>{const z=q||{};o.push([x.id,x.created_at,x.scenario,x.lang,x.rating,x.comment,x.trust,x.ended,d.login,d.ver,q?i+1+(d.cut||0):'',z.parent,z.teen,(z.tags||[]).join(' '),z.tip,z.example,z.ai,z.trust,z.safety,i?'':d.report]);});});
+  return'﻿'+o.map(r=>r.map(c).join(',')).join('\r\n')+'\r\n';}
+};
 const first=x=>(String(x).replace(/ \([^)]*\)/g,'').match(/^.*?[.!?”](?=\s|$)/)||[x])[0];
 async function respond(t){
  const sess=S;
- if(HD.Safety.check(t,S)){const r=HD.step(S,t);addFb(t,r);showSafety(r);return;}
+ if(HD.Safety.check(t,S)){const r=HD.step(S,t);addFb(t,r);showSafety(r);Beta.pause();return;}
  let ai=null;
  if(aiOn()){AI.busy=true;$('send').disabled=true;aiStatus('The child is thinking…');
   try{ai=await AI.call({task:'turn',scenario:S.L.web_practice_mapping.scenario_key,history:AI.history().slice(0,-1).slice(-60),text:t,
@@ -2222,7 +2261,7 @@ async function respond(t){
   if(S!==sess)return;
   AI.busy=false;$('send').disabled=false;}
  if(ai&&ai.safety){S.paused=ai.safety;S.done=true;S.cnt.safety=(S.cnt.safety||0)+1;S.history.push({t,tags:['safety'],pos:[],neg:[],g:'x',stage:S.stage});
-  const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);return;}
+  const r={tags:['safety'],tip:HD.Safety.message[ai.safety],g:'x'};addFb(t,r);showSafety(r);Beta.pause();return;}
  
  const tags=ai&&ai.coach.asked_risk&&!ai.coach.tags.length?['open']:ai&&ai.coach.tags;
  const c=ai?Object.assign(HD.fromTags(tags,t),{riskAsk:ai.coach.asked_risk}):null;
@@ -2237,7 +2276,7 @@ async function respond(t){
  const plain=x=>String(x).replace(/[\s…()!?,.]/g,'').toLowerCase(),recent=LOG.filter(x=>x[0]==='teen').slice(-3).map(x=>plain(x[1]));
  const useAI=ai&&!risk&&(!r.locked||(wasLocked&&!recent.includes(plain(ai.teen))));
  const teen=useAI?ai.teen:r.teen;
- AI.busy=true;
+ Beta.turn(r,{t,teen,ai:!!ai});AI.busy=true;
  setTimeout(()=>{if(S!==sess)return;AI.busy=false;say('teen',teen);
   if(r.g!=='g'&&!S.done&&$('inlineCoach').checked&&r.example){const line='Coach: '+first(r.tip)+' Try: “'+r.example+'”';say('coach',line);
    if($('vGuide').checked)VoiceIO.say('Coach hint. '+first(r.tip)+' Try: '+r.example,'coach');}
@@ -2293,7 +2332,7 @@ function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c
  add('Sentences to try at home',S.L.key_phrases);
  if(S.L.risk_branch)add('Danger signs (advanced practice)',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:S.riskAsked?'You asked directly, and this is important. The child did not talk about wanting to disappear this time. Next time, ask again at step 4 when the child says they are tired, and practice how to respond.':'Not practiced this time. At step 4, when the child says they are tired, try to ask directly and calmly.']);
  add('Homework this week',S.L.homework);
- Account.save(aiReport(body));
+ const w=aiReport(body);Account.save(w);Beta.end(w);
  $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});}
 function reportText(){let t='Practice Before It Matters: practice report\n'+$('repSub').textContent+'\n';
  document.querySelectorAll('#repStats .stat').forEach(s=>t+=s.querySelector('span').textContent+': '+s.querySelector('b').textContent+'\n');
@@ -2402,7 +2441,7 @@ $('cpJson').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){}fromStore=false;setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);note('The default lessons are restored.',true);});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
-AI.setup();Account.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
+AI.setup();Account.setup();Beta.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
 {const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!Trial.leave('If you switch the language, practice starts again. Switch now?'))e.preventDefault();});}
 }
 
