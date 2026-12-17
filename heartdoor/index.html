@@ -115,7 +115,7 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
 header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2px solid var(--slate);border-radius:999px;overflow:hidden;background:var(--card);font-size:15px;font-weight:700}.lang>*{display:flex;align-items:center;min-height:42px;padding:0 16px;color:var(--ink);text-decoration:none}.lang [aria-current]{background:var(--slate);color:var(--card)}
 .scen[hidden],.tabs[hidden],#aiStatus:empty,#vStatus:empty{display:none}
-.acctrow,.acctform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#acct[hidden],#loginOpen[hidden],.acctrow[hidden],.acctform[hidden]{display:none}.acctrow>:first-child{margin-right:auto}.acctform{margin-top:10px;align-items:flex-end}.acctform label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}.acctform input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}#acct .btn{min-height:44px}#loginMsg:empty,#adminMsg:empty{display:none}
+.acctrow,.acctform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#adminOpen[hidden],#trialMsg:empty,#acct[hidden],#loginOpen[hidden],.acctrow[hidden],.acctform[hidden]{display:none}.acctrow>:first-child{margin-right:auto}.acctform{margin-top:10px;align-items:flex-end}.acctform label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}.acctform input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}#acct .btn{min-height:44px}#trialMsg{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--teen);font-weight:700}.btn:disabled{opacity:.4;cursor:not-allowed}a#teamLink{display:inline-flex;align-items:center;text-decoration:none}#loginMsg:empty,#adminMsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -126,8 +126,8 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
  <p>父母情緒教練對話訓練。系統扮演一位虛構的青少年，你用打字或說話回應，系統會即時告訴你這句話讓孩子的心門打開還是關上。練習步驟依 Gottman 情緒教練五步驟設計，例子整理自公視《換個爸媽過幾天》的親子互動與專家建議。</p>
 </header>
 <section class="card" id="acct" aria-label="帳號" hidden style="margin:16px 0;padding:12px 16px">
- <div id="acctOut" class="acctrow"><span>不登入也可以練習。登入後可以儲存練習紀錄。</span><button class="btn sec" id="loginOpen" type="button">登入</button></div>
- <div id="acctIn" class="acctrow" hidden><span>已登入：<b id="acctName"></b></span><button class="btn sec" id="recOpen" type="button">我的紀錄</button><button class="btn sec" id="logout" type="button">登出</button></div>
+ <div id="acctOut" class="acctrow"><span>不登入可以試用：每次最多 10 個問答，每 10 分鐘 1 次。登入後沒有這個限制，也可以儲存練習紀錄。</span><button class="btn sec" id="loginOpen" type="button">登入</button></div>
+ <div id="acctIn" class="acctrow" hidden><span>已登入：<b id="acctName"></b></span><button class="btn sec" id="recOpen" type="button">我的紀錄</button><button class="btn pri" id="adminOpen" type="button" hidden>管理後台</button><button class="btn sec" id="logout" type="button">登出</button></div>
  <form id="loginForm" class="acctform" hidden><label>帳號<input id="loginName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label><label>密碼<input id="loginPw" type="password" autocomplete="current-password" maxlength="72" required></label><button class="btn pri" id="loginGo" type="submit">送出登入</button><p class="sub" style="margin:0">帳號由專題團隊提供。忘記密碼時，請聯絡團隊重設。</p></form>
  <div id="loginMsg" role="status"></div>
 </section>
@@ -149,6 +149,7 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
   <div class="aibox" id="aiBox"><div id="aiStatus" aria-live="polite" style="font-size:13px;flex-basis:100%"></div><div id="aiPriv" class="sub" style="margin:0;flex-basis:100%" hidden>AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。本網站不儲存對話。請不要輸入真實姓名或個人資料。</div></div>
   <div class="ctx" id="ctx"></div>
   <div class="log" id="log" aria-live="polite"></div>
+  <div id="trialMsg" role="status"></div>
   <div class="row"><textarea id="inp" maxlength="300" placeholder="你會怎麼回應孩子？（按 Enter 送出，Shift+Enter 換行）" aria-label="你的回應"></textarea><button class="btn pri" id="send" type="button">送出</button></div>
   <div class="voice" aria-label="語音">
    <button class="btn pri" id="micBtn" type="button">🎤 說話</button>
@@ -205,6 +206,7 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
 <section class="card"><h2>更改密碼</h2><form id="pwForm" class="acctform"><label>新密碼（至少 10 個字元）<input id="newPw" type="password" autocomplete="new-password" maxlength="72"></label><button class="btn sec" id="pwGo" type="submit">更改密碼</button></form><div id="pwMsg" role="status"></div></section>
 </div>
 <div id="viewSettings" class="lesson" hidden>
+<section class="card" id="adminHint" hidden><h2>帳號管理</h2><div class="acctrow"><span>管理者登入後，可以在這裡新增帳號和重設密碼。</span><button class="btn pri" id="adminLogin" type="button">管理者登入</button></div></section>
 <section class="card" id="adminBox" hidden><h2>帳號管理</h2><p class="sub">這裡看得到練習次數，看不到對話內容。帳號名稱請用代號，不要用真實姓名。</p><form id="adminForm" class="acctform"><label>新帳號名稱<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">新增帳號</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
 <section class="card"><h2>設定</h2><p class="sub">這一頁給專題團隊使用。設定只在這次開啟網頁時有效。</p>
 <div class="voice" aria-label="練習設定"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI 模式：由 AI 即時扮演孩子並給回饋</label><label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> 在對話中顯示教練提示（練習熟了可以關掉）</label><label><input type="checkbox" id="vRead"> 朗讀孩子台詞</label><label><input type="checkbox" id="vGuide"> 語音引導（教練念情境與提示）</label><label><input type="checkbox" id="vAuto" checked> 說完自動送出</label></div></section>
@@ -224,7 +226,8 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
 <div id="viewData" class="lesson" hidden></div>
 <div id="viewEval" class="lesson" hidden></div>
 
-<p class="note" id="homeNote">這是課堂專題的原型，還沒有經過專家或臨床驗證。孩子的話與回饋由 AI 或內建規則產生，會出錯，只能當作練習參考。僅供成人使用，不能取代心理諮商。若你或孩子有自傷、輕生的念頭，請撥 1925 安心專線（24 小時）、1995 生命線或 1980 張老師專線；有立即危險請撥 119 或 110。<br><a id="teamLink" href="#settings" style="color:inherit">專題團隊頁面</a></p>
+<p class="note" id="homeNote">這是課堂專題的原型，還沒有經過專家或臨床驗證。孩子的話與回饋由 AI 或內建規則產生，會出錯，只能當作練習參考。僅供成人使用，不能取代心理諮商。若你或孩子有自傷、輕生的念頭，請撥 1925 安心專線（24 小時）、1995 生命線或 1980 張老師專線；有立即危險請撥 119 或 110。</p>
+<p><a id="teamLink" class="btn sec" href="#settings">管理後台</a></p>
 </div>
 
 <script type="application/json" id="refData">{"sources": [{"id": "S1EP01", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP1 ｜完整版線上看", "published": "2022-08-19", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=4b8GgLdFLow"}, {"id": "S1EP02", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP2 ｜完整版線上看", "published": "2022-09-08", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=oVKIZ1rBxw8"}, {"id": "S1EP03", "title": "【 換個爸媽過幾天 】「滑向遠方的手機魂」EP3 ｜完整版線上看", "published": "2022-09-08", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=0gQxme5j7n4"}, {"id": "S1EP04", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP4 ｜完整版線上看", "published": "2022-09-09", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=_mEDuEboR7g"}, {"id": "S1EP05", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP5 ｜完整版線上看", "published": "2022-09-16", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=MgGgwNM3NDo"}, {"id": "S1EP06", "title": "【 換個爸媽過幾天 】「渴望被愛與自由的寵物夢」EP6 ｜完整版線上看", "published": "2022-09-23", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=a1IiYnbnZ1k"}, {"id": "S1EP07", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP7 ｜完整版線上看", "published": "2022-09-30", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=qnuRSTKdNck"}, {"id": "S1EP08", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP8 ｜完整版線上看", "published": "2022-10-07", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=TYJapStNyhk"}, {"id": "S1EP09", "title": "【 換個爸媽過幾天 】「遇上情緒怪獸的少年ㄟ 」EP9  (最終回）｜完整版線上看", "published": "2022-10-14", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=DgkvlXY_pNY"}, {"id": "S2EP01", "title": "#生涯規劃 引燃的親子衝突背後… 藏有許多難解的家庭問題？！｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】 EP1 一起來解答", "published": "2024-05-25", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=MY_sog1noHY"}, {"id": "S2EP02", "title": "孩子有明確的夢想，卻和我想的不一樣...在多方體驗後，孩子的選擇會拐彎嗎？｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】 EP2 一起來解答", "published": "2024-06-01", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=-nPm3RlNk5k"}, {"id": "S2EP03", "title": "傷痕累累的家庭在修復關係後，能慢慢接受彼此的不完美，展開新篇章嗎？｜【 換個爸媽過幾天 第二季 -- 在夢想開始的地方拐了腳】EP3 一起來解答", "published": "2024-06-08", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=HPMK4-KRPQ4"}, {"id": "S2EP04", "title": "孩子總是離不開手機… 越管越無力，孩子究竟為何沈迷？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP4一起來解答", "published": "2024-06-15", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=he-htNZ9ySI"}, {"id": "S2EP05", "title": "手機滑不停，是因接收不到家人給的愛！針鋒相對的親子關係，該怎麼表達內心「真實的感受」呢？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP5 一起來解答", "published": "2024-06-22", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=upBUl4Ed4QU"}, {"id": "S2EP06", "title": "深藏在手機底下的需求被滿足後，親子間的高牆會慢慢瓦解嗎？｜【 換個爸媽過幾天 2 -- 登不出指尖上的世界】 EP6 一起來解答", "published": "2024-06-29", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=DOoHMc9gPEQ"}, {"id": "S2EP07", "title": "孩子跟手足、同儕處不來… 無力處理該怎麼辦？｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP7 一起來解答", "published": "2024-07-06", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=wbaCsy7-ThY"}, {"id": "S2EP08", "title": "老是愛說負面言語的爸媽，如何陪伴孩子走出孤獨的關係黑洞? ｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP8 一起來解答", "published": "2024-07-13", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=mMIBwH63zks"}, {"id": "S2EP09", "title": "孩子築起心牆，爸媽如何同理感受、陪伴走過「青春風暴」？｜【 換個爸媽過幾天 2 -- 失衡的外在連結】 EP9 一起來解答", "published": "2024-07-20", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=JehZgx5ZPQ8"}, {"id": "S2EP10", "title": "【 換個爸媽過幾天S2_口述影像版】EP10 當馬醫師的兒子；當大霈的兒子｜特別企劃～親子專家和主持人當HOME爸媽！｜小公視", "published": "2026-05-02", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=PubOWIw17LQ"}, {"id": "S2EP11", "title": "孩子老愛拖拉，爸媽可能是間接幫兇？光是上緊發條、加快轉速，好嗎？｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP11 一起來解答", "published": "2024-08-03", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=z15E1J3dVck"}, {"id": "S2EP12", "title": "孩子愛拖拉、總迷失在時間中！搞清楚原因，不啓動爸媽牌鬧鐘，才有機會告別拖拉？！｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP12 一起來解答", "published": "2024-08-17", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=zYwmu85ScX4"}, {"id": "S2EP13", "title": "孩子叫不動，就「陪」他一起做！但要如何給予「高質量陪伴」？｜【 換個爸媽過幾天 2 -- 轉速過慢的人生】 EP13 一起來解答", "published": "2024-08-24", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=-L80iZpjvUE"}, {"id": "S3EP01", "title": "【換個爸媽過幾天S3＿EP1－躲在螢幕後的孤單】想自由、也想有人陪…短影音為何讓孩子越滑越孤單？｜小公視", "published": "2026-04-03", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=qnDlMU9_BYs"}, {"id": "S3EP02", "title": "【換個爸媽過幾天S3＿EP2－躲在螢幕後的孤單】想靠近卻害怕、想道歉卻卡住…滑出螢幕後，青少年為什麼反而更不會表達？｜小公視", "published": "2026-04-10", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=DJfccC3KSXU"}, {"id": "S3EP03", "title": "【換個爸媽過幾天S3＿EP3－躲在螢幕後的孤單】說不出口，最後變成說謊… 長時間待在螢幕裡，青少年為什麼越來越不敢做自己？｜小公視", "published": "2026-04-17", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=i4Fl9gS8VUQ"}, {"id": "S3EP04", "title": "【換個爸媽過幾天S3＿EP4－向夢想請假】想努力卻動不起來、想嘗試卻沒有勇氣…當孩子選擇躺平，是不想要？還是不敢再要？｜小公視", "published": "2026-04-24", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=uf7UnmJ0thg"}, {"id": "S3EP05", "title": "【換個爸媽過幾天S3＿EP5－向夢想請假】想追夢卻發現人生很難、想說服別人卻被自己卡住…當夢想走進生活，還浪漫嗎？｜小公視", "published": "2026-05-01", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=70sefHhqpQk"}, {"id": "S3EP08", "title": "【換個爸媽過幾天S3＿EP8－屋簷下的透明人（上）】有人拼命想被看見、有人當老大卻滿肚子委屈…手足之間衝突，爭的只是公平嗎？｜小公視", "published": "2026-05-22", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=gTrvxWT4Qo0"}, {"id": "S3EP09", "title": "【換個爸媽過幾天S3＿EP9－屋簷下的透明人（中）】想行動自如卻步步驚心、想跳出舒適圈卻被習慣困住… 走出失衡的天秤，做自己會變得比較容易嗎？｜小公視", "published": "2026-05-29", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=YtJ5ivezU4M"}, {"id": "S3EP10", "title": "【換個爸媽過幾天S3＿EP10－屋簷下的透明人（下）】勇敢說不卻讓關係變緊繃、展現真實樣貌卻被貼上標籤…做自己與被理解之間，界線該怎麼拿捏？｜小公視", "published": "2026-06-05", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=OvEBkOzb1KQ"}, {"id": "S3EP11", "title": "【換個爸媽過幾天S3＿EP11－尋找亮點的完美女孩（上）】看起來什麼都有，為什麼還是不快樂？憂鬱與叛逆之間，爸媽看得懂孩子的求救嗎？｜小公視", "published": "2026-06-12", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=FIQtzMDHLfE"}, {"id": "S3EP12", "title": "【換個爸媽過幾天S3＿EP12－尋找亮點的完美女孩（下）】找不到自己的亮點，只好努力做到最好...完美背後藏著什麼？｜小公視", "published": "2026-06-19", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=dvm8BfyNihY"}, {"id": "S3EP13", "title": "【換個爸媽過幾天S3＿EP13－他們現在，還好嗎？】曾經沉迷手機的二位男孩，一個找到亮點繼續發光，一個還在迷路？｜小公視", "published": "2026-06-26", "accessed": "2026-11-30", "url": "https://www.youtube.com/watch?v=rlYzybJTccM"}, {"id": "SP", "title": "【換個爸媽過幾天】「渴望被愛與自由的寵物夢」第二系列線上座談會｜主講人：李霈瑜(大霈) X馬大元醫師", "published": "2022-09-18", "accessed": "2026-12-01", "url": "https://www.youtube.com/watch?v=VRQxKhdl14Q"}], "principles": [{"no": 1, "title": "情緒大於問題：情緒當下不講道理，先安撫，平靜後再談；孩子哭出來要肯定", "eps": ["S1EP06", "S2EP08", "S2EP10", "SP", "S1EP02"]}, {"no": 2, "title": "談感受，不談事情、不爭對錯", "eps": ["S2EP02", "S2EP06", "S2EP09", "S3EP10", "S3EP11", "S3EP13"]}, {"no": 3, "title": "說出憤怒下面那一層感受", "eps": ["S1EP07", "S1EP08", "S2EP05", "S3EP01"]}, {"no": 4, "title": "先說自己，用「我」開頭", "eps": ["S2EP05", "S3EP08"]}, {"no": 5, "title": "把孩子的感受說出來（播報、同理）", "eps": ["S1EP04", "S2EP08", "S2EP09", "S3EP08", "S3EP11", "SP", "S1EP02"]}, {"no": 6, "title": "出事時，第一句先接住痛", "eps": ["S2EP06"]}, {"no": 7, "title": "問感受不帶引導，一層一層往下問", "eps": ["S2EP08", "S2EP09", "S2EP12", "S3EP01", "S3EP10", "S2EP10"]}, {"no": 8, "title": "用開放式問句代替檢查和提醒", "eps": ["S1EP01", "S2EP12", "SP"]}, {"no": 9, "title": "鏡子練習：不評價，誠心問", "eps": ["S3EP03", "S2EP13"]}, {"no": 10, "title": "真誠、具體的稱讚；讚美過程，不讚美天分", "eps": ["S1EP09", "S2EP02", "S2EP03", "S2EP12", "S3EP03", "S3EP04", "S1EP02"]}, {"no": 11, "title": "yes-and：稱讚或道歉後不接「但是」", "eps": ["S2EP02", "S2EP12", "S3EP11", "S3EP12"]}, {"no": 12, "title": "道歉 4 步驟", "eps": ["S2EP03", "S2EP13", "S3EP02"]}, {"no": 13, "title": "孩子說出心裡話，先道謝", "eps": ["S1EP07", "S2EP03", "S2EP05", "S2EP08", "S3EP08", "S3EP10", "S2EP07"]}, {"no": 14, "title": "避免語言暴力和各種勒索", "eps": ["S1EP01", "S2EP01", "S2EP08", "S3EP05", "S3EP04", "S1EP02"]}, {"no": 15, "title": "不貼標籤，用中性詞；提不起勁可能是能量低，不只是懶", "eps": ["S1EP01", "S3EP03", "SP", "S1EP02"]}, {"no": 16, "title": "手足衝突：不當檢察官、法官，不要大讓小，不比較", "eps": ["S2EP08", "S3EP08", "S3EP09", "S3EP10", "S2EP07"]}, {"no": 17, "title": "給自主權、先徵求同意：開放題→二選一→徵得同意才幫忙決定；進孩子的空間前先問「我可以坐你旁邊嗎？」", "eps": ["S1EP01", "S1EP03", "S1EP07", "S2EP11", "S2EP12", "SP", "S2EP10", "S1EP02"]}, {"no": 18, "title": "讓孩子經歷自然後果，少用處罰", "eps": ["S1EP01", "S1EP03"]}, {"no": 19, "title": "用信任觀點取代無能觀點", "eps": ["S2EP05", "S2EP11", "S2EP12", "S3EP01", "S3EP04", "S3EP09"]}, {"no": 20, "title": "看表象下面的需求（手機、拖拉、躺平）", "eps": ["S2EP04", "S2EP11", "S2EP12", "S3EP01", "S3EP02", "S3EP03", "S3EP04", "S1EP02", "S2EP07"]}, {"no": 21, "title": "先聽抱怨，不急著給方法", "eps": ["S1EP01", "S3EP04"]}, {"no": 22, "title": "孩子不想談，不逼，把門打開", "eps": ["S2EP02", "S2EP04", "S2EP09", "S3EP01", "S3EP11", "SP"]}, {"no": 23, "title": "說話算話，訊息要明確", "eps": ["S2EP08"]}, {"no": 24, "title": "大人先示範：示弱、自我揭露、說出愛", "eps": ["S1EP03", "S1EP05", "S2EP06", "S2EP12", "S3EP09"]}, {"no": 25, "title": "先問好、說想念，不要一開口就催", "eps": ["S1EP01", "S1EP07", "S2EP08"]}, {"no": 26, "title": "一對一的「獨特時刻」，重質不重量", "eps": ["S1EP05", "S2EP08", "S3EP02", "S3EP09", "S2EP07"]}, {"no": 27, "title": "不要每次都吵贏；頂嘴是在練習獨立", "eps": ["S1EP03", "S1EP04"]}, {"no": 28, "title": "家長先照顧好自己的情緒", "eps": ["S1EP08", "S2EP03", "S2EP08", "S2EP09", "S3EP10"]}, {"no": 29, "title": "衝突後有固定的修復步驟", "eps": ["S2EP08", "S2EP12"]}, {"no": 30, "title": "不潑冷水，支持孩子的夢想", "eps": ["S2EP01", "S2EP05", "S3EP05"]}, {"no": 31, "title": "把「我是對的」換成「我想了解更多」", "eps": ["S2EP13", "S2EP07"]}, {"no": 32, "title": "孩子說「我很好」時不要戳破，告訴他沒人在評判", "eps": ["S3EP11", "S2EP10"]}, {"no": 33, "title": "孩子說出貼心、勇敢的話，具體指出來", "eps": ["S1EP06", "S1EP09", "S2EP05", "S3EP04"]}, {"no": 34, "title": "放手不是賭氣說「我不管你」", "eps": ["S1EP02"]}, {"no": 35, "title": "不用「為你好」「你不答應我會難過」逼孩子同意", "eps": ["S1EP02"]}, {"no": 36, "title": "尊重孩子的個人空間，學會「留白」", "eps": ["S1EP02", "S2EP07", "SP"]}, {"no": 37, "title": "同樣的話，語氣決定孩子聽不聽", "eps": ["S1EP02"]}, {"no": 38, "title": "孩子吵著要東西：同理他的渴望，不爭該不該買", "eps": ["S2EP07"]}, {"no": 39, "title": "平常就給關注，不要只在孩子鬧事時才靠近", "eps": ["S2EP07"]}, {"no": 40, "title": "少用外在賞罰，培養內在動機", "eps": ["S2EP07", "S3EP04"]}]}</script>
@@ -2216,7 +2219,7 @@ const VoiceIO={
    err=>{this.rec=null;$('micBtn').classList.remove('rec');$('micBtn').textContent='🎤 說話';
     vStatus(err==='not-allowed'||err==='service-not-allowed'?'麥克風沒有開放。若在預覽視窗裡，請下載網頁用 Chrome 開啟並允許麥克風。':'語音辨識出錯（'+err+'），可以改用打字。',true);});},
  stopListen(){this.asr().stop(this.rec);},
- afterTurn(){if($('vGuide').checked&&!S.done)this.queue.then(()=>{if(S.done||this.rec)return;if(this.asr().click)vStatus('輪到你了，按「🎤 說話」回應孩子。');else this.listen();});}
+ afterTurn(){if($('vGuide').checked&&!S.done&&!Trial.locked())this.queue.then(()=>{if(S.done||this.rec)return;if(this.asr().click)vStatus('輪到你了，按「🎤 說話」回應孩子。');else this.listen();});}
 };
 function vStatus(t,bad){const e=$('vStatus');e.textContent=t;e.style.color=bad?'var(--bad)':'var(--muted)';}
 
@@ -2268,7 +2271,7 @@ function aiOn(){return AI.ready()&&$('aiMode').checked;}
 function aiStatus(t){const e=$('aiStatus');if(e)e.textContent=t;}
 /* ================= 練習畫面 ================= */
 function buildScen(){$('scen').innerHTML='';LESSONS.forEach(L=>{const b=mk('button');b.type='button';b.dataset.k=L.web_practice_mapping.scenario_key;
- b.append(mk('b',null,L.theme),mk('span',null,L.scenario.context));b.addEventListener('click',()=>init(b.dataset.k));$('scen').appendChild(b);});}
+ b.append(mk('b',null,L.theme),mk('span',null,L.scenario.context));b.addEventListener('click',()=>{if(Trial.leave())init(b.dataset.k);});$('scen').appendChild(b);});}
 let LOG=[];
 function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();
  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
@@ -2277,7 +2280,7 @@ function init(k){const L=BY[k];S=HD.newState(L);LOG=[];AI.reset();
  $('hint').hidden=true;$('report').hidden=true;$('inp').disabled=false;$('send').disabled=false;$('micBtn').disabled=false;
  VoiceIO.tts().supported()&&VoiceIO.tts().cancel();VoiceIO.queue=Promise.resolve();
  if($('vGuide').checked)VoiceIO.say('練習情境。'+L.scenario.context+' 孩子說：','coach');
- say('teen',L.coaching_dialogue[0].child_line);meter();drawSteps();model();renderLesson();renderData();VoiceIO.afterTurn();}
+ say('teen',L.coaching_dialogue[0].child_line);meter();drawSteps();model();renderLesson();renderData();Trial.show();VoiceIO.afterTurn();}
 function say(who,text){const d=mk('div','b '+who);
  if(who==='teen'||who==='me')d.appendChild(mk('small',null,who==='teen'?S.L.scenario.child_name:'你'));
  d.appendChild(document.createTextNode(text));$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;LOG.push([who,text]);
@@ -2293,7 +2296,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  async call(path,o={}){try{return await this.http(path,Object.assign({},o,{token:await this.token()}));}catch(e){if(e.status===401||e.status===400&&!/rest|functions/.test(path)||['user_banned','refresh_token_not_found','invalid_credentials'].includes(e.code)){this.out();this.open();$('loginMsg').textContent='登入已失效。請重新登入。';}throw e;}},
  open(){$('loginForm').hidden=false;$('loginOpen').hidden=true;$('loginName').focus();},
  out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';this.show();if(location.hash==='#records')go('practice');},
- show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}$('adminBox').hidden=!(on&&this.me.role==='admin');},
+ show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}const ad=on&&this.me.role==='admin';$('adminBox').hidden=$('adminOpen').hidden=!ad;$('adminHint').hidden=ad||!this.url;if(ad&&!$('viewSettings').hidden)this.accounts();if(S)Trial.show();},
  async login(name,pw){const v=await this.http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:name.trim().toLowerCase()+'@heartdoor.invalid',password:pw}});this.keep(v);
   const a=(await this.http('/rest/v1/heartdoor_account?select=username,role,active',{token:v.access_token})||[])[0];if(!a||!a.active){this.out();throw{code:'user_banned'};}
   this.me.name=a.username;this.me.role=a.role;sessionStorage.setItem('heartdoor_login',JSON.stringify(this.me));this.show();},
@@ -2320,7 +2323,7 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
  setup(){try{const v=JSON.parse(sessionStorage.getItem('heartdoor_login'));if(v&&v.token&&v.name)this.me=v;}catch(e){}if(!this.url)this.me=null;this.show();if(!this.url)return;
   $('aiPriv').textContent='AI 模式會把你在這次練習中打的字送到 Anthropic 的 Claude 產生回應。沒有登入時，本網站不儲存對話。登入後，你按「結束並看報告」時會儲存這次的對話與報告。請不要輸入真實姓名或個人資料。';
   $('loginOpen').onclick=()=>this.open();$('logout').onclick=()=>{const t=this.me&&this.me.token;this.out();if(t)this.http('/auth/v1/logout?scope=local',{method:'POST',token:t}).catch(()=>{});};
-  $('recOpen').onclick=()=>go('records');$('recBack').onclick=()=>go('practice');$('recDelAll').onclick=()=>{if(confirm('所有練習紀錄都會刪除，無法復原。要全部刪除嗎？'))this.wipe('user_id=eq.'+this.me.id);};
+  $('recOpen').onclick=()=>go('records');$('adminOpen').onclick=()=>go('settings');$('adminLogin').onclick=()=>{this.open();$('acct').scrollIntoView({block:'center'});};$('recBack').onclick=()=>go('practice');$('recDelAll').onclick=()=>{if(confirm('所有練習紀錄都會刪除，無法復原。要全部刪除嗎？'))this.wipe('user_id=eq.'+this.me.id);};
   $('loginForm').onsubmit=async e=>{e.preventDefault();const m=$('loginMsg'),b=$('loginGo');m.textContent='登入中…';b.disabled=true;
    try{await this.login($('loginName').value,$('loginPw').value);m.textContent='';}catch(x){this.me=null;m.textContent=x.code==='user_banned'?'這個帳號已停用。請聯絡專題團隊。':x.code==='invalid_credentials'||x.code==='validation_failed'?'帳號或密碼不對。':x.status===429?'嘗試太多次。請過幾分鐘再試。':'現在無法登入。你仍然可以不登入練習。';}
    $('loginPw').value='';b.disabled=false;};
@@ -2328,6 +2331,21 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
    try{await this.call('/auth/v1/user',{method:'PUT',body:{password:p}});$('newPw').value='';m.textContent='密碼已更改。';}catch(x){m.textContent='沒有更改成功。請換一個密碼，或登出後重新登入再試。';}};
   $('adminForm').onsubmit=async e=>{e.preventDefault();const m=$('adminMsg');try{m.textContent=newPass(await this.admin({action:'create',username:$('adminName').value}));$('adminName').value='';}
    catch(x){m.textContent=x.code==='taken'?'這個帳號名稱已經有人用。':x.code==='bad_username'?'帳號名稱要 3–30 個字，只能用英文、數字、- 和 _。':'沒有完成，請稍後再試。';return;}this.accounts();};}
+};
+/* ---------- 試用限制：沒有登入時，每次最多 10 個問答，同一個裝置 10 分鐘 1 次（從第一句話開始算）。時間記在 localStorage。 ---------- */
+const Trial={MAX:10,GAP:600000,sess:null,timer:0,
+ on(){return !!Account.url&&!Account.me;},
+ left(){let t=0;try{t=Number(localStorage.getItem('heartdoor_trial'))||0;}catch(e){}const d=Date.now()-t;return d>=0&&d<this.GAP?this.GAP-d:0;},
+ used(){return LOG.filter(x=>x[0]==='me').length;},
+ wait(){return this.on()&&this.sess!==S?this.left():0;},
+ full(){return this.on()&&this.used()>=this.MAX;},
+ locked(){return this.full()||this.wait()>0;},
+ min(ms){return Math.max(1,Math.ceil(ms/60000));},
+ start(){if(!this.on()||this.sess===S)return;this.sess=S;try{localStorage.setItem('heartdoor_trial',String(Date.now()));}catch(e){}},
+ /* 練習到一半要離開時先確認，因為離開後要等時間到才能再試。 */
+ leave(other){const ms=this.left();if(this.on()&&this.used()&&!S.done&&ms)return confirm('試用每 10 分鐘只能練習 1 次。現在會重新開始，要等 '+this.min(ms)+' 分鐘才能再練習。要繼續嗎？');return !other||confirm(other);},
+ show(){clearTimeout(this.timer);const w=this.wait(),k=this.locked();$('trialMsg').textContent=w?'你剛剛已經試用過。請再等 '+this.min(w)+' 分鐘，或登入後繼續練習。':this.full()?'試用的 10 個問答已經用完。你可以按「結束並看報告」，或登入後繼續練習。':'';
+  const off=k||S.done||AI.busy;['inp','send','micBtn'].forEach(id=>{$(id).disabled=id==='send'?off:k||S.done;});if(w)this.timer=setTimeout(()=>this.show(),Math.min(w+50,20000));return k;}
 };
 const newPass=r=>'帳號：'+r.username+'　密碼：'+r.password+'　密碼只會顯示這一次。請現在抄下來，交給家長。';
 const when=t=>new Date(t).toLocaleString(LANG==='en'?'en-GB':'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -2365,7 +2383,7 @@ async function respond(t){
    if($('vGuide').checked)VoiceIO.say('教練提示。'+r.tip.split('。')[0]+'。可以試試：'+r.example,'coach');}
   meter();drawSteps();
   if(S.done){say('sys','練習完成！按「結束並看報告」看看你的表現。');$('inp').disabled=true;$('send').disabled=true;$('micBtn').disabled=true;}
-  else VoiceIO.afterTurn();},ai?50:450);}
+  else if(!Trial.show())VoiceIO.afterTurn();},ai?50:450);}
 function showSafety(r){$('inp').disabled=true;$('send').disabled=true;$('micBtn').disabled=true;VoiceIO.tts().cancel();VoiceIO.stopListen();
  $('safetyTxt').textContent=r.tip;$('safety').hidden=false;$('safety').scrollIntoView({behavior:'smooth',block:'center'});
  say('sys','練習已暫停。');}
@@ -2522,11 +2540,11 @@ function view(name){const all={practice:'viewPractice',settings:'viewSettings',r
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{view(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v);}catch(e){}}));
 window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
 
-function submit(){const v=$('inp').value.trim();if(!v||S.done||AI.busy)return;VoiceIO.stopListen();say('me',v);$('inp').value='';$('hint').hidden=true;respond(v);}
+function submit(){const v=$('inp').value.trim();if(!v||S.done||AI.busy||Trial.locked())return;Trial.start();VoiceIO.stopListen();say('me',v);$('inp').value='';$('hint').hidden=true;respond(v);}
 $('send').addEventListener('click',submit);
 $('inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
 $('hintBtn').addEventListener('click',showHint);$('finish').addEventListener('click',report);
-$('reset').addEventListener('click',()=>init(S.L.web_practice_mapping.scenario_key));
+$('reset').addEventListener('click',()=>{if(Trial.leave())init(S.L.web_practice_mapping.scenario_key);});
 $('again').addEventListener('click',()=>{init(S.L.web_practice_mapping.scenario_key);window.scrollTo({top:0,behavior:'smooth'});});
 $('safeRestart').addEventListener('click',()=>init(S.L.web_practice_mapping.scenario_key));
 $('micBtn').addEventListener('click',()=>VoiceIO.listen());
@@ -2551,7 +2569,7 @@ $('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
 AI.setup();Account.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
-{const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!confirm('切換語言會重新開始練習。要切換嗎？'))e.preventDefault();});}
+{const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!Trial.leave('切換語言會重新開始練習。要切換嗎？'))e.preventDefault();});}
 }
 
 </script>
