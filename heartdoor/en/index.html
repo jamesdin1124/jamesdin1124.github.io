@@ -6,6 +6,8 @@
 <title>Practice Before It Matters</title>
 <meta name="description" content="Practice parent-teen conversations: the system plays a fictional teenager and a coach gives instant feedback. Course project prototype.">
 <meta name="heartdoor-api" content="https://wsimsdkduyfaorjmrjvd.supabase.co/functions/v1/heartdoor-ai">
+<meta name="heartdoor-account" content="https://wsimsdkduyfaorjmrjvd.supabase.co">
+<meta name="heartdoor-key" content="sb_publishable_tEutfl5yG4dZeOyRDY7LFg_4gdwPBcd">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +111,7 @@ pre{background:var(--teen);border-radius:12px;padding:12px;max-height:300px;over
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;font-weight:700}}
 header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2px solid var(--slate);border-radius:999px;overflow:hidden;background:var(--card);font-size:15px;font-weight:700}.lang>*{display:flex;align-items:center;min-height:42px;padding:0 16px;color:var(--ink);text-decoration:none}.lang [aria-current]{background:var(--slate);color:var(--card)}
 .scen[hidden],.tabs[hidden],#aiStatus:empty,#vStatus:empty{display:none}
+.acctrow,.acctform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#acct[hidden],#loginOpen[hidden],.acctrow[hidden],.acctform[hidden]{display:none}.acctrow>:first-child{margin-right:auto}.acctform{margin-top:10px;align-items:flex-end}.acctform label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}.acctform input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}#acct .btn{min-height:44px}#loginMsg:empty,#adminMsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -118,6 +121,12 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
  <h1>Practice Before It Matters</h1>
  <p>Emotion coaching practice for parents. The system plays a fictional teenager. You answer by typing or speaking, and the system tells you at once whether your words open or shut the child's heart door. The practice follows Gottman's five steps of emotion coaching. The examples come from parent–child interactions and expert advice in the Taiwanese PTS show 《換個爸媽過幾天》.</p>
 </header>
+<section class="card" id="acct" aria-label="Account" hidden style="margin:16px 0;padding:12px 16px">
+ <div id="acctOut" class="acctrow"><span>You can practice without an account. Sign in to save your practice.</span><button class="btn sec" id="loginOpen" type="button">Sign in</button></div>
+ <div id="acctIn" class="acctrow" hidden><span>Signed in: <b id="acctName"></b></span><button class="btn sec" id="recOpen" type="button">My records</button><button class="btn sec" id="logout" type="button">Sign out</button></div>
+ <form id="loginForm" class="acctform" hidden><label>Username<input id="loginName" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></label><label>Password<input id="loginPw" type="password" autocomplete="current-password" maxlength="72" required></label><button class="btn pri" id="loginGo" type="submit">Sign in</button><p class="sub" style="margin:0">The project team gives out accounts. If you forget your password, ask the team to reset it.</p></form>
+ <div id="loginMsg" role="status"></div>
+</section>
 
 <div class="scen" id="scen"></div>
 <nav class="tabs" id="teamNav" hidden role="tablist">
@@ -181,12 +190,18 @@ header p{clear:right}.lang{float:right;display:flex;margin:0 0 8px 12px;border:2
  <p class="sub" id="repSub"></p>
  <div class="rgrid" id="repStats"></div>
  <div id="repBody"></div>
+ <p id="saveMsg" role="status" style="font-weight:700"></p>
  <div class="acts"><button class="btn pri" id="copy" type="button">Copy report</button><button class="btn sec" id="again" type="button">Practice again</button></div>
 </section>
 
 </div>
 
+<div id="viewRecords" class="lesson" hidden>
+<section class="card"><div class="acctrow"><h2 style="margin:0">My records</h2><button class="btn sec" id="recBack" type="button">← Back to practice</button></div><p class="sub">Only you can see these records after you sign in. The team's account page shows only how many times you practiced. The database owner can technically read the content, so do not enter real names.</p><div id="recList"></div><button class="btn sec" id="recDelAll" type="button" hidden>Delete all records</button></section>
+<section class="card"><h2>Change password</h2><form id="pwForm" class="acctform"><label>New password (at least 10 characters)<input id="newPw" type="password" autocomplete="new-password" maxlength="72"></label><button class="btn sec" id="pwGo" type="submit">Change password</button></form><div id="pwMsg" role="status"></div></section>
+</div>
 <div id="viewSettings" class="lesson" hidden>
+<section class="card" id="adminBox" hidden><h2>Accounts</h2><p class="sub">This page shows how many times each account practiced. It does not show conversations. Use a code for the username, not a real name.</p><form id="adminForm" class="acctform"><label>New username<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">Add account</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
 <section class="card"><h2>Settings</h2><p class="sub">This page is for the project team. The settings apply only until you reload the page.</p>
 <div class="voice" aria-label="Practice settings"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI mode: AI plays the child and gives feedback in real time</label><label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> Show coach hints in the conversation (turn this off when you are confident)</label><label><input type="checkbox" id="vRead"> Read the child's lines aloud</label><label><input type="checkbox" id="vGuide"> Voice guidance (the coach reads the scenario and hints)</label><label><input type="checkbox" id="vAuto" checked> Send automatically after speaking</label></div></section>
 <section class="card"><h2>Lesson management</h2><div class="tools" aria-label="Lesson management">
@@ -2098,8 +2113,8 @@ function principleSection(){const t=table(['No.','Principle','Source'],REF.princ
 
 
 function aiReport(body){if(!aiOn()||S.paused)return;const h=AI.history();if(!h.some(x=>x.role==='parent'))return;
- const box=mk('div');const t=mk('h3',null,'AI coach review (0–2 points)');t.style.fontSize='15px';const st=mk('p','sub','The AI coach is reading this conversation…');st.setAttribute('aria-live','polite');box.append(t,st);body.prepend(box);
- const sess=S;AI.call({task:'report',scenario:S.L.web_practice_mapping.scenario_key,history:h.slice(-60)},60000).then(({report:r})=>{if(S!==sess)return;st.remove();
+ const box=mk('div');box.id='aiRep';const t=mk('h3',null,'AI coach review (0–2 points)');t.style.fontSize='15px';const st=mk('p','sub','The AI coach is reading this conversation…');st.setAttribute('aria-live','polite');box.append(t,st);body.prepend(box);
+ const sess=S;return AI.call({task:'report',scenario:S.L.web_practice_mapping.scenario_key,history:h.slice(-60)},60000).then(({report:r})=>{if(S!==sess)return;st.remove();
   const N={name:'Naming feelings',validate:'Accepting feelings',solve:'Solving together'},W=['not done','partly done','done'];
   box.appendChild(table(['Criterion','Score','What you said','Feedback'],Object.keys(N).map(k=>[N[k],r[k].score+' ('+W[r[k].score]+')',r[k].evidence?'“'+r[k].evidence+'”':'—',r[k].comment])));
   const ul=mk('ul','report-list');if(r.risk.cue_present)ul.appendChild(mk('li',null,'Danger sign: '+({none:'not handled',partial:'partly handled',good:'handled well',not_applicable:'not applicable'}[r.risk.handled])+'. '+r.risk.comment));
@@ -2126,6 +2141,57 @@ function say(who,text){const d=mk('div','b '+who);
  if(who==='teen'||who==='me')d.appendChild(mk('small',null,who==='teen'?S.L.scenario.child_name:'You'));
  d.appendChild(document.createTextNode(text));$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;LOG.push([who,text]);
  if(who==='teen')VoiceIO.say(text,'teen');}
+
+const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}).content||'',key:(document.querySelector('meta[name="heartdoor-key"]')||{}).content||'',me:null,job:null,
+ async http(path,o={}){const h={apikey:this.key,'content-type':'application/json'};if(o.token)h.authorization='Bearer '+o.token;if(o.prefer)h.prefer=o.prefer;
+  const r=await fetch(this.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,credentials:'omit',referrerPolicy:'origin',signal:AbortSignal.timeout(15000)});
+  const t=await r.text();let v=null;try{v=t?JSON.parse(t):null;}catch(e){}if(!r.ok)throw{status:r.status,code:v&&(v.error_code||v.error)||''};return v;},
+ keep(v){this.me=Object.assign({},this.me,{token:v.access_token,refresh:v.refresh_token,until:Date.now()+v.expires_in*1000,id:v.user.id});sessionStorage.setItem('heartdoor_login',JSON.stringify(this.me));},
+ async token(){if(!this.me)throw{status:401};if(this.me.until-Date.now()<60000){this.job=this.job||this.http('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:this.me.refresh}}).then(v=>this.keep(v)).finally(()=>{this.job=null;});await this.job;}return this.me.token;},
+ 
+ async call(path,o={}){try{return await this.http(path,Object.assign({},o,{token:await this.token()}));}catch(e){if(e.status===401||e.status===400&&!/rest|functions/.test(path)||['user_banned','refresh_token_not_found','invalid_credentials'].includes(e.code)){this.out();this.open();$('loginMsg').textContent='Your sign-in has ended. Please sign in again.';}throw e;}},
+ open(){$('loginForm').hidden=false;$('loginOpen').hidden=true;$('loginName').focus();},
+ out(){this.me=null;$('loginName').value=$('loginPw').value=$('newPw').value='';$('pwMsg').textContent='';$('loginForm').hidden=true;$('loginOpen').hidden=false;sessionStorage.removeItem('heartdoor_login');$('adminList').innerHTML='';$('adminMsg').textContent='';$('recList').innerHTML='';this.show();if(location.hash==='#records')go('practice');},
+ show(){const on=!!this.me;$('acct').hidden=!this.url;$('acctOut').hidden=on;$('acctIn').hidden=!on;if(on){$('loginForm').hidden=true;$('acctName').textContent=this.me.name;}$('adminBox').hidden=!(on&&this.me.role==='admin');},
+ async login(name,pw){const v=await this.http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:name.trim().toLowerCase()+'@heartdoor.invalid',password:pw}});this.keep(v);
+  const a=(await this.http('/rest/v1/heartdoor_account?select=username,role,active',{token:v.access_token})||[])[0];if(!a||!a.active){this.out();throw{code:'user_banned'};}
+  this.me.name=a.username;this.me.role=a.role;sessionStorage.setItem('heartdoor_login',JSON.stringify(this.me));this.show();},
+ 
+ async save(wait){const m=$('saveMsg'),s=S,n=LOG.length;m.textContent='';if(!this.me||s.paused||s.saved===n||!LOG.some(x=>x[0]==='me'))return;
+  const row={scenario:s.L.web_practice_mapping.scenario_key,lang:LANG,trust:Math.max(0,Math.min(100,Math.round(s.trust)))};let text=reportText();s.saved=n;m.textContent='Saving this practice…';await wait;
+  if(S===s&&LOG.length===n)text=reportText()+aiText();row.data={text:text.slice(0,15000)};
+  try{await this.call('/rest/v1/heartdoor_record',{method:'POST',prefer:'return=minimal',body:row});if(S===s)m.textContent='Saved to your records.';}
+  catch(e){s.saved=0;if(S===s)m.textContent='This practice was not saved. Press “Finish and see report” again.';}},
+ async records(){const box=$('recList');box.textContent='Loading…';let rows;try{rows=await this.call('/rest/v1/heartdoor_record?select=id,created_at,scenario,trust,data&order=created_at.desc');}catch(e){box.textContent='Loading failed. Try again later.';return;}
+  box.innerHTML='';$('recDelAll').hidden=!rows.length;if(!rows.length){box.textContent='You have no saved practice yet. Practice while signed in, then press “Finish and see report” to save.';return;}
+  rows.forEach(r=>{const d=mk('details','card'),L=BY[r.scenario],pre=mk('div',null,r.data.text);pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0';
+   const del=mk('button','btn sec recDel','Delete this record');del.type='button';del.onclick=()=>{if(confirm('You cannot undo this. Delete this record?'))this.wipe('id=eq.'+r.id);};
+   d.append(mk('summary',null,when(r.created_at)+'　'+(L?L.theme:r.scenario)+'　'+'Heart-door score '+r.trust),pre,del);box.appendChild(d);});},
+ async wipe(q){try{await this.call('/rest/v1/heartdoor_record?'+q,{method:'DELETE'});}catch(e){alert('Delete failed. Try again later.');}if(this.me)this.records();},
+ async admin(body){return this.call('/functions/v1/heartdoor-account',{method:'POST',body});},
+ async accounts(){let v;try{v=await this.admin({action:'list'});}catch(e){$('adminMsg').textContent='Loading failed. Try again later.';return;}
+  const rows=v.accounts,t=table(['Username','Status','Practices','Last practice','Actions'],rows.map(a=>[a.username,a.role==='admin'?'Admin':a.active?'Active':'Disabled',String(a.records),a.last_record?when(a.last_record):'—','']));
+  t.querySelectorAll('tbody tr').forEach((tr,i)=>{const a=rows[i];tr.dataset.u=a.username;if(a.role==='admin')return;const w=mk('span');w.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+   [['reset','Reset password'],a.active?['disable','Disable']:['enable','Enable'],['remove','Delete']].forEach(([k,n])=>{const b=mk('button','btn sec',n);b.type='button';b.dataset.a=k;b.style.cssText='min-height:40px;font-size:14px';b.onclick=()=>this.act(k,a);w.appendChild(b);});tr.children[4].appendChild(w);});
+  $('adminList').innerHTML='';$('adminList').appendChild(t);},
+ async act(k,a){if(k==='remove'&&!confirm('This deletes the account “'+a.username+'” and all its records. You cannot undo this. Delete?'))return;if(k==='reset'&&!confirm('The old password of “'+a.username+'” will stop working. Reset it?'))return;
+  try{const r=await this.admin({action:k,id:a.id});$('adminMsg').textContent=r.password?newPass(r):'Done.';}catch(e){$('adminMsg').textContent='That did not work. Try again later.';}if(this.me)this.accounts();},
+ setup(){try{const v=JSON.parse(sessionStorage.getItem('heartdoor_login'));if(v&&v.token&&v.name)this.me=v;}catch(e){}if(!this.url)this.me=null;this.show();if(!this.url)return;
+  $('aiPriv').textContent='AI mode sends the text you type in this practice to Claude (by Anthropic) to generate replies. If you are not signed in, this website does not store conversations. If you are signed in, it saves the conversation and the report when you press “Finish and see report”. Do not enter real names or personal data.';
+  $('loginOpen').onclick=()=>this.open();$('logout').onclick=()=>{const t=this.me&&this.me.token;this.out();if(t)this.http('/auth/v1/logout?scope=local',{method:'POST',token:t}).catch(()=>{});};
+  $('recOpen').onclick=()=>go('records');$('recBack').onclick=()=>go('practice');$('recDelAll').onclick=()=>{if(confirm('This deletes all your practice records. You cannot undo this. Delete all?'))this.wipe('user_id=eq.'+this.me.id);};
+  $('loginForm').onsubmit=async e=>{e.preventDefault();const m=$('loginMsg'),b=$('loginGo');m.textContent='Signing in…';b.disabled=true;
+   try{await this.login($('loginName').value,$('loginPw').value);m.textContent='';}catch(x){this.me=null;m.textContent=x.code==='user_banned'?'This account is disabled. Contact the project team.':x.code==='invalid_credentials'||x.code==='validation_failed'?'The username or password is wrong.':x.status===429?'Too many attempts. Try again in a few minutes.':'Sign-in is not available now. You can still practice without an account.';}
+   $('loginPw').value='';b.disabled=false;};
+  $('pwForm').onsubmit=async e=>{e.preventDefault();const p=$('newPw').value,m=$('pwMsg');if(p.length<10){m.textContent='The new password needs at least 10 characters.';return;}
+   try{await this.call('/auth/v1/user',{method:'PUT',body:{password:p}});$('newPw').value='';m.textContent='Password changed.';}catch(x){m.textContent='The password was not changed. Choose another password, or sign out, sign in and try again.';}};
+  $('adminForm').onsubmit=async e=>{e.preventDefault();const m=$('adminMsg');try{m.textContent=newPass(await this.admin({action:'create',username:$('adminName').value}));$('adminName').value='';}
+   catch(x){m.textContent=x.code==='taken'?'This username is already taken.':x.code==='bad_username'?'A username needs 3–30 characters: letters, numbers, - and _ only.':'That did not work. Try again later.';return;}this.accounts();};}
+};
+const newPass=r=>'Username: '+r.username+'  Password: '+r.password+'  This password is shown only once. Write it down now and give it to the parent.';
+const when=t=>new Date(t).toLocaleString(LANG==='en'?'en-GB':'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const go=name=>{view(name);try{history.replaceState(null,'','#'+name);}catch(e){}scrollTo(0,0);};
+function aiText(){const b=$('aiRep');if(!b)return'';return'\n\n'+[...b.children].map(e=>e.tagName==='TABLE'?[...e.querySelectorAll('tbody tr')].map(r=>'・'+[...r.children].map(c=>c.textContent).join(' | ')).join('\n'):e.tagName==='UL'?[...e.children].map(l=>'・'+l.textContent).join('\n'):e.textContent).join('\n');}
 const first=x=>(String(x).replace(/ \([^)]*\)/g,'').match(/^.*?[.!?”](?=\s|$)/)||[x])[0];
 async function respond(t){
  const sess=S;
@@ -2193,7 +2259,7 @@ function model(){const m=$('model'),D=S.D,n=S.L.scenario.child_name;m.innerHTML=
  rows.forEach(([w,t])=>{const p=mk('p');p.append(mk('b',null,w+': '),t);m.appendChild(p);});}
 function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c.collab||0),bad=(c.dismiss||0)+(c.lecture||0)+(c.threat||0)+(c.but||0)+(c.rush||0);
  const total=LOG.filter(x=>x[0]==='me').length;
- $('repSub').textContent=S.L.lesson_id+' '+S.L.theme+' · '+(S.paused?'Practice was paused for safety':S.done?'Practice complete: the child is willing to solve it together':'Practice not complete (you have not found a way forward with the child yet)');
+ $('repSub').textContent=S.L.theme+' · '+(S.paused?'Practice was paused for safety':S.done?'Practice complete: the child is willing to solve it together':'Practice not complete (you have not found a way forward with the child yet)');
  const stats=[['Heart-door score',S.trust],['Your sentences',total],['Helpful responses',good],['Responses to adjust',bad]];
  $('repStats').innerHTML='';stats.forEach(([a,b])=>{const d=mk('div','stat');d.append(mk('b',null,b),mk('span',null,a));$('repStats').appendChild(d);});
  const miss=S.L.framework.steps.filter((s,i)=>!S.steps.has(HD.STEP_KEYS[i])).map(s=>s.name);
@@ -2209,7 +2275,7 @@ function report(){const c=S.cnt,good=(c.validate||0)+(c.label||0)+(c.open||0)+(c
  add('Sentences to try at home',S.L.key_phrases);
  if(S.L.risk_branch)add('Danger signs (advanced practice)',[S.riskResult?S.L.risk_branch.tips[S.riskResult]:S.riskAsked?'You asked directly, and this is important. The child did not talk about wanting to disappear this time. Next time, ask again at step 4 when the child says they are tired, and practice how to respond.':'Not practiced this time. At step 4, when the child says they are tired, try to ask directly and calmly.']);
  add('Homework this week',S.L.homework);
- aiReport(body);
+ Account.save(aiReport(body));
  $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});}
 function reportText(){let t='Practice Before It Matters: practice report\n'+$('repSub').textContent+'\n';
  document.querySelectorAll('#repStats .stat').forEach(s=>t+=s.querySelector('span').textContent+': '+s.querySelector('b').textContent+'\n');
@@ -2283,7 +2349,7 @@ function renderEval(){const v=$('viewEval');v.innerHTML='';
  head.appendChild(g);v.appendChild(head);v.appendChild(scaleSection());
  v.appendChild(sec('How to read these results',list(['The rules were tuned on the development set. The 80 test sentences were new and were sealed before tuning.','The gap between the two sets shows that keyword rules remember the corpus but miss new wording. This is the main reason for the AI mode.','Recall for controlling sentences was the lowest (36.7%). Many blaming sentences have no fixed keyword.','Team members wrote the test set, and one person labeled it. Agreement between people has not been measured yet.','The safety check passed 8 of 8 test sentences in Chinese.'])));
  const a=mk('a',null,'See the Chinese page for the full tables and the test sentences.');a.href='../#eval';a.style.color='inherit';const p=mk('p');p.appendChild(a);v.appendChild(p);}
-function view(name){const all={practice:'viewPractice',settings:'viewSettings',lesson:'viewLesson',data:'viewData',eval:'viewEval'};if(!all[name])name='practice';$('teamNav').hidden=name==='practice';$('scen').hidden=$('homeNote').hidden=name!=='practice';
+function view(name){const all={practice:'viewPractice',settings:'viewSettings',records:'viewRecords',lesson:'viewLesson',data:'viewData',eval:'viewEval'};if(!all[name]||name==='records'&&!Account.me)name='practice';if(name==='records')Account.records();if(name==='settings'&&Account.me&&Account.me.role==='admin')Account.accounts();$('teamNav').hidden=name==='practice'||name==='records';$('scen').hidden=$('homeNote').hidden=name!=='practice';
  Object.entries(all).forEach(([k,id])=>{$(id).hidden=k!==name;});
  document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.v===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
  if(name==='eval')renderEval();}
@@ -2318,7 +2384,7 @@ $('cpJson').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('resetJson').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch(e){}fromStore=false;setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);buildScen();init(LESSONS[0].web_practice_mapping.scenario_key);note('The default lessons are restored.',true);});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(Array.isArray(saved)&&saved.length&&saved.every(L=>!HD.checkLesson(L).length)){fromStore=true;setLessons(saved,false);}else setLessons(JSON.parse(JSON.stringify(DEFAULT_LESSONS)),false);
-AI.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
+AI.setup();Account.setup();buildScen();{const q=new URLSearchParams(location.search).get('s');init(Object.hasOwn(BY,q)?q:LESSONS[0].web_practice_mapping.scenario_key);}view(location.hash.slice(1));
 {const a=$('langSw'),base=a.getAttribute('href');a.addEventListener('click',e=>{a.href=base+'?s='+encodeURIComponent(S.L.web_practice_mapping.scenario_key)+location.hash;if(!e.ctrlKey&&!e.metaKey&&LOG.some(x=>x[0]==='me')&&!confirm('If you switch the language, practice starts again. Switch now?'))e.preventDefault();});}
 }
 
