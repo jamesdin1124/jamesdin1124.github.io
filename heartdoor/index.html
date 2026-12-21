@@ -214,7 +214,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}header .hdrHow
 </div>
 <div id="viewSettings" class="lesson" hidden>
 <section class="card" id="adminHint" hidden><h2>帳號管理</h2><div class="acctrow"><span>管理者登入後，可以在這裡新增帳號和重設密碼。</span><button class="btn pri" id="adminLogin" type="button">管理者登入</button></div></section>
-<section class="card" id="adminBox" hidden><h2>帳號管理</h2><p class="sub">這張表只顯示練習次數。對話內容在下面的「內測對話」，不會顯示帳號。帳號名稱請用代號，不要用真實姓名。</p><form id="adminForm" class="acctform"><label>新帳號名稱<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><button class="btn pri" id="adminAdd" type="submit">新增帳號</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
+<section class="card" id="adminBox" hidden><h2>帳號管理</h2><p class="sub">這張表只顯示練習次數。對話內容在下面的「內測對話」，不會顯示帳號。帳號名稱請用代號，不要用真實姓名。</p><form id="adminForm" class="acctform"><label>新帳號名稱<input id="adminName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="family01"></label><label>密碼（可不填，系統會自動產生；自己設定至少 10 個字元）<input id="adminPw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="72"></label><button class="btn pri" id="adminAdd" type="submit">新增帳號</button></form><div id="adminMsg" role="status" style="margin:10px 0;overflow-wrap:anywhere"></div><div id="adminList"></div></section>
 <section class="card" id="betaAdmin" hidden><h2>內測對話與回饋</h2><p class="sub">使用者同意後，系統會記錄每段對話。安全暫停的那句話不記錄。請不要把內容轉傳給團隊以外的人。</p><div class="acctrow"><span id="betaSum" role="status"></span><button class="btn sec" id="betaLoad" type="button">重新讀取</button><button class="btn pri" id="betaCsv" type="button" disabled>下載 CSV</button></div><div id="betaList"></div></section>
 <section class="card"><h2>設定</h2><p class="sub">這一頁給專題團隊使用。設定只在這次開啟網頁時有效。</p>
 <div class="voice" aria-label="練習設定"><label id="aiLabel" hidden><input type="checkbox" id="aiMode"> AI 模式：由 AI 即時扮演孩子並給回饋</label><label class="sub" style="display:flex;gap:6px;align-items:center;margin:10px 0 0"><input type="checkbox" id="inlineCoach" checked> 在對話中顯示教練提示（練習熟了可以關掉）</label><label><input type="checkbox" id="vRead"> 朗讀孩子台詞</label><label><input type="checkbox" id="vGuide"> 語音引導（教練念情境與提示）</label><label><input type="checkbox" id="vAuto" checked> 說完自動送出</label></div></section>
@@ -2342,8 +2342,8 @@ const Account={url:(document.querySelector('meta[name="heartdoor-account"]')||{}
    $('loginPw').value='';b.disabled=false;};
   $('pwForm').onsubmit=async e=>{e.preventDefault();const p=$('newPw').value,m=$('pwMsg');if(p.length<10){m.textContent='新密碼至少 10 個字元。';return;}
    try{await this.call('/auth/v1/user',{method:'PUT',body:{password:p}});$('newPw').value='';m.textContent='密碼已更改。';}catch(x){m.textContent='沒有更改成功。請換一個密碼，或登出後重新登入再試。';}};
-  $('adminForm').onsubmit=async e=>{e.preventDefault();const m=$('adminMsg');try{m.textContent=newPass(await this.admin({action:'create',username:$('adminName').value}));$('adminName').value='';}
-   catch(x){m.textContent=x.code==='taken'?'這個帳號名稱已經有人用。':x.code==='bad_username'?'帳號名稱要 3–30 個字，只能用英文、數字、- 和 _。':'沒有完成，請稍後再試。';return;}this.accounts();};}
+  $('adminForm').onsubmit=async e=>{e.preventDefault();const m=$('adminMsg');try{m.textContent=newPass(await this.admin({action:'create',username:$('adminName').value,password:$('adminPw').value}));$('adminName').value='';$('adminPw').value='';}
+   catch(x){m.textContent=x.code==='taken'?'這個帳號名稱已經有人用。':x.code==='bad_username'?'帳號名稱要 3–30 個字，只能用英文、數字、- 和 _。':x.code==='bad_password'?'密碼要 10–72 個字元。':'沒有完成，請稍後再試。';return;}this.accounts();};}
 };
 /* ---------- 試用限制：沒有登入時，每次最多 20 個問答，同一個裝置 10 分鐘 1 次（從第一句話開始算）。時間記在 localStorage。 ---------- */
 const Trial={MAX:20,GAP:600000,sess:null,timer:0,
@@ -2360,7 +2360,7 @@ const Trial={MAX:20,GAP:600000,sess:null,timer:0,
  show(){clearTimeout(this.timer);const w=this.wait(),k=this.locked();$('trialMsg').textContent=w?'你剛剛已經試用過。請再等 '+this.min(w)+' 分鐘，或登入後繼續練習。':this.full()?'試用的 20 個問答已經用完。你可以按「結束並看報告」，或登入後繼續練習。':'';
   const off=k||S.done||AI.busy;['inp','send','micBtn'].forEach(id=>{$(id).disabled=id==='send'?off:k||S.done;});if(w)this.timer=setTimeout(()=>this.show(),Math.min(w+50,20000));return k;}
 };
-const newPass=r=>'帳號：'+r.username+'　密碼：'+r.password+'　密碼只會顯示這一次。請現在抄下來，交給家長。';
+const newPass=r=>r.custom?'已建立帳號：'+r.username+'。密碼是你剛剛設定的那一組，請交給家長。':'帳號：'+r.username+'　密碼：'+r.password+'　密碼只會顯示這一次。請現在抄下來，交給家長。';
 const when=t=>new Date(t).toLocaleString(LANG==='en'?'en-GB':'zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
 const go=name=>{view(name);try{history.replaceState(null,'','#'+name);}catch(e){}scrollTo(0,0);};
 function aiText(){const b=$('aiRep');if(!b)return'';return'\n\n'+[...b.children].map(e=>e.tagName==='TABLE'?[...e.querySelectorAll('tbody tr')].map(r=>'・'+[...r.children].map(c=>c.textContent).join('｜')).join('\n'):e.tagName==='UL'?[...e.children].map(l=>'・'+l.textContent).join('\n'):e.textContent).join('\n');}
